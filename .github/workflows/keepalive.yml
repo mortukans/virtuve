@@ -1,0 +1,26 @@
+name: Supabase keep-alive
+
+# Free-tier Supabase projects pause after ~7 days of inactivity. This pings the
+# REST API every 3 days so the project stays awake. The key below is the public
+# publishable (anon) key — the same one shipped in the app, protected by RLS —
+# so it is safe to keep here.
+
+on:
+  schedule:
+    # Every 3 days at 09:17 UTC (off the hour, since GitHub delays :00 crons).
+    - cron: '17 9 */3 * *'
+  workflow_dispatch: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase REST API
+        run: |
+          URL="https://cjbpnwalracygrbgmoaf.supabase.co/rest/v1/recipes?select=id&limit=1"
+          KEY="sb_publishable_4TE3vNz71E854YPRzg07wA_7lUf2I7k"
+          code=$(curl -s -m 25 -o /dev/null -w "%{http_code}" "$URL" -H "apikey: $KEY")
+          echo "Supabase REST responded: HTTP $code"
+          if [ "$code" != "200" ]; then
+            echo "::warning::keep-alive expected HTTP 200 but got $code — the project may be paused."
+          fi
