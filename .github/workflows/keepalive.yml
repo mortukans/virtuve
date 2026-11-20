@@ -1,13 +1,13 @@
 name: Supabase keep-alive
 
 # Free-tier Supabase projects pause after ~7 days of inactivity. A plain read does
-# NOT reset that timer (learned the hard way), so this does real DB-write activity
-# daily, and — if a Supabase access token is provided as a secret — also auto-restores
-# the project outright if it ever pauses (bulletproof, within a day).
+# NOT reset that timer, so this does real DB-WRITE activity daily (an anonymous
+# sign-in creates an auth.users row, then delete_me removes it). Dependency-free
+# curl — no supabase-js (which breaks on the runner's Node without native WebSocket).
 #
-# To enable auto-restore: create a token at supabase.com/dashboard/account/tokens
-# and add it as the repo secret SUPABASE_ACCESS_TOKEN. Without it, only the
-# best-effort write keep-alive runs.
+# Optional bulletproof heal: add a token (supabase.com/dashboard/account/tokens) as
+# the repo secret SUPABASE_ACCESS_TOKEN, and the second step auto-restores the
+# project via the Management API if it is ever found paused.
 
 on:
   schedule:
@@ -21,29 +21,27 @@ concurrency:
 jobs:
   keepalive:
     runs-on: ubuntu-latest
+    env:
+      URL: https://cjbpnwalracygrbgmoaf.supabase.co
+      KEY: sb_publishable_4TE3vNz71E854YPRzg07wA_7lUf2I7k
     steps:
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-
       - name: Real DB activity (anon sign-in + cleanup)
-        continue-on-error: true
-        env:
-          SUPABASE_URL: https://cjbpnwalracygrbgmoaf.supabase.co
-          SUPABASE_ANON_KEY: sb_publishable_4TE3vNz71E854YPRzg07wA_7lUf2I7k
         run: |
-          npm i @supabase/supabase-js@2 --no-save --silent
-          node -e '
-            const { createClient } = require("@supabase/supabase-js");
-            (async () => {
-              const s = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_ANON_KEY, { auth: { persistSession: false } });
-              const { error: e1 } = await s.auth.signInAnonymously();
-              console.log("anon sign-in:", e1 ? ("error " + e1.message) : "ok (db write)");
-              const { data, error: e2 } = await s.from("recipes").select("id").is("household_id", null).limit(1);
-              console.log("read:", e2 ? ("error " + e2.message) : ("ok (" + (data?.length ?? 0) + " row)"));
-              try { await s.rpc("delete_me"); console.log("cleanup: deleted the throwaway anon user"); } catch (e) { console.log("cleanup skipped:", e.message); }
-            })().then(() => console.log("keep-alive done")).catch((e) => { console.log("keep-alive error:", e.message); });
-          '
+          resp=$(curl -s -m 25 -X POST "$URL/auth/v1/signup" \
+            -H "apikey: $KEY" -H "Content-Type: application/json" \
+            -d '{"data":{},"gotrue_meta_security":{}}' || true)
+          token=$(printf '%s' "$resp" | grep -o '"access_token":"[^"]*"' | head -1 | cut -d'"' -f4)
+          if [ -z "$token" ]; then
+            echo "anon sign-in FAILED (project may be paused): $(printf '%s' "$resp" | head -c 200)"
+            exit 1
+          fi
+          echo "anon sign-in: ok (db write)"
+          curl -s -m 15 -o /dev/null "$URL/rest/v1/recipes?select=id&limit=1" \
+            -H "apikey: $KEY" -H "Authorization: Bearer $token" || true
+          curl -s -m 15 -o /dev/null -w "cleanup delete_me: HTTP %{http_code}\n" \
+            -X POST "$URL/rest/v1/rpc/delete_me" \
+            -H "apikey: $KEY" -H "Authorization: Bearer $token" \
+            -H "Content-Type: application/json" -d '{}' || true
 
       - name: Auto-restore if paused
         if: ${{ always() }}
@@ -56,9 +54,9 @@ jobs:
             exit 0
           fi
           st=$(curl -s -m 20 "https://api.supabase.com/v1/projects" -H "Authorization: Bearer $TOKEN" \
-            | node -e 'let d="";process.stdin.on("data",c=>d+=c).on("end",()=>{try{const p=JSON.parse(d).find(x=>x.ref==="cjbpnwalracygrbgmoaf");console.log(p?p.status:"unknown")}catch(e){console.log("parse-error")}})')
-          echo "Project status: $st"
-          if [ "$st" != "ACTIVE_HEALTHY" ] && [ "$st" != "parse-error" ]; then
+            | node -e 'let d="";process.stdin.on("data",c=>d+=c).on("end",()=>{try{const p=JSON.parse(d).find(x=>x.ref==="cjbpnwalracygrbgmoaf");console.log(p?p.status:"")}catch(e){console.log("")}})')
+          echo "Project status: ${st:-unknown}"
+          if [ -n "$st" ] && [ "$st" != "ACTIVE_HEALTHY" ]; then
             echo "Project not healthy — restoring..."
             curl -s -m 60 -X POST "https://api.supabase.com/v1/projects/cjbpnwalracygrbgmoaf/restore" \
               -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" -d "{}" \
