@@ -12,8 +12,8 @@ import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useQuery } from '@tanstack/react-query';
 import {
-  getActiveVote, getAttendance, getInventory, getMealPlan, getRecipes, getRecommendedRecipes,
-  getShoppingList, setAttendance,
+  getActiveTasteTest, getActiveVote, getAttendance, getInventory, getMealPlan, getRecipes,
+  getRecommendedRecipes, getShoppingList, setAttendance,
 } from '@src/api/rpc';
 import { qk, queryClient } from '@src/api/queryClient';
 import type { AttendanceStatus, Member } from '@src/api/types';
@@ -40,6 +40,7 @@ export default function Home() {
 
   const attendance = useQuery({ queryKey: qk.attendance(activeId!, today), queryFn: () => getAttendance(activeId!, today), enabled: !!activeId });
   const vote = useQuery({ queryKey: qk.activeVote(activeId!), queryFn: () => getActiveVote(activeId!), enabled: !!activeId });
+  const taste = useQuery({ queryKey: qk.activeTasteTest(activeId!), queryFn: () => getActiveTasteTest(activeId!), enabled: !!activeId });
   const inventory = useQuery({ queryKey: qk.inventory(activeId!), queryFn: () => getInventory(activeId!), enabled: !!activeId });
   const shopping = useQuery({ queryKey: qk.shopping(activeId!), queryFn: () => getShoppingList(activeId!), enabled: !!activeId });
   const plan = useQuery({ queryKey: qk.plan(activeId!, today, weekTo), queryFn: () => getMealPlan(activeId!, today, weekTo), enabled: !!activeId });
@@ -86,6 +87,13 @@ export default function Home() {
   const creatorName = activeVote ? members.find((m) => m.user_id === activeVote.created_by)?.display_name : undefined;
   const voteText = activeVote
     ? (creatorName && activeVote.created_by !== uid ? L.vote.started(creatorName) : L.vote.yourTurn)
+    : '';
+
+  const activeTaste = taste.data && taste.data.status === 'open' ? taste.data : null;
+  const tasteCreator = activeTaste ? members.find((m) => m.user_id === activeTaste.created_by)?.display_name : undefined;
+  const tasteMine = !!activeTaste?.answers.some((a) => a.voter === uid);
+  const tasteText = activeTaste
+    ? (tasteMine ? L.taste.waiting : (tasteCreator && activeTaste.created_by !== uid ? L.taste.activeBody(tasteCreator) : L.taste.yourTurn))
     : '';
 
   const urgent = (inventory.data ?? []).filter((i) => URGENT.includes(i.freshness));
@@ -149,6 +157,18 @@ export default function Home() {
           <Ionicons name="arrow-up-right-box-outline" size={22} color={colors.paprika} />
         </Card>
 
+        {/* Garšas tests (AI mood quiz) */}
+        <Card onPress={() => router.push('/taste')} style={styles.camera}>
+          <View style={styles.cameraTile}>
+            <Ionicons name="sparkles" size={22} color={colors.accent} />
+          </View>
+          <View style={{ flex: 1 }}>
+            <Text style={t.bodyStrong}>{L.taste.title}</Text>
+            <Text style={[t.small, { marginTop: 2 }]}>{L.taste.homeCardBody}</Text>
+          </View>
+          <Ionicons name="arrow-up-right-box-outline" size={22} color={colors.accent} />
+        </Card>
+
         {/* Tonight's glanceable metrics */}
         <SectionLabel style={styles.metricsLabel}>Šovakar</SectionLabel>
         <View style={styles.metrics}>
@@ -201,6 +221,20 @@ export default function Home() {
             <View style={{ flex: 1 }}>
               <Text style={[t.tiny, { color: colors.blue }]}>{L.vote.title.toUpperCase()}</Text>
               <Text style={[t.bodyStrong, { marginTop: 2 }]} numberOfLines={1}>{voteText}</Text>
+            </View>
+            <Ionicons name="chevron-forward" size={18} color={colors.textFaint} />
+          </Card>
+        ) : null}
+
+        {/* Active taste test in progress */}
+        {activeTaste ? (
+          <Card onPress={() => router.push(`/taste/${activeTaste.id}`)} style={styles.tasteCard}>
+            <View style={styles.tasteIcon}>
+              <Ionicons name="sparkles" size={20} color={colors.accent} />
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text style={[t.tiny, { color: colors.accent }]}>{L.taste.title.toUpperCase()}</Text>
+              <Text style={[t.bodyStrong, { marginTop: 2 }]} numberOfLines={1}>{tasteText}</Text>
             </View>
             <Ionicons name="chevron-forward" size={18} color={colors.textFaint} />
           </Card>
@@ -313,6 +347,14 @@ const styles = StyleSheet.create({
   },
   voteIcon: {
     width: 42, height: 42, borderRadius: 21, backgroundColor: withAlpha(colors.blue, 0.14),
+    alignItems: 'center', justifyContent: 'center',
+  },
+  tasteCard: {
+    flexDirection: 'row', alignItems: 'center', gap: spacing.md,
+    marginTop: spacing.lg, borderColor: withAlpha(colors.accent, 0.45),
+  },
+  tasteIcon: {
+    width: 42, height: 42, borderRadius: 21, backgroundColor: withAlpha(colors.accent, 0.14),
     alignItems: 'center', justifyContent: 'center',
   },
 

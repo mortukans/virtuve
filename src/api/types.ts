@@ -223,6 +223,40 @@ export interface VoteTally {
   choice: VoteChoice;
 }
 
+// ─── Garšas tests (AI mood quiz) ─────────────────────────────────────────────
+
+export type TasteSlot = 'tonight' | 'tomorrow';
+export type TasteStatus = 'open' | 'revealed' | 'closed';
+
+export interface TasteQuestion {
+  text: string; // Latvian agree/disagree statement
+  axis: string | null; // optional theme tag (noskaņa, siltums, …)
+}
+
+export interface TasteAnswerRow {
+  voter: string; // user id
+  voter_name: string;
+  answers: number[]; // −2..+2 per question, aligned to questions[]
+}
+
+export interface TasteTest {
+  id: string;
+  household_id: string;
+  created_by: string;
+  created_by_name: string;
+  status: TasteStatus;
+  slot: TasteSlot;
+  num_questions: number;
+  questions: TasteQuestion[];
+  answers: TasteAnswerRow[];
+  result_recipe_id: string | null;
+  result_reason: string | null;
+  /** Embedded once the test is revealed. */
+  result_recipe: Recipe | null;
+  created_at: string;
+  revealed_at: string | null;
+}
+
 // ─── attendance, shopping trips, requests ───────────────────────────────────
 
 export type AttendanceStatus = 'home' | 'away' | 'unknown';
