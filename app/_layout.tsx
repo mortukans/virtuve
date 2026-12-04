@@ -17,13 +17,18 @@ export default function RootLayout() {
     void useActiveHousehold.getState().hydrate();
   }, []);
 
-  // Tapping the daily "Pusdienu spēle" reminder opens the game. Guarded so a
-  // notifications hiccup can never crash launch.
+  // Tapping a notification opens the right place: a Garšas tests ping → that test,
+  // the daily "Pusdienu spēle" reminder → the game. Guarded so a notifications
+  // hiccup can never crash launch.
   useEffect(() => {
     let sub: { remove: () => void } | undefined;
     try {
-      sub = Notifications.addNotificationResponseReceivedListener(() => {
-        try { router.push('/game'); } catch { /* ignore */ }
+      sub = Notifications.addNotificationResponseReceivedListener((response) => {
+        try {
+          const data = response?.notification?.request?.content?.data as { kind?: string; testId?: string } | undefined;
+          if (data?.kind === 'taste' && data.testId) router.push(`/taste/${data.testId}`);
+          else router.push('/game');
+        } catch { /* ignore */ }
       });
     } catch { /* ignore */ }
     return () => { try { sub?.remove(); } catch { /* ignore */ } };

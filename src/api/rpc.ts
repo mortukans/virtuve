@@ -10,7 +10,7 @@ import type {
   Attendance, AttendanceStatus, Household, HouseholdSettings, InventoryDraft, InventoryItem,
   MealHistoryEntry, MealQuery, MealRating, MealRequest, Member, MemberPrefs, MemberRole,
   PlanEntry, PlanStatus, Portion, Profile, Recipe, ScanResult, Shopper, ShoppingDraft,
-  ShoppingItem, VoteChoice, VoteSession,
+  ShoppingItem, TasteSlot, TasteTest, VoteChoice, VoteSession,
 } from './types';
 
 export class RpcError extends Error {
@@ -130,6 +130,19 @@ export const getVote = (p_session: string) => rpc<VoteSession>('get_vote', { p_s
 export const getActiveVote = (p_household: string) => rpc<VoteSession | null>('get_active_vote', { p_household });
 export const closeVote = (p_session: string, p_recipe: string | null = null) =>
   rpc<VoteSession>('close_vote', { p_session, p_recipe });
+
+// ─── Garšas tests (AI mood quiz) ────────────────────────────────────────────
+
+/** Generate the questions for a new taste test, create it, and return it. */
+export const aiTasteStart = (p_household: string, p_slot: TasteSlot, p_num_questions: number) =>
+  invoke<{ test: TasteTest }>('ai-taste-questions', { household: p_household, slot: p_slot, num_questions: p_num_questions });
+/** Submit (or update) the caller's answers to a test. p_answers = −2..+2 per question. */
+export const submitTasteAnswers = (p_test: string, p_answers: number[]) =>
+  rpc<TasteTest>('submit_taste_answers', { p_test, p_answers });
+export const getTasteTest = (p_test: string) => rpc<TasteTest>('get_taste_test', { p_test });
+export const getActiveTasteTest = (p_household: string) => rpc<TasteTest | null>('get_active_taste_test', { p_household });
+/** Reveal: read everyone's answers and pick the single best meal. */
+export const aiTasteResult = (p_test: string) => invoke<{ test: TasteTest }>('ai-taste-result', { test: p_test });
 
 // ─── attendance / shopping trips / requests ─────────────────────────────────
 

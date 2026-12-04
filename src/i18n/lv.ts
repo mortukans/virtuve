@@ -6,7 +6,7 @@
  */
 import type {
   AmountLabel, AttendanceStatus, CookingLove, Effort, FoodCategory, Freshness, ItemState,
-  MealRating, MemberRole, Mood, PlanStatus, Portion, ShoppingStatus, StorageLocation, VoteChoice,
+  MealRating, MemberRole, Mood, PlanStatus, Portion, ShoppingStatus, StorageLocation, TasteSlot, VoteChoice,
 } from '../api/types';
 
 /** Latvian singular/plural: n ending in 1 but not 11 → singular form. */
@@ -112,6 +112,11 @@ export const voteLabel: Record<VoteChoice, string> = {
   want: 'Gribu',
   ok: 'Der',
   no: 'Negribu',
+};
+
+export const tasteSlotLabel: Record<TasteSlot, string> = {
+  tonight: 'Šovakar',
+  tomorrow: 'Rīt',
 };
 
 export const ratingLabel: Record<MealRating, string> = {
@@ -574,6 +579,47 @@ export const L = {
     reminderDenied: 'Atļauj paziņojumus ierīces iestatījumos, lai saņemtu atgādinājumu.',
     notifTitle: 'Ko ēdam šodien? 🍽️',
     notifBody: 'Uzspēlē Pusdienu spēli un izvēlies, ko gatavot!',
+  },
+  taste: {
+    title: 'Garšas tests',
+    homeCardBody: 'Atbildi uz dažiem jautājumiem — atradīsim, ko ēst.',
+    intro: 'Atbildiet katrs uz dažiem jautājumiem par noskaņu, un AI izvēlēsies, ko ēst.',
+    newTest: 'Jauns tests',
+    forWhen: 'Kuram ēdienam?',
+    howMany: 'Cik jautājumu?',
+    howManyHint: 'No 5 līdz 20 jautājumiem.',
+    questionsCount: (n: number) => count(n, 'jautājums', 'jautājumi'),
+    start: 'Sākt testu',
+    generating: 'Sagatavoju jautājumus…',
+    activeLabel: 'Aktīvs tests',
+    activeBody: (name: string) => `${name} sāka Garšas testu.`,
+    continueTest: 'Turpināt testu',
+    yourTurn: 'Tava kārta atbildēt',
+    progress: (done: number, total: number) => `Atbildēts: ${done} no ${total}`,
+    submit: 'Iesniegt atbildes',
+    submitting: 'Saglabāju…',
+    reveal: 'Rādīt rezultātu',
+    revealing: 'Izvēlos vakariņas…',
+    waiting: 'Gaidām pārējos mājiniekus…',
+    answeredBy: (n: number) => `${count(n, 'atbilde', 'atbildes')} saņemtas`,
+    resultTitle: 'Jūsu ēdiens',
+    whyThis: 'Kāpēc tieši šis',
+    cook: 'Gatavot šo',
+    openRecipe: 'Atvērt recepti',
+    addMissing: 'Pievienot trūkstošo pirkumiem',
+    addedToList: 'Pievienots pirkumu sarakstam',
+    newRound: 'Jauns tests',
+    noResult: 'Neizdevās izvēlēties. Pamēģini vēlreiz.',
+    loadError: 'Neizdevās ielādēt testu.',
+    notifTitle: 'Garšas tests gaida! 🍽️',
+    notifBody: 'Atbildi uz jautājumiem — izvēlēsimies, ko ēst.',
+    scale: {
+      no2: 'Noteikti nē',
+      no1: 'Drīzāk nē',
+      mid: 'Nezinu',
+      yes1: 'Drīzāk jā',
+      yes2: 'Noteikti jā',
+    },
   },
   errors: {
     sign_in_required: 'Jāpierakstās, lai turpinātu.',
