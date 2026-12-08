@@ -48,7 +48,7 @@ final class OnboardingShots: ShotCase {
         let finish = element(app, "onboarding.finish")
         tap(app, "onboarding.finish")
         XCTAssertTrue(waitGone(finish, timeout: 15), "onboarding cover did not dismiss")
-        XCTAssertTrue(element(app, "tabbar").waitForExistence(timeout: 10), "Šovakar did not appear")
+        XCTAssertTrue(element(app, "tab.tonight").waitForExistence(timeout: 10), "Šovakar did not appear")
         shot(app, "00f-pirmais-sovakars", wait: 0.7)
     }
 
@@ -89,7 +89,7 @@ final class OnboardingShots: ShotCase {
         shot(app, "00e-Pievienoties-no-ievada", wait: 0.9)
         tap(app, "join.submit")
         XCTAssertTrue(waitGone(boxes, timeout: 12), "join sheet did not dismiss")
-        XCTAssertTrue(element(app, "tabbar").waitForExistence(timeout: 10), "Šovakar did not appear after joining")
+        XCTAssertTrue(element(app, "tab.tonight").waitForExistence(timeout: 10), "Šovakar did not appear after joining")
         shot(app, "00e-Pievienoties-sovakars", wait: 1.6)
     }
 

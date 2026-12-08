@@ -68,11 +68,15 @@ struct RootView: View {
             }
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            GameTabBar(selection: Binding(get: { router.tab }, set: { router.select($0) }),
-                       badges: [.shopping: model.shoppingOpenCount])
-                .accessibilityIdentifier("tabbar")
+            // Only on tab roots: pushed screens own the bottom edge (Gatavot!, Iesniegt…).
+            if (router.paths[router.tab]?.count ?? 0) == 0 {
+                GameTabBar(selection: Binding(get: { router.tab }, set: { router.select($0) }),
+                           badges: [.shopping: model.shoppingOpenCount])
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+            }
         }
-        .toastHost(active: router.sheet == nil && router.cover == nil, bottomPadding: 96)
+        .animation(Motion.standard, value: router.paths[router.tab]?.count ?? 0)
+        .toastHost(active: router.sheet == nil && router.cover == nil, bottomPadding: (router.paths[router.tab]?.count ?? 0) == 0 ? 96 : 84)
         .sheet(item: $router.sheet) { sheet in
             sheetView(sheet)
                 .presentationBackground(Palette.bg)
