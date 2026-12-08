@@ -1,0 +1,118 @@
+# XcodeGen spec for the native SwiftUI Virtuve (v2 "Spēle" redesign).
+# `xcodegen generate` (run in native/) produces Virtuve.xcodeproj on the macOS runner.
+# The project is generated, never committed, so it cannot drift from the sources.
+name: Virtuve
+options:
+  bundleIdPrefix: lv.virtuve
+  createIntermediateGroups: true
+  deploymentTarget:
+    iOS: "17.0"
+  minimumXcodeGenVersion: "2.38.0"
+
+packages:
+  Supabase:
+    url: https://github.com/supabase/supabase-swift
+    from: "2.20.0"
+
+settings:
+  base:
+    MARKETING_VERSION: "2.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: NO
+    ASSETCATALOG_COMPILER_GENERATE_ASSET_SYMBOLS: NO
+
+targets:
+  Virtuve:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: Virtuve
+    dependencies:
+      - package: Supabase
+        product: Supabase
+    entitlements:
+      path: Virtuve/Virtuve.entitlements
+      properties:
+        com.apple.developer.applesignin: [Default]
+    info:
+      path: Virtuve/Info.plist
+      properties:
+        CFBundleDisplayName: "Virtuve"
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: lv
+        CFBundleLocalizations: [lv]
+        CFBundleAllowMixedLocalizations: true
+        CFBundleURLTypes:
+          - CFBundleURLName: lv.virtuve.app
+            CFBundleURLSchemes: [virtuve]
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UIUserInterfaceStyle: Light
+        NSPhotoLibraryUsageDescription: "Virtuve izmanto attēlus, lai nolasītu receptes no ekrānšāviņiem."
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: lv.virtuve.app
+        PRODUCT_NAME: Virtuve
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: "Apple Distribution"
+
+  VirtuveTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: VirtuveTests
+    dependencies:
+      - target: Virtuve
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: lv.virtuve.app.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/Virtuve.app/Virtuve
+        BUNDLE_LOADER: $(TEST_HOST)
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_IDENTITY: ""
+
+  VirtuveUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: VirtuveUITests
+    dependencies:
+      - target: Virtuve
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: lv.virtuve.app.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Virtuve
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_IDENTITY: ""
+
+schemes:
+  Virtuve:
+    build:
+      targets:
+        Virtuve: all
+        VirtuveTests: [test]
+        VirtuveUITests: [test]
+    test:
+      config: Debug
+      targets:
+        - VirtuveTests
+        - VirtuveUITests
+    archive:
+      config: Release
+    run:
+      config: Debug
