@@ -200,23 +200,24 @@ enum Quantity {
     /// "pēc garšas" etc. untouched.
     static func scale(_ qty: String, by factor: Double) -> String {
         guard !qty.isEmpty, factor.isFinite, factor != 1 else { return qty }
-        let s = qty.trimmed
+        let s: String = qty.trimmed
+        func num(_ sub: Substring) -> Double? { Double(String(sub).trimmed.replacingOccurrences(of: ",", with: ".")) }
+        func rest(after r: Range<String.Index>) -> String { String(s[r.upperBound...]).trimmed }
         // range a-b
         if let m = s.range(of: #"^\d+(?:[.,]\d+)?\s*-\s*\d+(?:[.,]\d+)?"#, options: .regularExpression) {
-            let parts = s[m].replacingOccurrences(of: ",", with: ".").split(separator: "-").map { Double($0.trimmed) }
-            guard parts.count == 2, let a = parts[0], let b = parts[1] else { return qty }
-            let rest = s[m.upperBound...].trimmed
-            return "\(fmt(a * factor))–\(fmt(b * factor)) \(rest)".trimmed
+            let parts: [Substring] = s[m].split(separator: "-")
+            guard parts.count == 2, let a = num(parts[0]), let b = num(parts[1]) else { return qty }
+            return (fmt(a * factor) + "–" + fmt(b * factor) + " " + rest(after: m)).trimmed
         }
         // fraction a/b
         if let m = s.range(of: #"^\d+\s*/\s*\d+"#, options: .regularExpression) {
-            let parts = s[m].split(separator: "/").map { Double($0.trimmed) }
-            guard parts.count == 2, let a = parts[0], let b = parts[1], b != 0 else { return qty }
-            return "\(fmt(a / b * factor)) \(s[m.upperBound...].trimmed)".trimmed
+            let parts: [Substring] = s[m].split(separator: "/")
+            guard parts.count == 2, let a = num(parts[0]), let b = num(parts[1]), b != 0 else { return qty }
+            let v: Double = a / b * factor
+            return (fmt(v) + " " + rest(after: m)).trimmed
         }
-        if let m = s.range(of: #"^\d+(?:[.,]\d+)?"#, options: .regularExpression),
-           let v = Double(s[m].replacingOccurrences(of: ",", with: ".")) {
-            return "\(fmt(v * factor)) \(s[m.upperBound...].trimmed)".trimmed
+        if let m = s.range(of: #"^\d+(?:[.,]\d+)?"#, options: .regularExpression), let v = num(s[m]) {
+            return (fmt(v * factor) + " " + rest(after: m)).trimmed
         }
         return qty
     }
