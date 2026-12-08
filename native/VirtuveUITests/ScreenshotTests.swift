@@ -4,7 +4,7 @@ import XCTest
 final class ScreenshotTests: ShotCase {
     func testTabRoots() {
         let app = launch()
-        XCTAssertTrue(app.otherElements["tabbar"].waitForExistence(timeout: 12) || app.buttons["Šovakar"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "tab.tonight").firstMatch.waitForExistence(timeout: 12))
         for (tab, name) in [("recipes", "00-tab-Receptes"), ("kitchen", "00-tab-Virtuve"), ("shopping", "00-tab-Pirkumi"), ("household", "00-tab-Mes")] {
             tap(app, "tab.\(tab)")
             shot(app, name, wait: 1.2)
