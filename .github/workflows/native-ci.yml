@@ -1,0 +1,90 @@
+name: Native iOS CI
+
+on:
+  push:
+    branches: [master, native-v2]
+    paths:
+      - "native/**"
+      - ".github/workflows/native-ci.yml"
+  pull_request:
+    paths:
+      - "native/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Runner + Xcode
+        run: |
+          sw_vers
+          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          [ -z "$X" ] && X=$(ls -d /Applications/Xcode_*.app 2>/dev/null | sort -V | tail -1)
+          [ -z "$X" ] && { echo "No Xcode found on runner"; exit 1; }
+          sudo xcode-select -s "$X"
+          xcodebuild -version
+
+      - name: Generate Xcode project
+        working-directory: native
+        run: |
+          brew install xcodegen
+          xcodegen generate
+          xcodebuild -list -project Virtuve.xcodeproj
+
+      - name: Pick a simulator that exists on this image
+        id: sim
+        run: |
+          xcrun simctl list devices available | grep -E "iPhone" | head -20
+          NAME=$(xcrun simctl list devices available | grep -oE "iPhone 1[6-9] Pro Max" | sort -u | sort -V | tail -1)
+          if [ -z "$NAME" ]; then NAME=$(xcrun simctl list devices available | grep -oE "iPhone 1[5-9] Pro" | sort -u | sort -V | tail -1); fi
+          if [ -z "$NAME" ]; then NAME=$(xcrun simctl list devices available | grep -oE "iPhone [0-9]+( Pro)?" | sort -u | sort -V | tail -1); fi
+          echo "Using simulator: $NAME"
+          echo "name=$NAME" >> "$GITHUB_OUTPUT"
+
+      - name: Build + unit tests
+        working-directory: native
+        run: |
+          xcodebuild test             -project Virtuve.xcodeproj             -scheme Virtuve             -configuration Debug             -destination "platform=iOS Simulator,name=${{ steps.sim.outputs.name }}"             -derivedDataPath "$RUNNER_TEMP/dd"             -only-testing:VirtuveTests             -parallel-testing-enabled NO             CODE_SIGNING_ALLOWED=NO > "$RUNNER_TEMP/xcodebuild.log" 2>&1 || true
+          grep -E "error:|Test Case .* failed|Executed [0-9]+ tests|[*][*] (TEST|BUILD)" "$RUNNER_TEMP/xcodebuild.log" | sort -u | head -150 || true
+          grep -qF "** TEST SUCCEEDED **" "$RUNNER_TEMP/xcodebuild.log"
+
+      - name: UI tests (journeys + screenshots)
+        working-directory: native
+        env:
+          TEST_RUNNER_SCREENSHOT_DIR: ${{ runner.temp }}/screenshots
+        run: |
+          mkdir -p "$RUNNER_TEMP/screenshots"
+          xcodebuild test             -project Virtuve.xcodeproj             -scheme Virtuve             -configuration Debug             -destination "platform=iOS Simulator,name=${{ steps.sim.outputs.name }}"             -derivedDataPath "$RUNNER_TEMP/dd"             -only-testing:VirtuveUITests             -resultBundlePath "$RUNNER_TEMP/Virtuve-UI.xcresult"             -parallel-testing-enabled NO             CODE_SIGNING_ALLOWED=NO > "$RUNNER_TEMP/xcodebuild-ui.log" 2>&1 || true
+          grep -E "error:|Test Case .* (failed|passed)|Executed [0-9]+ tests|[*][*] (TEST|BUILD)" "$RUNNER_TEMP/xcodebuild-ui.log" | sort -u | head -150 || true
+          ls "$RUNNER_TEMP/screenshots" | head -80 || true
+          grep -qF "** TEST SUCCEEDED **" "$RUNNER_TEMP/xcodebuild-ui.log"
+
+      - name: Keep screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: ${{ runner.temp }}/screenshots
+          retention-days: 14
+          if-no-files-found: ignore
+
+      - name: Keep result bundle + log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: |
+            ${{ runner.temp }}/xcodebuild.log
+            ${{ runner.temp }}/xcodebuild-ui.log
+          retention-days: 7
+          if-no-files-found: ignore
