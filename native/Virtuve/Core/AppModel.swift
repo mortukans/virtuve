@@ -328,7 +328,8 @@ final class AppModel {
     /// Creates the household (onboarding 00d / 10g). Optional settings + diet/never prefs for me.
     func createHousehold(name: String, settings: HouseholdSettings? = nil, myPrefs: MemberPrefs? = nil) async throws {
         var h = try await backend.createHousehold(name: name)
-        if let settings { h = try await backend.updateHousehold(h.id, name: nil, settings: settings) }
+        // Settings are best effort: the household exists now, so never throw (a retry would create a second one).
+        if let settings, let updated = try? await backend.updateHousehold(h.id, name: nil, settings: settings) { h = updated }
         if let myPrefs, let me = h.members.first(where: { $0.userId == userID }) {
             _ = try? await backend.updateMember(me.id, patch: MemberPatch(prefs: myPrefs))
         }
@@ -494,8 +495,9 @@ final class AppModel {
     }
 
     /// Adds a recipe's missing ingredients. Toast "{n} preces pievienotas pirkumiem" + Atsaukt.
-    func addMissingToShopping(_ recipe: Recipe) async {
-        guard let hh = householdID else { return }
+    @discardableResult
+    func addMissingToShopping(_ recipe: Recipe) async -> Bool {
+        guard let hh = householdID else { return false }
         do {
             let before = Set(shopping.map(\.id))
             let added = try await backend.addMissingFromRecipe(hh, recipeID: recipe.id)
@@ -508,8 +510,10 @@ final class AppModel {
                     await self.reload(.shopping)
                 }
             })
+            return true
         } catch {
             failToast { Task { await self.addMissingToShopping(recipe) } }
+            return false
         }
     }
 

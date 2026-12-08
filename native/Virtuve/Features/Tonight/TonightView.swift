@@ -1,9 +1,830 @@
-//  STUB — replaced by the feature implementation.
+//  TonightView.swift — 01 Šovakar (tab 1 root): 01a default, 01b live vote/quiz,
+//  01c dinner decided, 01d new household. Spec: specs/01-Sovakar.md, mockups v2-01a…d.
+//
+//  Order of blocks (each hidden when empty): header (household pill + bell) · greeting ·
+//  live cards · "Šovakar ēd" · tonight (decided dish OR "Ātrās idejas") · game-mode tiles ·
+//  "Sākuma uzdevumi" (new house) OR "Šīs nedēļas ceļš".
 
 import SwiftUI
 
 struct TonightView: View {
+    @Environment(AppModel.self) private var model
+    @Environment(AppRouter.self) private var router
+
     var body: some View {
-        Text("01a Šovakar").font(.vTitle).frame(maxWidth: .infinity, maxHeight: .infinity).background(Palette.bg)
+        Group {
+            if model.household == nil {
+                NoHouseholdView(color: Palette.accent)
+            } else {
+                content
+            }
+        }
+        .background(Palette.bg.ignoresSafeArea())
+        .overlay {
+            if celebrate {
+                ConfettiView().ignoresSafeArea().allowsHitTesting(false)
+            }
+        }
+        .navigationTitle("Šovakar")
+        .toolbar(.hidden, for: .navigationBar)
+        .task(id: celebrationKey) { await celebrateFirstLoadIfNeeded() }
+    }
+
+    // MARK: first load after onboarding (00d → 01): confetti once
+
+    private static let celebrateKey = "virtuve.celebrateFirstLoad"
+    @State private var celebrate = false
+
+    /// Re-evaluated when the household appears and when the onboarding cover goes away.
+    private var celebrationKey: String { "\(model.householdID ?? "-")|\(router.cover == nil)" }
+
+    private func celebrateFirstLoadIfNeeded() async {
+        guard model.household != nil, router.cover == nil,
+              UserDefaults.standard.bool(forKey: Self.celebrateKey) else { return }
+        UserDefaults.standard.removeObject(forKey: Self.celebrateKey)
+        // Unstructured so a `.task(id:)` restart can't cancel it halfway (confetti stuck on).
+        Task { @MainActor in
+            try? await Task.sleep(nanoseconds: 350_000_000)   // let the cover finish sliding away
+            celebrate = true
+            Haptics.success()
+            try? await Task.sleep(nanoseconds: 3_600_000_000)
+            celebrate = false
+        }
+    }
+
+    private var content: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: Space.lg) {
+                TonightHeader()
+                greeting
+                stateBody
+            }
+            .padding(.bottom, Space.xl)
+        }
+        .scrollIndicators(.hidden)
+        .refreshable { await model.refreshAll() }
+        .task { await model.loadLibraryIfNeeded() }
+    }
+
+    private var greeting: some View {
+        Text("\(Day.greeting())! Ko ēdam šovakar?")
+            .font(.vLargeTitle)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.horizontal, Space.lg)
+            .accessibilityAddTraits(.isHeader)
+            .accessibilityIdentifier("tonight.greeting")
+    }
+
+    @ViewBuilder private var stateBody: some View {
+        switch model.loadState {
+        case .failed:
+            ErrorState { Task { await model.refreshAll() } }
+                .frame(maxWidth: .infinity)
+                .padding(.top, Space.xl)
+        case .idle, .loading:
+            loadingBody
+        case .loaded:
+            loadedBody
+        }
+    }
+
+    private var loadingBody: some View {
+        VStack(spacing: Space.lg) {
+            SkeletonCard(imageHeight: 60)
+            SkeletonCard(imageHeight: 140)
+            SkeletonCard(imageHeight: 90)
+        }
+        .padding(.horizontal, Space.md)
+    }
+
+    // MARK: loaded
+
+    private var isNewHouse: Bool {
+        model.history.isEmpty && !TonightStartTask.all.allSatisfy { isDone($0) }
+    }
+
+    private func isDone(_ task: TonightStartTask) -> Bool {
+        if model.startTasksDone.contains(task.key) { return true }
+        switch task {
+        case .food: return !model.kitchenItems.isEmpty
+        case .invite: return model.members.count > 1
+        case .plan: return model.plan.contains { $0.planDate >= Day.todayISO && $0.hasRecipe }
+        }
+    }
+
+    private var hasLive: Bool { model.activeVote?.isOpen == true || model.activeTaste != nil }
+
+    @ViewBuilder private var loadedBody: some View {
+        let decidedID = model.tonightRecipeID
+        let newHouse = isNewHouse
+        VStack(spacing: Space.lg) {
+            if hasLive {
+                TonightLiveCards().riseIn(0)
+            }
+            if !model.members.isEmpty {
+                TonightAttendanceCard().riseIn(1)
+            }
+            if let decidedID {
+                TonightDecidedCard(recipeID: decidedID).dealIn(0)
+            } else {
+                TonightIdeasCard(photos: ideaPhotos) { router.present(.composer(ComposerSeed())) }
+                    .riseIn(2)
+            }
+            if decidedID == nil && !newHouse {
+                TonightModeTiles().riseIn(3)
+            }
+            if newHouse {
+                TonightStartTasks(done: TonightStartTask.all.filter { isDone($0) }).riseIn(4)
+            } else {
+                TonightWeekPath().riseIn(4)
+            }
+        }
+        .padding(.horizontal, Space.md)
+    }
+
+    /// Three photos for the "Ātrās idejas" card (library recipes with images, stable order).
+    private var ideaPhotos: [Recipe] {
+        let source = model.library.isEmpty ? model.savedRecipes : model.library
+        return Array(source.filter { $0.imageURL != nil }.prefix(3))
+    }
+}
+
+// MARK: - Header: household pill + reminder bell
+
+private struct TonightHeader: View {
+    @Environment(AppModel.self) private var model
+    @Environment(AppRouter.self) private var router
+    @State private var reminderOn = LocalNotifications.reminderEnabled
+    @State private var busy = false
+
+    var body: some View {
+        HStack(alignment: .center) {
+            pill
+            Spacer(minLength: Space.sm)
+            RoundButton(systemImage: reminderOn ? "bell.fill" : "bell",
+                        accessibilityLabel: reminderOn ? "Izslēgt atgādinājumu 12:00" : "Ieslēgt atgādinājumu 12:00",
+                        fill: reminderOn ? Palette.accent : Palette.surface) { toggleReminder() }
+                .disabled(busy)
+                .accessibilityIdentifier("tonight.bell")
+        }
+        .padding(.horizontal, Space.md)
+        .padding(.top, Space.xs)
+    }
+
+    @ViewBuilder private var pill: some View {
+        if model.households.count > 1 {
+            Menu {
+                ForEach(model.households) { h in
+                    Button {
+                        Task { await model.selectHousehold(h.id) }
+                    } label: {
+                        if h.id == model.householdID {
+                            Label(h.name, systemImage: "checkmark")
+                        } else {
+                            Text(h.name)
+                        }
+                    }
+                }
+                Divider()
+                Button { router.select(.household) } label: { Label("Mūsu komanda", systemImage: "person.2") }
+            } label: {
+                pillLabel(chevron: true)
+            }
+            .accessibilityIdentifier("tonight.household")
+        } else {
+            Button { router.select(.household) } label: { pillLabel(chevron: false) }
+                .buttonStyle(ChunkyPressStyle(shadow: 2))
+                .accessibilityIdentifier("tonight.household")
+        }
+    }
+
+    private func pillLabel(chevron: Bool) -> some View {
+        HStack(spacing: 8) {
+            Image(systemName: "house").font(.system(size: 15, weight: .bold))
+            Text(model.household?.name ?? "").font(.vBody).lineLimit(1)
+            if chevron { Image(systemName: "chevron.down").font(.caption.weight(.bold)) }
+        }
+        .foregroundStyle(Palette.ink)
+        .padding(.horizontal, 16)
+        .frame(minHeight: 40)
+        .background(Palette.surface, in: Capsule())
+        .overlay(Capsule().strokeBorder(Palette.ink, lineWidth: Size.outline))
+        .contentShape(Capsule())
+        .accessibilityLabel(Text("Mājsaimniecība: \(model.household?.name ?? "")"))
+    }
+
+    private func toggleReminder() {
+        let want = !reminderOn
+        busy = true
+        Task {
+            let outcome = await TonightReminder.set(want)
+            busy = false
+            switch outcome {
+            case .on:
+                reminderOn = true
+                model.toast(TonightReminder.onText, systemImage: "bell")
+            case .off:
+                reminderOn = false
+                model.toast(TonightReminder.offText, systemImage: "bell.slash")
+            case .denied:
+                reminderOn = false
+                model.toast(TonightReminder.deniedText, actionTitle: "Atvērt") { LocalNotifications.openSettings() }
+            }
+        }
+    }
+}
+
+// MARK: - 01b live cards (vote first, then quiz)
+
+private struct TonightLiveCards: View {
+    @Environment(AppModel.self) private var model
+    @Environment(AppRouter.self) private var router
+
+    var body: some View {
+        VStack(spacing: Space.md) {
+            if let vote = model.activeVote, vote.isOpen {
+                voteCard(vote)
+            }
+            if let test = model.activeTaste {
+                quizCard(test)
+            }
+        }
+    }
+
+    private var voterCount: Int { max(1, model.members.filter { $0.userId != nil }.count) }
+
+    private func voteCard(_ vote: VoteSession) -> some View {
+        let voted = vote.voterIDs.contains(model.userID ?? "-")
+        let starter = vote.createdBy == model.userID ? "Tu sāki" : "\(model.memberByUser(vote.createdBy)?.displayName ?? "Kāds") sāka"
+        let line = "\(starter) · \(vote.voterIDs.count) no \(max(voterCount, vote.voterIDs.count)) nobalsoja"
+        return Button { router.present(.vote(sessionID: vote.id)) } label: {
+            HStack(spacing: Space.sm) {
+                TonightIconSticker(systemImage: "person.2", fill: Palette.surface, size: 52).wiggle()
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Balsojums notiek!").font(.vCardTitle).lineLimit(1).minimumScaleFactor(0.8)
+                    Text(line).font(.vSub).lineLimit(2)
+                }
+                Spacer(minLength: 4)
+                if voted {
+                    Image(systemName: "chevron.right").font(.headline.weight(.bold))
+                } else {
+                    Text("Balsot").font(.vButton)
+                        .padding(.horizontal, 18).frame(height: 46)
+                        .background(Palette.lemon, in: Capsule())
+                        .overlay(Capsule().strokeBorder(Palette.ink, lineWidth: Size.outline))
+                        .background(Capsule().fill(Palette.ink).offset(y: 3))
+                        .pulseRing(color: Palette.lemon)
+                }
+            }
+            .foregroundStyle(Palette.ink)
+            .padding(Space.md)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .sticker(Palette.sky, radius: Radius.card, shadow: 5)
+        }
+        .buttonStyle(ChunkyPressStyle())
+        .accessibilityElement(children: .combine)
+        .accessibilityHint(voted ? Text("Atvērt balsojumu") : Text("Balsot"))
+        .accessibilityIdentifier("tonight.liveVote")
+    }
+
+    private func quizCard(_ test: TasteTest) -> some View {
+        let answered = test.answered(by: model.userID)
+        let starter = test.createdBy == model.userID ? "Tu sāki" : "\(test.createdByName.isEmpty ? "Kāds" : test.createdByName) sāka"
+        let line = answered ? "\(starter) · gaidām pārējos" : "\(starter) · tava kārta!"
+        return Button { router.push(.tasteQuiz(id: test.id)) } label: {
+            HStack(spacing: Space.sm) {
+                TonightIconSticker(systemImage: "sparkles", fill: Palette.grape, size: 52)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Garšas tests").font(.vCardTitle)
+                    Text(line).font(.vSub).lineLimit(2)
+                }
+                Spacer(minLength: 4)
+                Image(systemName: "chevron.right").font(.headline.weight(.bold))
+            }
+            .foregroundStyle(Palette.ink)
+            .padding(Space.md)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .sticker(Palette.grapeSoft, radius: Radius.card, shadow: 5)
+        }
+        .buttonStyle(ChunkyPressStyle())
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("tonight.liveQuiz")
+    }
+}
+
+// MARK: - "Šovakar ēd" attendance
+
+private struct TonightAttendanceCard: View {
+    @Environment(AppModel.self) private var model
+    @Environment(AppRouter.self) private var router
+
+    var body: some View {
+        HStack(alignment: .center, spacing: Space.sm) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Šovakar ēd").font(.vCardTitle)
+                Text("\(model.eatersTonight.count) no \(model.members.count)")
+                    .font(.vSub).foregroundStyle(Palette.label2).rollingNumber()
+            }
+            .accessibilityElement(children: .combine)
+            Spacer(minLength: 4)
+            ViewThatFits(in: .horizontal) {
+                avatars
+                ScrollView(.horizontal, showsIndicators: false) { avatars }
+            }
+        }
+        .padding(.leading, Space.lg).padding(.trailing, Space.md).padding(.vertical, Space.md)
+        .sticker(radius: Radius.card, shadow: 5)
+    }
+
+    private var avatars: some View {
+        HStack(spacing: 4) {
+            ForEach(model.members) { m in
+                AttendanceToggle(name: m.displayName, initial: m.initial, color: model.color(for: m), isEating: binding(m))
+                    .accessibilityIdentifier("tonight.attendance.\(m.displayName)")
+            }
+            if model.members.count == 1 {
+                Button { router.present(.invite) } label: {
+                    VStack(spacing: 6) {
+                        Image(systemName: "plus").font(.system(size: 20, weight: .bold))
+                            .frame(width: 44, height: 44)
+                            .overlay(Circle().strokeBorder(Palette.ink, style: StrokeStyle(lineWidth: 2, dash: [5, 4])))
+                        Text("Uzaicināt").font(.vCaption).foregroundStyle(Palette.label3)
+                    }
+                    .frame(minWidth: 58)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(Text("Uzaicināt mājiniekus"))
+                .accessibilityIdentifier("tonight.invite")
+            }
+        }
+    }
+
+    private func binding(_ m: Member) -> Binding<Bool> {
+        Binding(get: { model.isHomeTonight(m) },
+                set: { value in Task { await model.setTonight(m, home: value) } })
+    }
+}
+
+// MARK: - "Ātrās idejas" game-mode card (the screen's ONE primary action)
+
+private struct TonightIdeasCard: View {
+    let photos: [Recipe]
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack(alignment: .center, spacing: Space.xs) {
+                VStack(alignment: .leading, spacing: Space.xs) {
+                    Label("3 IDEJAS", systemImage: "bolt.fill")
+                        .font(.vCaption)
+                        .padding(.horizontal, 12).frame(height: 30)
+                        .background(Palette.surface, in: Capsule())
+                        .overlay(Capsule().strokeBorder(Palette.ink, lineWidth: Size.outline))
+                    Text("Ātrās idejas").font(.vLargeTitle).lineLimit(2).minimumScaleFactor(0.8)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Text("AI izvēlas 3 ēdienus no tā, kas mājās").font(.vSub)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                TonightPhotoFan(photos: photos)
+                    .frame(width: 136, height: 150)
+            }
+            .foregroundStyle(Palette.ink)
+            .padding(Space.lg)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .sticker(Palette.accent, radius: Radius.card, shadow: 5)
+        }
+        .buttonStyle(ChunkyPressStyle())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text("Ātrās idejas. AI izvēlas 3 ēdienus no tā, kas mājās"))
+        .accessibilityAddTraits(.isButton)
+        .accessibilityIdentifier("tonight.ideas")
+    }
+}
+
+/// Three overlapping food photos dealt onto the "Ātrās idejas" card.
+private struct TonightPhotoFan: View {
+    let photos: [Recipe]
+    private let slots: [(x: CGFloat, y: CGFloat, angle: Double, size: CGFloat)] = [
+        (18, -26, 8, 92), (-30, 34, -6, 74), (34, 36, 10, 80),
+    ]
+    private let fallback: [(String, Color)] = [("fork.knife", Palette.mint), ("carrot", Palette.tomato), ("fish", Palette.sky)]
+
+    var body: some View {
+        ZStack {
+            ForEach(0..<3, id: \.self) { i in
+                tile(i)
+                    .frame(width: slots[i].size, height: slots[i].size)
+                    .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+                    .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(Palette.ink, lineWidth: Size.outline))
+                    .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Palette.ink).offset(y: 3))
+                    .rotationEffect(.degrees(slots[i].angle))
+                    .offset(x: slots[i].x, y: slots[i].y)
+                    .dealIn(i)
+            }
+        }
+        .accessibilityHidden(true)
+    }
+
+    @ViewBuilder private func tile(_ i: Int) -> some View {
+        if i < photos.count {
+            RecipeImage(url: photos[i].imageURL, title: "")
+        } else {
+            ZStack {
+                fallback[i].1
+                Image(systemName: fallback[i].0).font(.system(size: 30, weight: .bold)).foregroundStyle(Palette.ink)
+            }
+        }
+    }
+}
+
+// MARK: - Game-mode tiles: Švīko + Garšas tests
+
+private struct TonightModeTiles: View {
+    @Environment(AppModel.self) private var model
+    @Environment(AppRouter.self) private var router
+
+    var body: some View {
+        HStack(spacing: Space.md) {
+            TonightModeTile(title: "Švīko", subtitle: "Garšo vai nē?", symbol: "heart.fill", fill: Palette.pink) {
+                router.push(.game)
+            }
+            .accessibilityIdentifier("tonight.game")
+            TonightModeTile(title: "Garšas tests", subtitle: "Visi atbild, AI izlemj", symbol: "sparkles", fill: Palette.grape) {
+                router.push(.tasteQuiz(id: model.activeTaste?.id))
+            }
+            .accessibilityIdentifier("tonight.quiz")
+        }
+    }
+}
+
+private struct TonightModeTile: View {
+    let title: String
+    let subtitle: String
+    let symbol: String
+    let fill: Color
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            VStack(alignment: .leading, spacing: 4) {
+                TonightIconSticker(systemImage: symbol, fill: Palette.surface, size: 50).wiggle()
+                Spacer(minLength: Space.md)
+                Text(title).font(.vCardTitle).lineLimit(1).minimumScaleFactor(0.7)
+                Text(subtitle).font(.vSub).lineLimit(2).minimumScaleFactor(0.8)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .foregroundStyle(Palette.ink)
+            .padding(Space.md)
+            .frame(maxWidth: .infinity, minHeight: 156, alignment: .topLeading)
+            .sticker(fill, radius: Radius.card, shadow: 5)
+        }
+        .buttonStyle(ChunkyPressStyle())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text("\(title). \(subtitle)"))
+        .accessibilityAddTraits(.isButton)
+    }
+}
+
+// MARK: - 01c decided: tonight's dish
+
+private struct TonightDecidedCard: View {
+    let recipeID: String
+    @Environment(AppModel.self) private var model
+    @Environment(AppRouter.self) private var router
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var recipe: Recipe?
+    @State private var stampShown = false
+
+    private var title: String { recipe?.title ?? model.tonightEntry?.recipeTitle ?? "Šovakar" }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Button { router.push(.recipe(id: recipeID)) } label: { photo }
+                .buttonStyle(.plain)
+                .accessibilityLabel(Text("Atvērt recepti \(title)"))
+                .accessibilityIdentifier("tonight.dish")
+            Rectangle().fill(Palette.ink).frame(height: Size.outline)
+            details
+        }
+        .clipShape(RoundedRectangle(cornerRadius: Radius.card, style: .continuous))
+        .sticker(radius: Radius.card, shadow: 5)
+        .task(id: recipeID) { recipe = try? await model.recipe(recipeID) }
+        .onAppear {
+            withAnimation(reduceMotion ? .easeOut(duration: 0.2) : Motion.pop.delay(0.3)) { stampShown = true }
+        }
+    }
+
+    private var photo: some View {
+        Color.clear
+            .frame(maxWidth: .infinity)
+            .frame(height: 190)
+            .overlay { RecipeImage(url: recipe?.imageURL, title: title) }
+            .clipped()
+            .contentShape(Rectangle())
+            .overlay(alignment: .topLeading) { sourceTag.padding(Space.sm) }
+            .overlay(alignment: .topTrailing) { stamp.padding(Space.sm) }
+    }
+
+    private var sourceTag: some View {
+        let source = TonightDishSource.current(recipeID: recipeID)
+        return Label(source.title, systemImage: source.symbol)
+            .font(.vCaption)
+            .foregroundStyle(Palette.ink)
+            .padding(.horizontal, 12).frame(height: 32)
+            .background(Palette.surface, in: Capsule())
+            .overlay(Capsule().strokeBorder(Palette.ink, lineWidth: Size.outline))
+    }
+
+    private var stamp: some View {
+        Label("IZLEMTS!", systemImage: "checkmark")
+            .font(.vCaption)
+            .foregroundStyle(Palette.ink)
+            .padding(.horizontal, 12).frame(height: 32)
+            .background(Palette.mint, in: Capsule())
+            .overlay(Capsule().strokeBorder(Palette.ink, lineWidth: Size.outline))
+            .background(Capsule().fill(Palette.ink).offset(y: 3))
+            .rotationEffect(.degrees(-6))
+            .scaleEffect(stampShown || reduceMotion ? 1 : 2.2)
+            .opacity(stampShown ? 1 : 0)
+            .accessibilityLabel(Text("Izlemts"))
+    }
+
+    private var details: some View {
+        VStack(alignment: .leading, spacing: Space.sm) {
+            Text("ŠOVAKAR ĒDAM").font(.vCaption).foregroundStyle(Palette.label2).tracking(0.4)
+            Text(title).font(.vTitle).lineLimit(3).fixedSize(horizontal: false, vertical: true)
+            meta
+            HStack(spacing: Space.sm) {
+                Button { router.startCooking(recipeID: recipeID) } label: {
+                    VButtonLabel(title: "Gatavot!", systemImage: "flame")
+                }
+                .buttonStyle(.vPrimary)
+                .breathe()
+                .accessibilityIdentifier("tonight.cook")
+                Button { router.present(.composer(ComposerSeed())) } label: { VButtonLabel(title: "Mainīt") }
+                    .buttonStyle(.vSecondary)
+                    .frame(width: 118)
+                    .accessibilityIdentifier("tonight.change")
+            }
+            .padding(.top, Space.xs)
+        }
+        .padding(Space.lg)
+    }
+
+    @ViewBuilder private var meta: some View {
+        if let recipe {
+            let have = TonightHave(recipe, haveNames: model.haveNames)
+            FlowLayout(spacing: Space.xs) {
+                TonightChip(text: RecipeInfo.minutes(recipe.timeTotalMin), systemImage: "clock")
+                if have.total > 0 {
+                    TonightChip(text: have.haveText, systemImage: "checkmark", fill: Palette.mintSoft)
+                }
+                if let buy = have.buyText {
+                    TonightChip(text: buy, systemImage: "cart", fill: Palette.lemonSoft)
+                }
+            }
+        }
+    }
+}
+
+// MARK: - 01d "Sākuma uzdevumi"
+
+enum TonightStartTask: String, CaseIterable {
+    case food, invite, plan
+    static let all: [TonightStartTask] = [.food, .invite, .plan]
+    var key: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .food: "Pievieno produktus"
+        case .invite: "Uzaicini mājiniekus"
+        case .plan: "Saplāno nedēļu"
+        }
+    }
+    var subtitle: String {
+        switch self {
+        case .food: "Idejas būs no tā, kas mājās"
+        case .invite: "Kopīga virtuve un saraksts"
+        case .plan: "AI izvēlēsies vakariņas"
+        }
+    }
+    var symbol: String {
+        switch self {
+        case .food: "refrigerator"
+        case .invite: "person.badge.plus"
+        case .plan: "calendar"
+        }
+    }
+    var tint: Color {
+        switch self {
+        case .food: Palette.mint
+        case .invite: Palette.grape
+        case .plan: Palette.sky
+        }
+    }
+}
+
+private struct TonightStartTasks: View {
+    let done: [TonightStartTask]
+    @Environment(AppModel.self) private var model
+    @Environment(AppRouter.self) private var router
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Space.md) {
+            HStack {
+                Text("Sākuma uzdevumi").font(.vCardTitle)
+                Spacer()
+                Text("\(done.count) / \(TonightStartTask.all.count)")
+                    .font(.vSub).monospacedDigit().rollingNumber()
+                    .padding(.horizontal, 12).frame(height: 32)
+                    .background(Palette.lemonSoft, in: Capsule())
+                    .overlay(Capsule().strokeBorder(Palette.ink, lineWidth: Size.outline))
+            }
+            .accessibilityElement(children: .combine)
+            TonightProgressBar(fraction: Double(done.count) / Double(TonightStartTask.all.count))
+            ForEach(Array(TonightStartTask.all.enumerated()), id: \.element) { i, task in
+                row(task).riseIn(i + 1)
+            }
+        }
+        .padding(Space.lg)
+        .sticker(radius: Radius.card, shadow: 5)
+    }
+
+    private func row(_ task: TonightStartTask) -> some View {
+        let isDone = done.contains(task)
+        return Button { open(task) } label: {
+            HStack(spacing: Space.sm) {
+                TonightIconSticker(systemImage: isDone ? "checkmark" : task.symbol,
+                                   fill: isDone ? Palette.mintSoft : task.tint, size: 50)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(task.title).font(.vBody).strikethrough(isDone)
+                    Text(task.subtitle).font(.vSub).foregroundStyle(Palette.label2)
+                }
+                Spacer(minLength: 4)
+                Image(systemName: isDone ? "checkmark.circle.fill" : "chevron.right")
+                    .font(.headline.weight(.bold))
+                    .foregroundStyle(isDone ? Palette.freshText : Palette.ink)
+            }
+            .foregroundStyle(Palette.ink)
+            .padding(Space.sm)
+            .background(Palette.bg, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(Palette.ink, lineWidth: Size.outline))
+            .opacity(isDone ? 0.6 : 1)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(ChunkyPressStyle(shadow: 2))
+        .accessibilityElement(children: .combine)
+        .accessibilityValue(isDone ? Text("Izdarīts") : Text(""))
+        .accessibilityIdentifier("tonight.task.\(task.key)")
+    }
+
+    private func open(_ task: TonightStartTask) {
+        switch task {
+        case .food: router.present(.addFood)
+        case .invite: router.present(.invite)
+        case .plan: router.push(.weekPlan)
+        }
+        withAnimation(Motion.fill) { _ = model.startTasksDone.insert(task.key) }
+    }
+}
+
+// MARK: - "Šīs nedēļas ceļš" week path (Mon–Sun)
+
+struct TonightWeekPath: View {
+    @Environment(AppModel.self) private var model
+    @Environment(AppRouter.self) private var router
+
+    enum Kind { case star, out, notCooking, planned, empty }
+
+    struct Node: Identifiable {
+        let id: String
+        let date: Date
+        let kind: Kind
+        let isToday: Bool
+    }
+
+    private var nodes: [Node] {
+        let today = Day.todayISO
+        let cooked = Set(model.history.map { String($0.cookedOn.prefix(10)) })
+        return TonightWeek.currentWeekDays().map { d in
+            let iso = Day.iso(d)
+            let entry = model.planEntry(iso)
+            let kind: Kind
+            if cooked.contains(iso) { kind = .star }
+            else if entry?.status == .eating_out { kind = .out }
+            else if entry?.status == .not_cooking { kind = .notCooking }
+            else if entry?.hasRecipe == true { kind = .planned }
+            else { kind = .empty }
+            return Node(id: iso, date: d, kind: kind, isToday: iso == today)
+        }
+    }
+
+    var body: some View {
+        let list = nodes
+        let stars = list.filter { $0.kind == .star }.count
+        return Button { router.push(.weekPlan) } label: {
+            VStack(alignment: .leading, spacing: Space.lg) {
+                HStack {
+                    Text("Šīs nedēļas ceļš").font(.vCardTitle)
+                    Spacer()
+                    HStack(spacing: 6) {
+                        Image(systemName: "star.fill").foregroundStyle(Palette.freshText)
+                        Text("\(stars) no 7").monospacedDigit().rollingNumber()
+                    }
+                    .font(.vSub)
+                    .padding(.horizontal, 12).frame(height: 32)
+                    .background(Palette.mintSoft, in: Capsule())
+                    .overlay(Capsule().strokeBorder(Palette.ink, lineWidth: Size.outline))
+                }
+                path(list)
+            }
+            .foregroundStyle(Palette.ink)
+            .padding(Space.lg)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .sticker(radius: Radius.card, shadow: 5)
+        }
+        .buttonStyle(ChunkyPressStyle())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text("Šīs nedēļas ceļš. \(stars) no 7 vakariņām pagatavotas. Atvērt nedēļas plānu"))
+        .accessibilityAddTraits(.isButton)
+        .accessibilityIdentifier("tonight.week")
+    }
+
+    private func path(_ list: [Node]) -> some View {
+        ZStack(alignment: .top) {
+            Line()
+                .stroke(Palette.separator, style: StrokeStyle(lineWidth: 3, dash: [6, 5]))
+                .frame(height: 3)
+                .padding(.horizontal, 24)
+                .padding(.top, 29)
+            HStack(alignment: .top, spacing: 0) {
+                ForEach(Array(list.enumerated()), id: \.element.id) { i, node in
+                    VStack(spacing: 6) {
+                        TonightPathNode(node: node)
+                            .frame(height: 60)
+                            .popIn(delay: 0.05 * Double(i))
+                        Text(node.isToday ? "Šodien" : Day.weekdayInitial(node.date))
+                            .font(.vCaption)
+                            .foregroundStyle(node.isToday ? Palette.ink : Palette.label2)
+                            .lineLimit(1).fixedSize()
+                    }
+                    .frame(maxWidth: .infinity)
+                }
+            }
+        }
+    }
+
+    private struct Line: Shape {
+        func path(in rect: CGRect) -> Path {
+            Path { p in
+                p.move(to: CGPoint(x: 0, y: rect.midY))
+                p.addLine(to: CGPoint(x: rect.maxX, y: rect.midY))
+            }
+        }
+    }
+}
+
+private struct TonightPathNode: View {
+    let node: TonightWeekPath.Node
+
+    var body: some View {
+        if node.isToday {
+            Image(systemName: node.kind == .star ? "star.fill" : "fork.knife")
+                .font(.system(size: 22, weight: .black))
+                .foregroundStyle(Palette.ink)
+                .frame(width: 54, height: 54)
+                .background(Palette.accent, in: Circle())
+                .overlay(Circle().strokeBorder(Palette.ink, lineWidth: Size.outline))
+                .background(Circle().fill(Palette.ink).offset(y: 3))
+                .pulseRing(color: Palette.accent)
+        } else {
+            switch node.kind {
+            case .star:
+                circle(symbol: "star.fill", fill: Palette.mint, icon: .white, solid: true)
+            case .out:
+                circle(symbol: "figure.walk", fill: Palette.fill, icon: Palette.label2, solid: true)
+            case .notCooking:
+                circle(symbol: "nosign", fill: Palette.fill, icon: Palette.label2, solid: true)
+            case .planned:
+                circle(symbol: "fork.knife", fill: Palette.surface, icon: Palette.label3, solid: true)
+            case .empty:
+                Circle()
+                    .strokeBorder(Palette.label3.opacity(0.6), style: StrokeStyle(lineWidth: 2.5, dash: [6, 5]))
+                    .background(Circle().fill(Palette.surface))
+                    .frame(width: 40, height: 40)
+            }
+        }
+    }
+
+    private func circle(symbol: String, fill: Color, icon: Color, solid: Bool) -> some View {
+        Image(systemName: symbol)
+            .font(.system(size: 16, weight: .black))
+            .foregroundStyle(icon)
+            .frame(width: 40, height: 40)
+            .background(fill, in: Circle())
+            .overlay(Circle().strokeBorder(Palette.ink, lineWidth: Size.outline))
+            .background(Circle().fill(Palette.ink).offset(y: solid ? 3 : 0))
     }
 }
