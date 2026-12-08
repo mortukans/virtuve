@@ -26,7 +26,8 @@ class ShotCase: XCTestCase {
         let att = XCTAttachment(data: png, uniformTypeIdentifier: "public.png")
         att.name = name; att.lifetime = .keepAlways
         add(att)
-        if let dir = ProcessInfo.processInfo.environment["TEST_RUNNER_SCREENSHOT_DIR"] {
+        let env = ProcessInfo.processInfo.environment
+        if let dir = env["SCREENSHOT_DIR"] ?? env["TEST_RUNNER_SCREENSHOT_DIR"] {
             try? FileManager.default.createDirectory(atPath: dir, withIntermediateDirectories: true)
             try? png.write(to: URL(fileURLWithPath: dir).appendingPathComponent("\(name).png"))
         }

@@ -42,6 +42,7 @@ struct GameTabBar: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityAddTraits(on ? [.isSelected, .isButton] : .isButton)
+                .accessibilityIdentifier("tab.\(tab.rawValue)")
                 .accessibilityValue(badges[tab].map { Text("\($0)") } ?? Text(""))
                 .sensoryFeedback(.selection, trigger: on) { _, now in now }
             }
