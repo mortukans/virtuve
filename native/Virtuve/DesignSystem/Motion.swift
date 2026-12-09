@@ -23,20 +23,37 @@ enum Motion {
 }
 
 // MARK: - Entrances
+//
+// Entrances start together with the push / cover transition: the movement keeps its
+// stagger, but opacity fades in fast with a capped delay, so a screen never sits as an
+// empty cream page while its content waits for its turn (fix list #12).
+
+private enum Entrance {
+    /// Longest an entering view may stay fully transparent.
+    static let maxFadeDelay: Double = 0.08
+    static let fadeCurve = Animation.easeOut(duration: 0.18)
+    static func fade(after delay: Double) -> Animation { fadeCurve.delay(min(max(delay, 0), maxFadeDelay)) }
+}
 
 private struct RiseIn: ViewModifier {
     let index: Int
     @State private var shown = false
+    @State private var visible = false
     @Environment(\.accessibilityReduceMotion) private var reduce
 
     func body(content: Content) -> some View {
         content
-            .opacity(shown ? 1 : 0)
+            .opacity(visible ? 1 : 0)
             .offset(y: shown || reduce ? 0 : 22)
             .scaleEffect(shown || reduce ? 1 : 0.96)
             .onAppear {
-                let anim = reduce ? .easeOut(duration: 0.2) : Motion.rise.delay(Double(index) * Motion.stagger)
-                withAnimation(anim) { shown = true }
+                let delay = Double(index) * Motion.stagger
+                if reduce {
+                    withAnimation(.easeOut(duration: 0.2)) { shown = true; visible = true }
+                } else {
+                    withAnimation(Entrance.fade(after: delay * 0.5)) { visible = true }
+                    withAnimation(Motion.rise.delay(delay)) { shown = true }
+                }
             }
     }
 }
@@ -57,6 +74,7 @@ private struct PopIn: ViewModifier {
 private struct DealIn: ViewModifier {
     let index: Int
     @State private var shown = false
+    @State private var visible = false
     @Environment(\.accessibilityReduceMotion) private var reduce
 
     func body(content: Content) -> some View {
@@ -64,8 +82,16 @@ private struct DealIn: ViewModifier {
             .offset(x: shown || reduce ? 0 : 40, y: shown || reduce ? 0 : 160)
             .rotationEffect(.degrees(shown || reduce ? 0 : 14))
             .scaleEffect(shown || reduce ? 1 : 0.85)
-            .opacity(shown ? 1 : 0)
-            .onAppear { withAnimation(reduce ? .easeOut(duration: 0.2) : Motion.deal.delay(Double(index) * 0.1)) { shown = true } }
+            .opacity(visible ? 1 : 0)
+            .onAppear {
+                let delay = Double(index) * 0.1
+                if reduce {
+                    withAnimation(.easeOut(duration: 0.2)) { shown = true; visible = true }
+                } else {
+                    withAnimation(Entrance.fade(after: delay)) { visible = true }
+                    withAnimation(Motion.deal.delay(delay)) { shown = true }
+                }
+            }
     }
 }
 

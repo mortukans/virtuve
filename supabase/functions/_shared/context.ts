@@ -27,12 +27,12 @@ export interface HouseholdContext {
 export async function loadContext(admin: SupabaseClient, household: string, eaters: string[] = []): Promise<HouseholdContext> {
   const [{ data: hh }, { data: members }, { data: inv }, { data: hist }] = await Promise.all([
     admin.from('households').select('settings').eq('id', household).single(),
-    admin.from('household_members').select('id, prefs, eats_by_default'),
+    admin.from('household_members').select('id, prefs, eats_by_default').eq('household_id', household),
     admin.from('inventory_items').select('id,name,category,location,amount,qty_text,expires_on,freshness').eq('household_id', household),
     admin.from('meal_history').select('recipe_title').eq('household_id', household).order('cooked_on', { ascending: false }).limit(10),
   ]);
 
-  const allMembers = (members ?? []).filter((m: { household_id?: string }) => true);
+  const allMembers = members ?? [];
   const eating = eaters.length
     ? allMembers.filter((m: { id: string }) => eaters.includes(m.id))
     : allMembers.filter((m: { eats_by_default: boolean }) => m.eats_by_default);
@@ -60,12 +60,32 @@ export async function loadContext(admin: SupabaseClient, household: string, eate
   };
 }
 
+/** Lower-case, strip Latvian diacritics: "Sāls" → "sals", so "Sals" typed without them still matches. */
+export const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+
+/** Seasonings and pantry basics: never a dish's main ingredient (no "Sāls ar kartupeļiem"). */
+const SEASONING_PREFIXES = ['sals', 'pipari', 'pipars', 'ella', 'olivella', 'saulespuku ella', 'cukurs', 'milti', 'etikis',
+  'garsviel', 'buljon', 'soda', 'cepamais pulveris', 'raugs', 'vanil', 'kanel', 'paprikas pulveris', 'kurkum', 'karija pulveris',
+  'oregan', 'zavets bazilik', 'timian', 'lauru lap', 'krustnagl', 'muskatriek', 'kmin', 'cili pulveris', 'sinep', 'kecup',
+  'majonez', 'sojas merce'];
+export function isSeasoning(name: string, category?: string): boolean {
+  if (category === 'condiments') return true;
+  const n = fold(name);
+  return SEASONING_PREFIXES.some((w) => n.startsWith(w) || n.includes(' ' + w));
+}
+/** A dish whose title leads with a seasoning ("Sāls ar kartupeļiem", "Pipari…") is rejected. */
+export function isSeasoningDish(title: string): boolean {
+  const first = fold(title).split(/[\s,]+/)[0] ?? '';
+  return ['sals', 'pipari', 'ella', 'cukurs', 'milti', 'etikis', 'garsvielas', 'buljons'].includes(first);
+}
+
 /** Compact Latvian-oriented context block for the prompt. */
 export function renderContext(ctx: HouseholdContext): string {
-  const inv = ctx.items.length
-    ? ctx.items.map((i) => `- ${i.name}${i.qty_text ? ` (${i.qty_text})` : ` (${i.amount})`} [${i.location}, ${i.freshness}]`).join('\n')
-    : '(tukšs)';
-  const expiring = ctx.items.filter((i) => i.freshness === 'use_today' || i.freshness === 'use_soon' || i.freshness === 'expired').map((i) => i.name);
+  const line = (i: InvItem) => `- ${i.name}${i.qty_text ? ` (${i.qty_text})` : ` (${i.amount})`} [${i.location}, ${i.freshness}]`;
+  const main = ctx.items.filter((i) => !isSeasoning(i.name, i.category));
+  const seasonings = ctx.items.filter((i) => isSeasoning(i.name, i.category));
+  const inv = main.length ? main.map(line).join('\n') : '(tukšs)';
+  const expiring = main.filter((i) => i.freshness === 'use_today' || i.freshness === 'use_soon' || i.freshness === 'expired').map((i) => i.name);
   const pr = (ctx.settings.priorities ?? {}) as Record<string, number>;
   const topPriorities = Object.entries(pr).filter(([, v]) => v >= 2).map(([k]) => k).join(', ') || 'nav īpašu';
   return [
@@ -83,5 +103,8 @@ export function renderContext(ctx: HouseholdContext): string {
     ctx.recentTitles.length ? `Nesen gatavots (neatkārto): ${ctx.recentTitles.join(', ')}.` : '',
     '',
     `Produkti mājās:\n${inv}`,
+    seasonings.length
+      ? `Garšvielas un pamatprodukti mājās (tikai piedevai — NEKAD galvenā sastāvdaļa un ne ēdiena nosaukumā): ${seasonings.map((i) => i.name).join(', ')}.`
+      : '',
   ].filter(Boolean).join('\n');
 }

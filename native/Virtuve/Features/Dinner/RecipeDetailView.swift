@@ -153,7 +153,11 @@ struct RecipeDetailView: View {
         GeometryReader { geo in
             let minY = geo.frame(in: DinnerRecipeLayout.space).minY
             let stretch = max(0, minY)
-            RecipeImage(url: r.imageURL, title: r.title)
+            // AI tag only once the AI photo has loaded; bottom-right, above the title card
+            // that overlaps the hero by 56 pt.
+            RecipeImage(url: r.imageURL, title: r.title, aiBadge: r.imageIsAi,
+                        aiBadgeAlignment: .bottomTrailing,
+                        aiBadgeInsets: EdgeInsets(top: 0, leading: 0, bottom: 68, trailing: Space.lg))
                 .frame(width: geo.size.width, height: DinnerRecipeLayout.heroHeight + stretch)
                 .clipped()
                 .offset(y: -stretch)
@@ -162,18 +166,6 @@ struct RecipeDetailView: View {
                 }
         }
         .frame(height: DinnerRecipeLayout.heroHeight)
-        .overlay(alignment: .bottomTrailing) {
-            if r.imageIsAi && r.imageURL != nil {
-                Label("AI priekšskatījums", systemImage: "sparkles")
-                    .font(.vCaption)
-                    .padding(.horizontal, 10)
-                    .frame(height: 26)
-                    .background(Palette.surface, in: Capsule())
-                    .overlay(Capsule().strokeBorder(Palette.ink, lineWidth: Size.outline))
-                    .padding(.trailing, Space.lg)
-                    .padding(.bottom, 68)
-            }
-        }
         .accessibilityHidden(true)
     }
 

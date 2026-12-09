@@ -8,6 +8,8 @@ struct GameTabBar: View {
     @Binding var selection: AppTab
     var badges: [AppTab: Int] = [:]
     private let tabs: [AppTab] = [.tonight, .recipes, .kitchen, .shopping, .household]
+    /// Bar (70) + its bottom padding (4), above the home-indicator safe area.
+    static let height: CGFloat = 74
 
     var body: some View {
         HStack(spacing: 0) {

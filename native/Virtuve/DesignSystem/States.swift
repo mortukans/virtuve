@@ -64,6 +64,39 @@ struct SkeletonCard: View {
     }
 }
 
+/// Placeholder rows in the shape of the real list rows (settings, members, plan days) so a
+/// loading list never reads as an empty page. Pulses gently; hidden from VoiceOver.
+struct SkeletonRows: View {
+    var count: Int = 4
+    var rowHeight: CGFloat = 64
+    var showsAvatar = true
+    @State private var dim = false
+
+    var body: some View {
+        VStack(spacing: Space.sm) {
+            ForEach(0..<count, id: \.self) { i in
+                HStack(spacing: 12) {
+                    if showsAvatar {
+                        RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Palette.fillStrong).frame(width: 40, height: 40)
+                    }
+                    VStack(alignment: .leading, spacing: 8) {
+                        RoundedRectangle(cornerRadius: 5).fill(Palette.fillStrong).frame(width: [170, 130, 150, 110][i % 4], height: 13)
+                        RoundedRectangle(cornerRadius: 5).fill(Palette.fill).frame(width: [110, 90, 120, 70][i % 4], height: 10)
+                    }
+                    Spacer(minLength: 0)
+                }
+                .padding(.horizontal, 14)
+                .frame(height: rowHeight)
+                .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.card, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: Radius.card, style: .continuous).stroke(Palette.fill, lineWidth: 2))
+            }
+        }
+        .opacity(dim ? 0.55 : 1)
+        .onAppear { withAnimation(.easeInOut(duration: 0.8).repeatForever(autoreverses: true)) { dim = true } }
+        .accessibilityHidden(true)
+    }
+}
+
 /// Short confirmation after an action, with optional undo (screen 11b).
 /// Show for 4 s above the bottom bar; announce to VoiceOver.
 struct Toast: View {

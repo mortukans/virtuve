@@ -69,16 +69,19 @@ enum TonightReminder {
 
 // MARK: - Where tonight's dish came from (01c source tag)
 
-/// Device-local hint written when a screen of this area sets tonight's dish (quiz result).
-/// The plan entry has no "source" field yet, so anything unknown shows "No nedēļas plāna".
+/// Device-local hint written whenever this device sets tonight's dish: `AppModel.setTonightDish`
+/// (Idejas composer, vote result, quiz result) and the AI week plan (09b). The plan entry has
+/// no "source" field, so a dish with no hint (e.g. set on another phone) shows NO tag rather
+/// than a guessed one.
 enum TonightDishSource: String {
-    case plan, vote, taste
+    case plan, vote, taste, ideas
 
     var title: String {
         switch self {
         case .plan: "No nedēļas plāna"
         case .vote: "Izvēlēts balsojumā"
         case .taste: "Garšas tests"
+        case .ideas: "Ātrās idejas"
         }
     }
     var symbol: String {
@@ -86,6 +89,7 @@ enum TonightDishSource: String {
         case .plan: "calendar"
         case .vote: "person.2"
         case .taste: "sparkles"
+        case .ideas: "bolt.fill"
         }
     }
 
@@ -95,12 +99,38 @@ enum TonightDishSource: String {
         UserDefaults.standard.set("\(date)|\(recipeID)|\(source.rawValue)", forKey: key)
     }
 
-    static func current(recipeID: String) -> TonightDishSource {
-        guard let raw = UserDefaults.standard.string(forKey: key) else { return .plan }
+    /// The remembered source for tonight's `recipeID`, or nil when this device doesn't know it.
+    static func current(recipeID: String) -> TonightDishSource? {
+        guard let raw = UserDefaults.standard.string(forKey: key) else { return nil }
         let parts = raw.split(separator: "|").map(String.init)
-        guard parts.count == 3, parts[0] == Day.todayISO, parts[1] == recipeID,
-              let s = TonightDishSource(rawValue: parts[2]) else { return .plan }
-        return s
+        guard parts.count == 3, parts[0] == Day.todayISO, parts[1] == recipeID else { return nil }
+        return TonightDishSource(rawValue: parts[2])
+    }
+}
+
+// MARK: - One day's dinner state (09a rows + 01 week path read the same thing)
+
+enum TonightDayState: Equatable {
+    case cooked, eatingOut, notCooking, planned, empty
+
+    /// Cooked (history) wins; otherwise the plan entry's status.
+    @MainActor
+    static func of(_ iso: String, model: AppModel) -> TonightDayState {
+        if model.history.contains(where: { !$0.recipeId.isEmpty && $0.cookedOn.hasPrefix(iso) }) { return .cooked }
+        guard let e = model.planEntry(iso) else { return .empty }
+        if e.status == .eating_out { return .eatingOut }
+        if e.status == .not_cooking { return .notCooking }
+        return e.hasRecipe ? .planned : .empty
+    }
+
+    var symbol: String {
+        switch self {
+        case .cooked: "star.fill"
+        case .eatingOut: "figure.walk"
+        case .notCooking: "nosign"
+        case .planned: "fork.knife"
+        case .empty: "plus"
+        }
     }
 }
 

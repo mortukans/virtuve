@@ -288,8 +288,9 @@ final class LiveBackend: Backend, @unchecked Sendable {
     func aiRecipeImage(_ recipeID: String) async throws -> String? {
         try await invoke("ai-image", ["recipe": .string(recipeID)], as: ImageEnvelope.self).imageUrl
     }
-    func aiPlanWeek(_ household: String, days: Int) async throws -> [PlanEntry] {
-        try await invoke("ai-plan", ["household": .string(household), "days": .integer(days)], as: EntriesEnvelope.self).entries.values
+    func aiPlanWeek(_ household: String, dates: [String]) async throws -> [PlanEntry] {
+        try await invoke("ai-plan", ["household": .string(household), "days": .integer(dates.count),
+                                     "dates": .array(dates.map { .string($0) })], as: EntriesEnvelope.self).entries.values
     }
     func aiImportRecipe(_ household: String, kind: ImportKind, data: String) async throws -> Recipe {
         try await invoke("ai-import", ["household": .string(household),

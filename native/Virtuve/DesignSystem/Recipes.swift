@@ -42,19 +42,10 @@ struct RecipeCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             ZStack(alignment: .topTrailing) {
-                RecipeImage(url: imageURL, title: title)
+                RecipeImage(url: imageURL, title: title, aiBadge: isAIImage)
                     .frame(height: 168)
                     .clipped()
                 HeartButton(isSaved: $isSaved).padding(10)
-            }
-            .overlay(alignment: .topLeading) {
-                if isAIImage && imageURL != nil {
-                    Label("AI priekšskatījums", systemImage: "sparkles")
-                        .font(.caption.weight(.semibold))
-                        .padding(.horizontal, 8).frame(height: 24)
-                        .background(.black.opacity(0.6), in: Capsule())
-                        .padding(10)
-                }
             }
             VStack(alignment: .leading, spacing: 4) {
                 Text(title).font(.headline)
@@ -96,31 +87,139 @@ struct RecipeTile: View {
     }
 }
 
-/// Photo, or a typographic fallback when a recipe has no photo yet.
+/// Recipe photo: a shimmer while it loads, then the photo crossfades in. No photo (or a
+/// failed load) → the typographic placeholder: a coloured tile with the dish's initial.
+/// `aiBadge` shows "AI priekšskatījums" only once a real photo is on screen; it sits inside
+/// the frame the caller gives (`aiBadgeAlignment` / `aiBadgeInsets`), so keep it clear of text.
 struct RecipeImage: View {
     let url: URL?
     let title: String
+    var aiBadge = false
+    var aiBadgeAlignment: Alignment = .bottomLeading
+    var aiBadgeInsets = EdgeInsets(top: Space.sm, leading: Space.sm, bottom: Space.sm, trailing: Space.sm)
+
+    @State private var loadedURL: URL?
 
     var body: some View {
-        AsyncImage(url: url) { phase in
-            switch phase {
-            case .success(let image): image.resizable().scaledToFill()
-            default: fallback
+        Color.clear
+            .overlay { photo }
+            .overlay(alignment: aiBadgeAlignment) {
+                if aiBadge, url != nil, loadedURL == url {
+                    RecipeAIBadge()
+                        .padding(aiBadgeInsets)
+                        .transition(.opacity)
+                }
             }
-        }
-        .accessibilityHidden(true)
+            .accessibilityHidden(true)
     }
 
-    /// No photo (AI ideas, imports): a calm food sticker instead of repeating the title.
-    private var fallback: some View {
-        ZStack {
-            Palette.saffronSoft
-            Image(systemName: "fork.knife")
-                .font(.system(size: 34, weight: .bold))
-                .foregroundStyle(Palette.ink)
-                .frame(width: 76, height: 76)
-                .sticker(Palette.accent, radius: 24, shadow: 3)
-                .rotationEffect(.degrees(-6))
+    @ViewBuilder private var photo: some View {
+        if let url {
+            AsyncImage(url: url, transaction: Transaction(animation: .easeOut(duration: 0.3))) { phase in
+                switch phase {
+                case .success(let image):
+                    image
+                        .resizable()
+                        .scaledToFill()
+                        .transition(.opacity)
+                        .onAppear { loadedURL = url }
+                case .failure:
+                    RecipeInitialTile(title: title)
+                        .transition(.opacity)
+                default:
+                    RecipePhotoShimmer()
+                }
+            }
+        } else {
+            RecipeInitialTile(title: title)
+        }
+    }
+}
+
+/// "✦ AI priekšskatījums" tag for AI-generated photos.
+struct RecipeAIBadge: View {
+    var body: some View {
+        Label("AI priekšskatījums", systemImage: "sparkles")
+            .font(.vCaption)
+            .foregroundStyle(Palette.ink)
+            .lineLimit(1)
+            .padding(.horizontal, 10)
+            .frame(height: 26)
+            .background(Palette.surface, in: Capsule())
+            .overlay(Capsule().strokeBorder(Palette.ink, lineWidth: Size.outline))
+            .fixedSize()
+    }
+}
+
+/// Typographic placeholder: soft tile coloured from the title (stable across launches)
+/// with the dish's initial. Empty title → a fork-and-knife glyph.
+struct RecipeInitialTile: View {
+    let title: String
+
+    private static let fills: [Color] = [Palette.saffronSoft, Palette.tomatoSoft, Palette.mintSoft,
+                                         Palette.skySoft, Palette.grapeSoft, Palette.lemonSoft, Palette.pinkSoft]
+    private static let inks: [Color] = [Palette.accent, Palette.tomato, Palette.mint,
+                                        Palette.sky, Palette.grape, Palette.lemon, Palette.pink]
+
+    private var colorIndex: Int {
+        var h = 0
+        for s in title.trimmed.lowercased().unicodeScalars { h = (h &* 31 &+ Int(s.value)) & 0x7FFF_FFFF }
+        return h % Self.fills.count
+    }
+
+    private var initial: String? {
+        title.trimmed.first(where: { $0.isLetter || $0.isNumber }).map { String($0).uppercased() }
+    }
+
+    var body: some View {
+        GeometryReader { geo in
+            let side = min(geo.size.width, geo.size.height)
+            ZStack {
+                Self.fills[colorIndex]
+                Circle()
+                    .fill(Self.inks[colorIndex].opacity(0.35))
+                    .frame(width: side * 0.9, height: side * 0.9)
+                    .offset(x: geo.size.width * 0.32, y: geo.size.height * 0.3)
+                if let initial {
+                    Text(initial)
+                        .font(.system(size: max(18, side * 0.46), weight: .black, design: .rounded))
+                        .foregroundStyle(Palette.ink)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.5)
+                        .rotationEffect(.degrees(-6))
+                } else {
+                    Image(systemName: "fork.knife")
+                        .font(.system(size: max(16, side * 0.3), weight: .bold))
+                        .foregroundStyle(Palette.ink)
+                }
+            }
+            .frame(width: geo.size.width, height: geo.size.height)
+            .clipped()
+        }
+    }
+}
+
+/// Loading shimmer for photos (Reduce Motion → a still fill).
+struct RecipePhotoShimmer: View {
+    @Environment(\.accessibilityReduceMotion) private var reduce
+    private let period: Double = 1.3
+
+    var body: some View {
+        GeometryReader { geo in
+            ZStack {
+                Palette.fill
+                if !reduce {
+                    TimelineView(.animation(minimumInterval: 1.0 / 30.0)) { ctx in
+                        let t = ctx.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: period) / period
+                        LinearGradient(colors: [Palette.surface.opacity(0), Palette.surface.opacity(0.75), Palette.surface.opacity(0)],
+                                       startPoint: .leading, endPoint: .trailing)
+                            .frame(width: max(60, geo.size.width * 0.55))
+                            .offset(x: CGFloat(t * 2 - 1) * geo.size.width * 0.9)
+                    }
+                }
+            }
+            .frame(width: geo.size.width, height: geo.size.height)
+            .clipped()
         }
     }
 }

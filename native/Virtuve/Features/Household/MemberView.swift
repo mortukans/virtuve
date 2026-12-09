@@ -48,7 +48,14 @@ struct MemberView: View {
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
-                ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
+                VStack(spacing: Space.lg) {
+                    Circle().fill(Palette.fillStrong).frame(width: 88, height: 88)
+                    SkeletonRows(count: 4, rowHeight: Size.rowMin, showsAvatar: false)
+                        .padding(.horizontal, Space.md)
+                    Spacer(minLength: 0)
+                }
+                .padding(.top, Space.xs)
+                .accessibilityHidden(true)
             }
         }
         .background(Palette.bg.ignoresSafeArea())
@@ -134,6 +141,10 @@ struct MemberView: View {
 
     private func basicsGroup(_ member: Member) -> some View {
         StickerGroup {
+            if canEdit {
+                nameRow
+                DashedDivider()
+            }
             HStack(spacing: Space.sm) {
                 Text("Porcija").font(.vBody)
                 Spacer(minLength: Space.xs)
@@ -153,6 +164,32 @@ struct MemberView: View {
                 roleRow(member)
             }
         }
+    }
+
+    /// "Vārds" — what everyone sees on Mēs and in votes (fixes the "Es" placeholder).
+    private var nameRow: some View {
+        HStack(spacing: Space.sm) {
+            Text("Vārds").font(.vBody)
+            Spacer(minLength: Space.xs)
+            TextField(isMe ? "Tavs vārds" : "Vārds", text: nameBinding)
+                .font(.vBody)
+                .foregroundStyle(Palette.label2)
+                .multilineTextAlignment(.trailing)
+                .textInputAutocapitalization(.words)
+                .autocorrectionDisabled()
+                .submitLabel(.done)
+                .accessibilityLabel(Text("Vārds"))
+                .accessibilityIdentifier("member.name")
+        }
+        .padding(.horizontal, Space.md)
+        .frame(minHeight: Size.rowMin)
+    }
+
+    private var nameBinding: Binding<String> {
+        Binding(
+            get: { draft?.displayName ?? "" },
+            set: { newValue in draft?.displayName = String(newValue.prefix(40)) }
+        )
     }
 
     private func showsRolePicker(_ member: Member) -> Bool {
@@ -301,9 +338,13 @@ struct MemberView: View {
 
     @discardableResult
     private func save() async -> Bool {
-        guard canEdit, let updated = draft, let before = original else { return false }
+        guard canEdit, var updated = draft, let before = original else { return false }
+        let newName = updated.displayName.trimmed
+        updated.displayName = newName.isEmpty ? before.displayName : newName
+        draft = updated
         guard updated != before else { return true }
         var patch = MemberPatch()
+        if updated.displayName != before.displayName { patch.displayName = updated.displayName }
         if updated.portion != before.portion { patch.portion = updated.portion }
         if updated.eatsByDefault != before.eatsByDefault { patch.eatsByDefault = updated.eatsByDefault }
         if updated.prefs != before.prefs { patch.prefs = updated.prefs }

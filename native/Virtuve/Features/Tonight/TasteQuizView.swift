@@ -96,7 +96,13 @@ struct TasteQuizView: View {
         case .noHouse:
             NoHouseholdView(color: Palette.grape)
         case .loading:
-            ProgressView().controlSize(.large)
+            VStack(spacing: Space.md) {
+                SkeletonCard(imageHeight: 120)
+                SkeletonRows(count: 3, rowHeight: 72, showsAvatar: false)
+            }
+            .padding(.horizontal, Space.md)
+            .padding(.top, Space.md)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         case .failed:
             ErrorState { Task { loadState = .idle; await load() } }
         case .start:
@@ -138,6 +144,17 @@ struct TasteQuizView: View {
                 loadState = .loaded
             } catch {
                 loadState = .failed
+            }
+        } else if model.loadState == .loaded {
+            // The home screen already knows the running test: show it at once (no blank page),
+            // then confirm with a fresh read.
+            test = model.activeTaste
+            if let t = test { prepareAnswers(t) }
+            loadState = .loaded
+            await model.reload(.taste)
+            if test == nil, !starting, let t = model.activeTaste {
+                test = t
+                prepareAnswers(t)
             }
         } else {
             await model.reload(.taste)
@@ -249,7 +266,7 @@ struct TasteQuizView: View {
                 var dish = t.resultRecipe
                 if dish == nil { dish = try? await model.recipe(rid) }
                 if let r = dish {
-                    await model.setTonightDish(r)
+                    await model.setTonightDish(r, source: .taste)
                 } else {
                     await model.setPlan(Day.todayISO, .recipe(rid))
                 }
@@ -290,11 +307,11 @@ private struct TasteStartScreen: View {
         ScrollView {
             VStack(alignment: .leading, spacing: Space.md) {
                 intro
-                Text("Kuram ēdienam?").font(.vSection).padding(.top, Space.sm).riseIn(3)
+                Text("Kuram ēdienam?").font(.vSection).padding(.top, Space.sm).riseIn(2)
                 StickerSegmented(options: [(TasteSlot.tonight, "Šovakar"), (TasteSlot.tomorrow, "Rīt")], selection: $slot)
-                    .riseIn(4)
-                Text("Cik jautājumu?").font(.vSection).padding(.top, Space.sm).riseIn(5)
-                countRow.riseIn(6)
+                    .riseIn(2)
+                Text("Cik jautājumu?").font(.vSection).padding(.top, Space.sm).riseIn(3)
+                countRow.riseIn(3)
                 Text("Visi mājinieki saņems paziņojumu.")
                     .font(.vCaption).foregroundStyle(Palette.label2)
                     .frame(maxWidth: .infinity)
@@ -374,7 +391,7 @@ private struct TasteAnsweringScreen: View {
                             choose(i, v, proxy: proxy)
                         }
                         .id(i)
-                        .riseIn(i)
+                        .riseIn(min(i, 3))
                     }
                 }
                 .padding(.horizontal, Space.md)

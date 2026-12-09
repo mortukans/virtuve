@@ -94,12 +94,14 @@ enum FoodCategory: String, CaseIterable, Identifiable, Codable, Hashable {
     /// Fixed store walking order for the shopping list (08a).
     static let storeOrder: [FoodCategory] = [.produce, .bakery, .meat, .fish, .dairy, .pantry_dry, .frozen, .condiments, .drinks, .snacks, .leftovers, .other]
 
-    /// Default storage place when adding to the kitchen (07c).
+    /// Default storage place when adding to the kitchen (07c form, "Uz virtuvi" from Pirkumi):
+    /// spices/condiments, dry goods, bread → Pieliekamais; frozen → Saldētava; the rest → fridge.
+    /// Exhaustive on purpose, so a new category has to pick its place.
     var defaultLocation: StorageLocation {
         switch self {
         case .frozen: .freezer
         case .pantry_dry, .condiments, .snacks, .drinks, .bakery: .pantry
-        default: .fridge
+        case .produce, .meat, .fish, .dairy, .leftovers, .other: .fridge
         }
     }
 

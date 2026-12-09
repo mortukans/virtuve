@@ -51,7 +51,12 @@ struct RootView: View {
     }
 
     private func syncOnboarding(_ needs: Bool) {
-        if needs, router.cover == nil { router.cover = .onboarding }
+        if needs, router.cover == nil {
+            router.sheet = nil
+            router.tab = .tonight
+            for t in AppTab.allCases { router.popToRoot(t) }
+            router.cover = .onboarding
+        }
         if !needs, router.cover == .onboarding {
             router.cover = nil
             // A fresh household always starts on Šovakar, whatever tab was open before.
@@ -66,6 +71,9 @@ struct RootView: View {
             ForEach(AppTab.allCases) { tab in
                 NavigationStack(path: router.path(for: tab)) {
                     tabRoot(tab)
+                        // The floating tab bar overlays the tab roots: reserve its height + 16 pt
+                        // so the last card can scroll fully clear of it.
+                        .safeAreaInset(edge: .bottom, spacing: 0) { Color.clear.frame(height: GameTabBar.height + 16) }
                         // Tab roots hide the nav bar; keep scrolled content out from under the clock.
                         .overlay(alignment: .top) {
                             StatusBarShield(color: tab == .shopping && model.isShoppingNow ? Palette.sky : Palette.bg)
@@ -76,29 +84,41 @@ struct RootView: View {
                 .tag(tab)
             }
         }
-        .safeAreaInset(edge: .bottom, spacing: 0) {
+        .overlay(alignment: .bottom) {
             // Only on tab roots: pushed screens own the bottom edge (Gatavot!, Iesniegt…).
             if (router.paths[router.tab]?.count ?? 0) == 0 {
                 GameTabBar(selection: Binding(get: { router.tab }, set: { router.select($0) }),
                            badges: [.shopping: model.shoppingOpenCount])
+                    .background(alignment: .bottom) {
+                        // Soft cream fade so cards dissolve under the bar instead of being cut.
+                        LinearGradient(colors: [Palette.bg.opacity(0), Palette.bg.opacity(0.92), Palette.bg],
+                                       startPoint: .top, endPoint: .bottom)
+                            .frame(height: GameTabBar.height + 40)
+                            .ignoresSafeArea(edges: .bottom)
+                            .allowsHitTesting(false)
+                    }
                     .transition(.move(edge: .bottom).combined(with: .opacity))
             }
         }
         .animation(Motion.standard, value: router.paths[router.tab]?.count ?? 0)
-        .toastHost(active: router.sheet == nil && router.cover == nil, bottomPadding: (router.paths[router.tab]?.count ?? 0) == 0 ? 96 : 84)
+        // While onboarding is due, nothing of the shell may show — not even during the cover's
+        // slide (the empty Mēs page used to flash behind it).
+        .overlay { if model.needsOnboarding { Palette.bg.ignoresSafeArea().allowsHitTesting(false) } }
+        .toastHost(active: router.sheet == nil && router.cover == nil,
+                   inset: (router.paths[router.tab]?.count ?? 0) == 0 ? GameTabBar.height + 16 : 96)
         .sheet(item: $router.sheet) { sheet in
             sheetView(sheet)
                 .presentationBackground(Palette.bg)
                 .presentationCornerRadius(Radius.sheet)
                 .presentationDetents(sheet.isMedium ? [.medium, .large] : [.large])
-                .toastHost()
+                .toastHost(edge: .top)
                 .environment(model)
                 .environment(router)
                 .virtuveAppearance()
         }
         .fullScreenCover(item: $router.cover) { cover in
             coverView(cover)
-                .toastHost()
+                .toastHost(edge: .top)
                 .environment(model)
                 .environment(router)
                 .virtuveAppearance()

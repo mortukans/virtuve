@@ -50,12 +50,19 @@ struct VoteSheet: View {
                 Spacer()
             }
         } else {
+            // First load: skeleton vote cards instead of a spinner on an empty page.
             VStack(spacing: 0) {
                 closeRow
-                Spacer()
-                ProgressView().controlSize(.large)
-                Spacer()
+                VStack(spacing: Space.lg) {
+                    SkeletonCard(imageHeight: 0)
+                    SkeletonCard(imageHeight: 0)
+                    SkeletonCard(imageHeight: 0)
+                }
+                .padding(.horizontal, Space.md)
+                .padding(.top, Space.xl)
+                Spacer(minLength: 0)
             }
+            .accessibilityIdentifier("vote.loading")
         }
     }
 
@@ -310,7 +317,7 @@ private struct DinnerVoteCard: View {
 
     private var header: some View {
         HStack(spacing: Space.md) {
-            RecipeImage(url: recipe.imageURL, title: "")
+            RecipeImage(url: recipe.imageURL, title: recipe.title)
                 .frame(width: 76, height: 76)
                 .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
                 .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(Palette.ink, lineWidth: Size.outline))

@@ -19,7 +19,16 @@ struct KitchenView: View {
 
     var body: some View {
         Group {
-            if model.household == nil {
+            if model.household == nil && model.isLoadingHousehold {
+                // Household still being selected: slot-shaped placeholders, not 10g.
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 0) {
+                        header
+                        KitchenLoadingGrid()
+                    }
+                }
+                .scrollDisabled(true)
+            } else if model.household == nil {
                 NoHouseholdView(color: Palette.mint)
             } else {
                 content

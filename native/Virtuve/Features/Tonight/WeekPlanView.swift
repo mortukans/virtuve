@@ -8,6 +8,7 @@ import SwiftUI
 struct WeekPlanView: View {
     @Environment(AppModel.self) private var model
     @Environment(AppRouter.self) private var router
+    @Environment(\.dismiss) private var dismiss
     @State private var showAISheet = false
     @State private var planning = false
 
@@ -20,17 +21,16 @@ struct WeekPlanView: View {
         }
     }
 
+    // The system nav bar is hidden: a custom bar (back · "Saplānot ar AI") is pinned on a solid
+    // cream background and the one large title scrolls under it. The bar slides in with the
+    // page, so no inline title ever overlaps the previous screen's title (fix 13, 14).
+    // Edge swipe-back keeps working (App/SwipeBack.swift).
     var body: some View {
         content
             .background(Palette.bg.ignoresSafeArea())
+            .safeAreaInset(edge: .top, spacing: 0) { topBar }
             .navigationTitle("Šī nedēļa")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar(.visible, for: .navigationBar)
-            .virtuveNavBar()
-            .toolbar {
-                ToolbarItem(placement: .principal) { Text("").accessibilityHidden(true) }
-                ToolbarItem(placement: .topBarTrailing) { planButton }
-            }
+            .toolbar(.hidden, for: .navigationBar)
             .sheet(isPresented: $showAISheet) {
                 WeekPlanAISheet { days in
                     showAISheet = false
@@ -59,6 +59,20 @@ struct WeekPlanView: View {
         }
     }
 
+    private var topBar: some View {
+        HStack(spacing: Space.sm) {
+            RoundButton(systemImage: "chevron.left", accessibilityLabel: "Atpakaļ", size: 42) { dismiss() }
+                .accessibilityIdentifier("plan.back")
+            Spacer(minLength: Space.sm)
+            planButton
+        }
+        .padding(.horizontal, Space.md)
+        .padding(.top, Space.xxs)
+        .padding(.bottom, Space.xs)
+        .frame(maxWidth: .infinity)
+        .background(Palette.bg.ignoresSafeArea(edges: .top))
+    }
+
     private var planButton: some View {
         Button { showAISheet = true } label: {
             HStack(spacing: 6) {
@@ -67,7 +81,15 @@ struct WeekPlanView: View {
             }
             .font(.vSub)
             .foregroundStyle(Palette.ink)
+            .padding(.horizontal, 14)
+            .frame(height: 42)
+            .background(Palette.surface, in: Capsule())
+            .overlay(Capsule().strokeBorder(Palette.ink, lineWidth: Size.outline))
+            .background(Capsule().fill(Palette.ink).offset(y: 3))
+            .frame(minHeight: Size.minTouch)
+            .contentShape(Capsule())
         }
+        .buttonStyle(ChunkyPressStyle(shadow: 3))
         .disabled(planning || model.household == nil)
         .accessibilityIdentifier("plan.ai")
     }
@@ -106,11 +128,9 @@ struct WeekPlanView: View {
                 .frame(maxWidth: .infinity)
                 .padding(.top, Space.xl)
         } else if model.loadState != .loaded && model.plan.isEmpty {
-            VStack(spacing: Space.md) {
-                SkeletonCard(imageHeight: 120)
-                SkeletonCard(imageHeight: 120)
-            }
-            .padding(.horizontal, Space.md)
+            // Day-row shaped placeholders (badge + two lines), never an empty page.
+            SkeletonRows(count: 7, rowHeight: 72, showsAvatar: true)
+                .padding(.horizontal, Space.md)
         } else {
             daysGroup
             if isEmptyWeek && !planning { emptyHint }
@@ -119,12 +139,13 @@ struct WeekPlanView: View {
         }
     }
 
+    /// No per-row entrance: rows used to start invisible and stagger in (up to ~0.4 s), which read
+    /// as an empty plan while the push slid in (fix 12/26). The push itself is the motion.
     private var daysGroup: some View {
         StickerGroup {
             ForEach(Array(days.enumerated()), id: \.offset) { i, d in
                 if i > 0 { DashedDivider() }
                 WeekPlanDayRow(date: d, index: i, isPlanning: planning)
-                    .riseIn(i)
             }
         }
     }
@@ -149,14 +170,29 @@ struct WeekPlanView: View {
         Task {
             // Let the sheet slide away first so the skeleton → title fill is visible.
             try? await Task.sleep(nanoseconds: 250_000_000)
+            let tonightBefore = model.tonightRecipeID
+            // Free (undecided) days in today…+6, to explain a short plan honestly.
+            let free = (0..<7).filter { d in
+                guard let e = model.planEntry(Day.isoPlus(d)) else { return true }
+                return !(e.hasRecipe || e.status == .eating_out || e.status == .not_cooking)
+            }.count
             let n = await model.planWeek(days: count)
+            // The AI filled an empty tonight → 01c tag "No nedēļas plāna".
+            if tonightBefore == nil, let rid = model.tonightRecipeID {
+                TonightDishSource.remember(.plan, recipeID: rid)
+            }
             withAnimation(Motion.deal) { planning = false }
             if let n {
                 Haptics.success()
-                if n == 0 {
+                if n == 0 && free == 0 {
                     model.toast("Visas dienas jau ir saplānotas", systemImage: "calendar")
-                } else {
+                } else if n >= count {
                     model.toast("Saplānotas \(n) vakariņas", systemImage: "sparkles")
+                } else if n == free {
+                    // Fewer free days than asked: the decided days were left as they are.
+                    model.toast("Saplānotas \(n) vakariņas — pārējās dienas jau ir izlemtas", systemImage: "calendar")
+                } else {
+                    model.toast("Saplānotas \(n) no \(count) vakariņām", actionTitle: "Vēl") { runPlan(count - n) }
                 }
             }
         }
@@ -227,8 +263,32 @@ private struct WeekPlanDayRow: View {
         .accessibilityLabel(Text("\(dayName), \(Day.dayMonth(date))"))
     }
 
+    /// The day's cooked meal (history) — same rule as the 01 week path (`TonightDayState`).
+    private var cookedEntry: MealHistoryEntry? {
+        let day = model.history.filter { !$0.recipeId.isEmpty && $0.cookedOn.hasPrefix(iso) }
+        return day.first { $0.recipeId == entry?.recipeId } ?? day.first
+    }
+
     @ViewBuilder private var content: some View {
-        if let e = entry, e.hasRecipe, let rid = e.recipeId {
+        if let h = cookedEntry {
+            Button { router.push(.recipe(id: h.recipeId)) } label: {
+                VStack(alignment: .leading, spacing: 2) {
+                    HStack(spacing: 6) {
+                        caption
+                        Label("Pagatavots", systemImage: "star.fill")
+                            .font(.vCaption)
+                            .foregroundStyle(Palette.freshText)
+                    }
+                    Text(h.recipeTitle.isEmpty ? (entry?.recipeTitle ?? "Recepte") : h.recipeTitle)
+                        .font(.vBody).foregroundStyle(Palette.ink)
+                        .lineLimit(2).multilineTextAlignment(.leading)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("plan.day.\(iso)")
+        } else if let e = entry, e.hasRecipe, let rid = e.recipeId {
             Button { router.push(.recipe(id: rid)) } label: {
                 VStack(alignment: .leading, spacing: 2) {
                     caption

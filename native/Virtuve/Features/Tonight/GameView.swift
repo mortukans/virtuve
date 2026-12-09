@@ -109,6 +109,9 @@ struct GameView: View {
 
     private var store: TonightGameStore { TonightGameStore.shared }
 
+    /// Changes whenever the deck advances or is reshuffled → prefetch the next photos.
+    private var prefetchKey: String { "\(store.state == .loaded)|\(store.index)|\(store.deck.first?.id ?? "-")" }
+
     var body: some View {
         VStack(spacing: 0) {
             main
@@ -127,6 +130,7 @@ struct GameView: View {
             ToolbarItem(placement: .topBarTrailing) { bellButton }
         }
         .task(id: model.householdID) { await store.load(model) }
+        .task(id: prefetchKey) { prefetchUpcoming() }
         .sensoryFeedback(.impact(weight: .light), trigger: pastThreshold) { _, now in now }
         .sensoryFeedback(.selection, trigger: decisions)
     }
@@ -140,8 +144,11 @@ struct GameView: View {
                 ErrorState { Task { await store.load(model, force: true) } }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             case .idle, .loading:
-                ProgressView().controlSize(.large)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                // Card-shaped placeholder instead of an empty page while the deck loads.
+                SkeletonCard(imageHeight: 320)
+                    .padding(.horizontal, Space.lg)
+                    .padding(.top, Space.lg)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             case .loaded:
                 if store.current == nil {
                     emptyDeck
@@ -171,26 +178,29 @@ struct GameView: View {
 
     private var progress: CGFloat { min(1, abs(drag.width) / max(1, deckWidth * 0.35)) }
 
+    /// Top card + up to two cards peeking behind it, back-most first (drawn first = underneath).
+    /// Keyed by recipe id so a card keeps its identity — and its loaded photo — when it moves
+    /// from the back of the deck to the top (it used to be rebuilt and flash the placeholder).
+    private var deckSlots: [GameDeckSlot] {
+        let start = store.index
+        let end = min(store.deck.count, start + 3)
+        guard start < end else { return [] }
+        let visible = store.deck[start..<end].enumerated().map { GameDeckSlot(recipe: $0.element, depth: $0.offset) }
+        return Array(visible.reversed())
+    }
+
     private var deckArea: some View {
         GeometryReader { geo in
             let w = max(200, geo.size.width - 2 * Space.lg)
-            let h = max(260, geo.size.height - Space.sm)
+            // Leave room under the top card for the peeking cards.
+            let h = max(260, geo.size.height - 30)
             ZStack {
-                if let next = store.next {
-                    GameCard(recipe: next, have: TonightHave(next, haveNames: model.haveNames))
-                        .frame(width: w, height: h)
-                        .scaleEffect(0.95 + 0.05 * progress)
-                        .offset(y: 12 * (1 - progress))
-                        .allowsHitTesting(false)
-                        .accessibilityHidden(true)
-                        .id("back-\(next.id)")
-                }
-                if let current = store.current {
-                    frontCard(current, width: w, height: h)
-                        .id("front-\(current.id)")
+                ForEach(deckSlots) { slot in
+                    deckCard(slot.recipe, depth: slot.depth, width: w, height: h)
+                        .zIndex(Double(3 - slot.depth))
                 }
             }
-            .frame(width: geo.size.width, height: geo.size.height)
+            .frame(width: geo.size.width, height: geo.size.height, alignment: .top)
             .dealIn(0)
             .onAppear { deckWidth = geo.size.width }
             .onChange(of: geo.size.width) { _, new in deckWidth = new }
@@ -198,28 +208,58 @@ struct GameView: View {
         .padding(.top, Space.xs)
     }
 
-    private func frontCard(_ recipe: Recipe, width: CGFloat, height: CGFloat) -> some View {
-        GameCard(recipe: recipe, have: TonightHave(recipe, haveNames: model.haveNames))
+    /// Peek pose for a card `depth` places behind the top one; follows the drag so the next card
+    /// rises into place as the top card leaves (`e` 0 = top pose).
+    /// Scaled from the bottom edge, so each card behind shows a 15 pt strip under the one above.
+    private func peekScale(_ depth: Int) -> CGFloat { 1 - 0.045 * peekLevel(depth) }
+    private func peekOffset(_ depth: Int) -> CGFloat { 15 * peekLevel(depth) }
+    private func peekAngle(_ depth: Int) -> Double {
+        let e = Double(peekLevel(depth))
+        return e <= 1 ? -3 * e : -3 + 5.5 * (e - 1)    // 1st behind tilts left, 2nd right
+    }
+    private func peekLevel(_ depth: Int) -> CGFloat { depth == 0 ? 0 : max(0, CGFloat(depth) - progress) }
+
+    /// Every deck card has the same view structure whatever its depth (stable identity).
+    private func deckCard(_ recipe: Recipe, depth: Int, width: CGFloat, height: CGFloat) -> some View {
+        let isTop = depth == 0
+        let likeOpacity: Double = isTop && drag.width > 0 ? Double(progress) : 0
+        let nopeOpacity: Double = isTop && drag.width < 0 ? Double(progress) : 0
+        let dragOffset: CGSize = isTop ? drag : .zero
+        let dragAngle: Double = isTop ? Double(drag.width / max(1, deckWidth)) * 12 : 0
+        return GameCard(recipe: recipe, have: TonightHave(recipe, haveNames: model.haveNames))
             .frame(width: width, height: height)
             .overlay(alignment: .topLeading) {
                 GameStamp(text: "GARŠO!", color: Palette.freshText, angle: -12)
-                    .opacity(drag.width > 0 ? Double(progress) : 0)
+                    .opacity(likeOpacity)
                     .padding(Space.lg)
             }
             .overlay(alignment: .topTrailing) {
                 GameStamp(text: "NĒ!", color: Palette.dangerText, angle: 12)
-                    .opacity(drag.width < 0 ? Double(progress) : 0)
+                    .opacity(nopeOpacity)
                     .padding(Space.lg)
             }
-            .offset(drag)
-            .rotationEffect(.degrees(Double(drag.width / max(1, deckWidth)) * 12), anchor: .bottom)
+            .scaleEffect(peekScale(depth), anchor: .bottom)
+            .rotationEffect(.degrees(peekAngle(depth)))
+            .offset(y: peekOffset(depth))
+            .offset(dragOffset)
+            .rotationEffect(.degrees(dragAngle), anchor: .bottom)
+            .allowsHitTesting(isTop)
             .gesture(dragGesture)
-            .onTapGesture { if !flying { router.push(.recipe(id: recipe.id)) } }
+            .onTapGesture { if isTop && !flying { router.push(.recipe(id: recipe.id)) } }
             .accessibilityElement(children: .combine)
+            .accessibilityHidden(!isTop)
             .accessibilityHint(Text("Pieskaries, lai apskatītu recepti"))
             .accessibilityAction(named: Text("Garšo")) { fly(like: true) }
             .accessibilityAction(named: Text("Negaršo")) { fly(like: false) }
-            .accessibilityIdentifier("game.card")
+            .accessibilityIdentifier(isTop ? "game.card" : "game.card.next")
+    }
+
+    /// Warm the URL cache for the cards after the visible three, so they arrive with photos.
+    private func prefetchUpcoming() {
+        let start = store.index + 1
+        let end = min(store.deck.count, store.index + 5)
+        guard start < end else { return }
+        TonightImagePrefetcher.shared.prefetch(store.deck[start..<end].compactMap(\.imageURL))
     }
 
     private var dragGesture: some Gesture {
@@ -376,6 +416,13 @@ struct GameView: View {
     }
 }
 
+/// One card in the visible deck: `depth` 0 = top card, 1–2 = peeking behind it.
+private struct GameDeckSlot: Identifiable {
+    let recipe: Recipe
+    let depth: Int
+    var id: String { recipe.id }
+}
+
 private struct GameBanner: Equatable {
     let id = UUID()
     let text: String
@@ -495,7 +542,11 @@ struct GamePicksView: View {
             ErrorState { Task { await store.load(model, force: true) } }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         } else if store.all.isEmpty && !store.likes.isEmpty {
-            ProgressView().controlSize(.large).frame(maxWidth: .infinity, maxHeight: .infinity)
+            // Pick-row shaped placeholders while the deck (and so the picks) loads.
+            SkeletonRows(count: min(store.likes.count, 5), rowHeight: 92, showsAvatar: true)
+                .padding(.horizontal, Space.md)
+                .padding(.top, Space.md)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         } else if picks.isEmpty {
             EmptyState(title: "Tu vēl neko neizvēlējies", systemImage: "fork.knife",
                        message: "Pašķirsti vēl vai sāc no jauna.", color: Palette.pink) {
@@ -527,7 +578,7 @@ struct GamePicksView: View {
 
             ForEach(Array(picks.enumerated()), id: \.element.id) { i, recipe in
                 pickRow(recipe)
-                    .dealIn(i)
+                    .dealIn(min(i, 3))
                     .listRowInsets(EdgeInsets(top: 7, leading: Space.md, bottom: 9, trailing: Space.md))
                     .listRowSeparator(.hidden)
                     .listRowBackground(Color.clear)

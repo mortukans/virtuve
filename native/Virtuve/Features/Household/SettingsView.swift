@@ -23,7 +23,15 @@ struct SettingsView: View {
 
     private var settings: HouseholdSettings { model.household?.settings ?? HouseholdSettings() }
     private var canEdit: Bool { model.isAdmin }
-    private var displayName: String { model.profile?.displayName ?? model.me?.displayName ?? "" }
+    private var displayName: String {
+        if let p = model.profile?.displayName, !p.trimmed.isEmpty { return p }
+        return model.me?.displayName ?? ""
+    }
+    /// The server's placeholder member name when nobody told us theirs.
+    private var hasRealName: Bool { !displayName.trimmed.isEmpty && displayName.trimmed != "Es" }
+    /// Only a linked (Apple) account can be signed back into. For an anonymous user "Iziet"
+    /// would orphan the household for good, so the row is hidden until an account is linked.
+    private var canSignOut: Bool { model.session?.isAppleLinked == true }
     private var version: String {
         (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String) ?? ""
     }
@@ -31,21 +39,26 @@ struct SettingsView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
+                // No riseIn here: everything on this page is already in memory, so it shows with
+                // the push instead of a blank cream page waiting for the stagger (QA #12/#26).
                 SettingsSectionTitle(text: "Profils")
-                profileGroup.riseIn(0)
+                profileGroup
                 if model.session?.isAppleLinked != true {
                     SettingsFooter(text: "Konts vajadzīgs, lai sinhronizētu virtuvi starp ierīcēm.")
                 }
                 if model.household != nil {
                     SettingsSectionTitle(text: "Mūsu māja")
-                    householdGroup.riseIn(1)
+                    householdGroup
                     SettingsFooter(text: canEdit
                                    ? "Šie iestatījumi ietekmē visas AI idejas un nedēļas plānu."
                                    : "Mainīt var administrators.")
+                } else if model.isLoadingHousehold {
+                    SettingsSectionTitle(text: "Mūsu māja")
+                    SkeletonRows(count: 5, rowHeight: Size.rowMin, showsAvatar: true)
+                        .padding(.horizontal, Space.md)
                 }
                 accountGroup
                     .padding(.top, Space.lg)
-                    .riseIn(2)
                 Text("Virtuve \(version)")
                     .font(.vCaption)
                     .foregroundStyle(Palette.label3)
@@ -205,12 +218,14 @@ struct SettingsView: View {
 
     private var accountGroup: some View {
         StickerGroup {
-            signOutRow
-            if model.household != nil {
+            if canSignOut {
+                signOutRow
                 DashedDivider()
-                leaveRow
             }
-            DashedDivider()
+            if model.household != nil {
+                leaveRow
+                DashedDivider()
+            }
             deleteRow
         }
     }
@@ -232,6 +247,8 @@ struct SettingsView: View {
                 }
             }
             Button("Atcelt", role: .cancel) {}
+        } message: {
+            Text("Šajā ierīcē virtuve, pirkumi un plāns pazudīs, līdz atkal pierakstīsies ar Apple.")
         }
     }
 
@@ -303,7 +320,8 @@ struct SettingsView: View {
             Task {
                 let ok = await model.signInWithApple(idToken: token, nonce: rawNonce)
                 guard ok else { return }
-                if let givenName, !givenName.isEmpty, displayName.isEmpty {
+                // Apple shares the name only on the first sign-in; use it over the "Es" placeholder.
+                if let givenName, !givenName.trimmed.isEmpty, !hasRealName {
                     await model.setDisplayName(givenName)
                 }
                 Haptics.success()

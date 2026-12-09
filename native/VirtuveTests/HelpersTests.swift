@@ -29,6 +29,17 @@ final class HelpersTests: XCTestCase {
         XCTAssertEqual(ShoppingParse.category(for: "Piens"), .dairy)
         XCTAssertEqual(ShoppingParse.category(for: "Tomāti"), .produce)
         XCTAssertEqual(ShoppingParse.category(for: "Kaut kas"), .other)
+        // Folded matching (no diacritics / case) without folded collisions.
+        XCTAssertEqual(ShoppingParse.category(for: "Sals"), .condiments)
+        XCTAssertEqual(ShoppingParse.category(for: "Galda sāls"), .condiments)
+        XCTAssertEqual(ShoppingParse.category(for: "piens"), .dairy)
+        XCTAssertEqual(ShoppingParse.category(for: "Maize"), .bakery)
+        XCTAssertEqual(ShoppingParse.category(for: "Cukurs"), .pantry_dry)
+        XCTAssertEqual(ShoppingParse.category(for: "Šokolāde"), .snacks)
+        XCTAssertEqual(ShoppingParse.category(for: "Mencas fileja"), .fish)
+        XCTAssertEqual(ShoppingParse.category(for: "Tomātu mērce"), .condiments)
+        XCTAssertEqual(ShoppingParse.category(for: "Sals").defaultLocation, .pantry)
+        XCTAssertEqual(ShoppingParse.category(for: "Maize").defaultLocation, .pantry)
     }
 
     func testFreshness() {

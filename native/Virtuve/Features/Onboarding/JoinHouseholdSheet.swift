@@ -17,9 +17,17 @@ struct JoinHouseholdSheet: View {
     @State private var isInvalid = false
     @State private var shakeCount = 0
     @State private var didPrefill = false
+    @State private var myName = ""
+    @State private var asksName = false
     @FocusState private var focused: Bool
 
     static let length = 6
+
+    /// The profile still has no real name (nil / "Es").
+    private var profileNameMissing: Bool {
+        let n = model.profile?.displayName?.trimmed ?? ""
+        return n.isEmpty || n == "Es"
+    }
 
     var body: some View {
         NavigationStack {
@@ -42,6 +50,12 @@ struct JoinHouseholdSheet: View {
                         .padding(.top, Space.xl)
                     footnote
                         .padding(.top, Space.md)
+                    if asksName {
+                        // Without it the new member shows up as "Es" for everyone else.
+                        StickerField(placeholder: "Tavs vārds", text: $myName, label: "Kā tevi sauc?")
+                            .padding(.top, Space.xl)
+                            .accessibilityIdentifier("join.myName")
+                    }
                 }
                 .padding(.horizontal, Space.lg)
                 .padding(.top, Space.xl)
@@ -162,6 +176,8 @@ struct JoinHouseholdSheet: View {
         guard !didPrefill else { return }
         didPrefill = true
         if let code { entry = Self.sanitize(code) }
+        // Decided once, so the field doesn't vanish mid-typing when the profile reloads.
+        asksName = profileNameMissing
     }
 
     private func join() {
@@ -169,9 +185,10 @@ struct JoinHouseholdSheet: View {
         isJoining = true
         isInvalid = false
         let value = entry
+        let name = String(myName.trimmed.prefix(40))
         Task {
             do {
-                try await model.joinHousehold(code: value)
+                try await model.joinHousehold(code: value, myName: asksName && !name.isEmpty ? name : nil)
                 Haptics.success()
                 isJoining = false
                 focused = false

@@ -293,24 +293,41 @@ enum ShoppingParse {
         return (input.trimmed.capitalizedFirst, nil)
     }
 
+    /// Checked in order, first hit wins. Matching is on FOLDED text (no case, no diacritics),
+    /// so roots must not collide once folded: "cūk" would hit "cukurs", "gaļ" "galda sāls",
+    /// "kūk" "kukurūza", "ola" "šokolāde" — hence the longer roots and "=word" (whole word only).
+    /// The first rows catch compound heads ("Tomātu mērce", "Kartupeļu čipsi") before the
+    /// modifier word decides.
     private static let keywords: [(FoodCategory, [String])] = [
         (.frozen, ["saldēt", "saldējum", "pelmeņ"]),
-        (.meat, ["gaļ", "vist", "cūk", "liellop", "malt", "desa", "desiņ", "šķiņķ", "bekon", "speķ", "fileja", "karbonād", "jēr", "tītar", "kotlet"]),
-        (.fish, ["zivs", "zivj", "lasis", "laš", "tunz", "garnel", "siļķ", "menc", "šprot", "forel"]),
-        (.dairy, ["piens", "piena", "jogurt", "kefīr", "krējum", "siers", "siera", "biezpien", "sviest", "olas", "ola", "mocarell", "fet", "rjaženk", "paniņ"]),
-        (.bakery, ["maize", "bulciņ", "batons", "kūk", "croissant", "lavaš", "tortilj", "pīrāg"]),
-        (.produce, ["tomāt", "gurķ", "kartup", "burkān", "sīpol", "ķiplok", "ābol", "banān", "citron", "apelsīn", "salāt", "kāpost", "paprik", "sēnes", "spināt", "brokoļ", "ogas", "zemen", "avok", "dill", "pētersīļ", "bietes", "ķirbi", "cukini", "baklažān", "redīs", "bumbier", "vīnog", "laim", "ingver", "puravs", "seleriju"]),
+        (.pantry_dry, ["konserv"]),
+        (.condiments, ["mērce", "mērci", "kečup", "ketčup"]),
+        (.snacks, ["čips", "šokolād"]),
+        (.dairy, ["=ola", "=olas"]),
+        (.fish, ["zivs", "zivj", "lasis", "laša", "laši", "tunc", "tunz", "garnel", "siļķ", "menc", "šprot", "forel", "skumbr", "kalmār", "mīdij", "krab", "sardīn"]),
+        (.meat, ["gaļa", "gaļas", "gaļu", "vist", "cūkgaļ", "cūkas", "liellop", "malt", "desa", "desiņ", "cīsiņ", "sardel", "šķiņķ", "bekon", "speķ", "fileja", "karbonād", "jēr", "tītar", "kotlet", "frikadel", "ribiņ", "pastēt"]),
+        (.dairy, ["piens", "piena", "jogurt", "kefīr", "krējum", "sier", "biezpien", "sviest", "mocarell", "feta", "rjaženk", "paniņ"]),
+        (.bakery, ["maize", "maizīt", "bulciņ", "batons", "bagete", "kūka", "kūkas", "kūciņ", "croissant", "kruasān", "lavaš", "tortilj", "pīrāg", "grauzdiņ", "kliņģer"]),
+        (.produce, ["tomāt", "gurķ", "kartup", "burkān", "sīpol", "ķiplok", "ābol", "banān", "citron", "apelsīn", "salāt", "kāpost", "paprik", "sēnes", "spināt", "brokoļ", "ogas", "zemen", "avok", "dill", "pētersīļ", "bietes", "ķirbi", "cukini", "baklažān", "redīs", "bumbier", "vīnog", "laim", "ingver", "puravs", "selerij", "rukol", "kukurūz", "=kivi", "mango", "ananās", "plūm", "persik", "ķirš", "avenes", "melleņ", "dzērveņ", "jāņog", "rabarber"]),
         (.pantry_dry, ["makaron", "pasta", "spageti", "rīs", "griķ", "milti", "auzu", "pārslas", "cukurs", "putraimi", "kuskus", "lēcas", "pupiņ", "zirņ", "nūdeles", "musli"]),
-        (.condiments, ["mērc", "kečup", "majonēz", "sinep", "eļļ", "etiķ", "garšvi", "pipar", "sāls", "medus", "ievārījum", "soja", "pesto", "buljon"]),
-        (.drinks, ["sula", "ūdens", "kafij", "tēj", "alus", "vīns", "limonād", "kokteil"]),
-        (.snacks, ["čips", "šokolād", "cepum", "konfekt", "rieksti", "krekeri", "popkorn"]),
+        (.condiments, ["mērc", "majonēz", "sinep", "eļļ", "etiķ", "garšvi", "pipar", "sāls", "=sāli", "medus", "ievārījum", "soja", "pesto", "buljon", "kanēl", "vaniļ", "kurkum", "oregan", "timiān", "rozmarīn", "lauru lap", "krustnagl", "karij", "čili"]),
+        (.drinks, ["sula", "ūdens", "kafij", "tēja", "tējas", "alus", "vīns", "limonād", "kokteil", "kvas", "=kola", "=cola"]),
+        (.snacks, ["cepum", "konfekt", "rieksti", "krekeri", "popkorn"]),
     ]
 
-    /// Keyword categoriser (Latvian roots). Fallback `.other`.
+    /// Keyword categoriser (Latvian roots). Ignores case and diacritics ("Sals" = "Sāls",
+    /// "piens" = "Piens"). Fallback `.other`.
     static func category(for name: String) -> FoodCategory {
-        let n = name.folded   // users often type without diacritics ("sals", "piens", "gala")
-        for (cat, words) in keywords where words.contains(where: { n.contains($0.folded) }) { return cat }
+        let n = name.folded
+        guard !n.trimmed.isEmpty else { return .other }
+        let words = Set(n.split(whereSeparator: { !$0.isLetter && !$0.isNumber }).map(String.init))
+        for (cat, keys) in keywords where keys.contains(where: { matches($0, text: n, words: words) }) { return cat }
         return .other
+    }
+
+    private static func matches(_ key: String, text: String, words: Set<String>) -> Bool {
+        if key.hasPrefix("=") { return words.contains(String(key.dropFirst()).folded) }
+        return text.contains(key.folded)
     }
 }
 

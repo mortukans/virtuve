@@ -1,7 +1,8 @@
 //  OnboardingNameStep.swift — 00d "Kā sauksim jūsu māju?"
-//  House name (prefilled "Mūsu mājas", inline error when empty), optional Sign in with
-//  Apple (hidden once linked), "Sākt spēli!" creates the household with the draft's
-//  priorities + my diet/never prefs. RootView dismisses the cover when it succeeds.
+//  House name (prefilled "Mūsu mājas", inline error when empty), "Kā tevi sauc?" (optional,
+//  prefilled from the profile / Sign in with Apple full name), optional Sign in with Apple
+//  (hidden once linked). "Sākt spēli!" saves my name, creates the household with the draft's
+//  priorities + my diet/never prefs. RootView dismisses the cover once it's loaded.
 
 import SwiftUI
 import AuthenticationServices
@@ -18,6 +19,7 @@ struct OnboardingNameStep: View {
     @State private var appleNonce: String?
     @State private var appleBusy = false
     @FocusState private var nameFocused: Bool
+    @FocusState private var myNameFocused: Bool
 
     private var nameIsEmpty: Bool { draft.name.trimmed.isEmpty }
     private var appleLinked: Bool { model.session?.isAppleLinked == true }
@@ -30,10 +32,13 @@ struct OnboardingNameStep: View {
             nameField
                 .padding(.top, Space.xl)
                 .riseIn(1)
+            myNameField
+                .padding(.top, Space.lg)
+                .riseIn(2)
             if !appleLinked {
                 appleSection
                     .padding(.top, Space.xl)
-                    .riseIn(2)
+                    .riseIn(3)
             }
         } bottom: {
             Button {
@@ -49,6 +54,53 @@ struct OnboardingNameStep: View {
             Button("Mēģināt vēlreiz") { create(skipping: true) }
             Button("Atcelt", role: .cancel) {}
         }
+        .onAppear { draft.prefillMyName(model.profile?.displayName) }
+    }
+
+    // MARK: my name
+
+    /// "Kā tevi sauc?" — the member name others see in votes and on Mēs. Optional.
+    private var myNameField: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("KĀ TEVI SAUC?")
+                .font(.vCaption)
+                .foregroundStyle(Palette.label2)
+                .tracking(0.4)
+                .padding(.leading, 4)
+                .accessibilityHidden(true)
+
+            TextField("Tavs vārds", text: myNameBinding)
+                .font(.vBody)
+                .focused($myNameFocused)
+                .submitLabel(.done)
+                .textInputAutocapitalization(.words)
+                .autocorrectionDisabled()
+                .textContentType(.givenName)
+                .padding(.horizontal, Space.md)
+                .frame(minHeight: Size.field)
+                .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.field, style: .continuous))
+                .overlay(
+                    RoundedRectangle(cornerRadius: Radius.field, style: .continuous)
+                        .strokeBorder(myNameFocused ? Palette.accent : Palette.ink, lineWidth: myNameFocused ? 3 : 2)
+                )
+                .background(
+                    RoundedRectangle(cornerRadius: Radius.field, style: .continuous)
+                        .fill(Palette.ink).offset(y: 3)
+                )
+                .accessibilityLabel(Text("Tavs vārds"))
+                .accessibilityIdentifier("onboarding.myName")
+
+            Text("Mājinieki to redzēs balsojumos un sadaļā Mēs.")
+                .font(.vCaption)
+                .foregroundStyle(Palette.label2)
+                .padding(.leading, 4)
+                .padding(.top, 2)
+        }
+        .animation(Motion.standard, value: myNameFocused)
+    }
+
+    private var myNameBinding: Binding<String> {
+        Binding(get: { draft.myName }, set: { draft.myName = String($0.prefix(40)) })
     }
 
     // MARK: name
@@ -165,12 +217,20 @@ struct OnboardingNameStep: View {
                 return
             }
             let rawNonce = appleNonce
+            // Apple shares the name only on the very first authorisation — catch it now.
+            if let given = credential.fullName?.givenName?.trimmed, !given.isEmpty, draft.myName.trimmed.isEmpty {
+                draft.myName = String(given.prefix(40))
+            }
             appleBusy = true
             Task {
                 // Supabase gets the RAW nonce; Apple got its SHA-256.
                 let ok = await model.signInWithApple(idToken: idToken, nonce: rawNonce)
                 appleBusy = false
                 if ok {
+                    // A returning Apple account may already carry a name.
+                    if draft.myName.trimmed.isEmpty, let n = model.profile?.displayName?.trimmed, !n.isEmpty, n != "Es" {
+                        draft.myName = n
+                    }
                     Haptics.success()
                     model.toast("Pierakstījies ar Apple", systemImage: "applelogo")
                 }
@@ -197,16 +257,20 @@ struct OnboardingNameStep: View {
             }
         }
         nameFocused = false
+        myNameFocused = false
         isCreating = true
         let settings = draft.makeSettings()
         let prefs = draft.makePrefs()
+        let myName = draft.myName.trimmed
         // Šovakar picks this up on its first load and throws confetti.
         UserDefaults.standard.set(true, forKey: OnboardingDraft.celebrateKey)
         Task {
             do {
-                try await model.createHousehold(name: name, settings: settings, myPrefs: prefs)
+                try await model.createHousehold(name: name, settings: settings, myPrefs: prefs,
+                                                myName: myName.isEmpty ? nil : myName)
                 Haptics.success()
-                // RootView dismisses the cover once `needsOnboarding` flips; just in case it didn't:
+                // The cover stays up until the household is loaded (AppModel.finishingOnboarding);
+                // RootView dismisses it once `needsOnboarding` flips. Just in case it didn't:
                 if model.needsOnboarding { isCreating = false }
             } catch {
                 UserDefaults.standard.removeObject(forKey: OnboardingDraft.celebrateKey)

@@ -8,7 +8,8 @@ import UIKit
 
 private enum DinnerCookStage: Hashable { case prep, steps, finish }
 
-/// One running/paused/finished timer, owned by a step. Survives step changes.
+/// One running/paused/finished timer, owned by a step. Every step keeps its own timer
+/// (several can run at once) and it survives step changes.
 private struct DinnerCookTimer: Equatable {
     var stepIndex: Int
     var total: Int
@@ -53,8 +54,9 @@ struct CookCover: View {
     @State private var stage: DinnerCookStage = .prep
     @State private var checked: Set<Int> = []
     @State private var stepIndex = 0
-    @State private var timer: DinnerCookTimer?
-    @State private var timerFlash = 0
+    /// Timers by step index.
+    @State private var timers: [Int: DinnerCookTimer] = [:]
+    @State private var timerFlash: [Int: Int] = [:]
     @State private var showHelp = false
     @State private var confirmExit = false
     @State private var chat: [DinnerChatMessage] = []
@@ -62,16 +64,16 @@ struct CookCover: View {
     var body: some View {
         ZStack {
             Palette.bg.ignoresSafeArea()
-            if let r = recipe {
+            if let r = current {
                 stageView(r)
             } else if failed {
                 errorView
             } else {
-                ProgressView().controlSize(.large)
+                loadingView
             }
         }
         .task { await load() }
-        .task(id: timer?.endDate) { await waitForTimer() }
+        .task(id: nextTimerEnd) { await waitForTimer() }
         .onAppear { UIApplication.shared.isIdleTimerDisabled = true }
         .onDisappear {
             UIApplication.shared.isIdleTimerDisabled = false
@@ -87,6 +89,45 @@ struct CookCover: View {
     }
 
     // MARK: loading
+
+    /// The loaded recipe, or the cached one right away (Idejas / Šovakar / plan cache it), so
+    /// the cover never opens on an empty page while `load()` runs.
+    private var current: Recipe? {
+        if let recipe { return recipe }
+        if let cached = model.recipeCache[recipeID], cached.isComplete { return cached }
+        return nil
+    }
+
+    /// First load without a cached recipe: skeleton in the shape of 05a (photo + title + rows).
+    private var loadingView: some View {
+        VStack(spacing: 0) {
+            HStack {
+                RoundButton(systemImage: "xmark", accessibilityLabel: "Aizvērt") { router.cover = nil }
+                    .accessibilityIdentifier("cook.close")
+                Spacer()
+            }
+            .padding(.horizontal, Space.md)
+            .padding(.top, Space.xs)
+            VStack(alignment: .leading, spacing: Space.md) {
+                HStack(spacing: Space.md) {
+                    RoundedRectangle(cornerRadius: 20, style: .continuous)
+                        .fill(Palette.fillStrong)
+                        .frame(width: 76, height: 76)
+                    VStack(alignment: .leading, spacing: Space.xs) {
+                        RoundedRectangle(cornerRadius: 6).fill(Palette.fillStrong).frame(width: 210, height: 24)
+                        RoundedRectangle(cornerRadius: 6).fill(Palette.fill).frame(width: 140, height: 14)
+                    }
+                }
+                RoundedRectangle(cornerRadius: 8).fill(Palette.fill).frame(height: 16)
+                SkeletonRows(count: 5, rowHeight: Size.rowMin, showsAvatar: true)
+            }
+            .padding(.horizontal, Space.md)
+            .padding(.top, Space.md)
+            .accessibilityHidden(true)
+            Spacer(minLength: 0)
+        }
+        .accessibilityIdentifier("cook.loading")
+    }
 
     private func load() async {
         do {
@@ -169,7 +210,7 @@ struct CookCover: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: Space.md) {
                     HStack(spacing: Space.md) {
-                        RecipeImage(url: r.imageURL, title: "")
+                        RecipeImage(url: r.imageURL, title: r.title)
                             .frame(width: 76, height: 76)
                             .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
                             .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).strokeBorder(Palette.ink, lineWidth: Size.outline))
@@ -270,8 +311,8 @@ struct CookCover: View {
                 RoundButton(systemImage: "questionmark", accessibilityLabel: "Palīdzība", fill: Palette.grape) { showHelp = true }
                     .accessibilityIdentifier("cook.help")
             }
-            otherStepTimer
             progressCapsules(count: r.steps.count)
+            otherStepTimers
             TabView(selection: $stepIndex) {
                 ForEach(Array(r.steps.enumerated()), id: \.offset) { i, step in
                     ScrollView {
@@ -289,28 +330,50 @@ struct CookCover: View {
         .safeAreaInset(edge: .bottom, spacing: 0) { stepButtons(r) }
     }
 
-    /// "⏱ 5:42" when a timer runs on another step; tap to jump back to it.
-    @ViewBuilder private var otherStepTimer: some View {
-        if let t = timer, t.stepIndex != stepIndex {
-            Button {
-                withAnimation(Motion.standard) { stepIndex = t.stepIndex }
-            } label: {
+    /// Timers of OTHER steps, in their own row below the progress capsules (never over them):
+    /// "⏱ 5:42 · 1. solis"; tap to jump back to that step.
+    private var otherTimers: [DinnerCookTimer] {
+        timers.values.filter { $0.stepIndex != stepIndex }.sorted { $0.stepIndex < $1.stepIndex }
+    }
+
+    @ViewBuilder private var otherStepTimers: some View {
+        if !otherTimers.isEmpty {
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: Space.xs) {
+                    ForEach(otherTimers, id: \.stepIndex) { t in
+                        otherTimerPill(t)
+                    }
+                }
+                .padding(.horizontal, Space.md)
+                .padding(.vertical, Space.xxs)
+            }
+            .padding(.top, Space.xs)
+            .transition(.opacity)
+        }
+    }
+
+    private func otherTimerPill(_ t: DinnerCookTimer) -> some View {
+        Button {
+            withAnimation(Motion.standard) { stepIndex = t.stepIndex }
+        } label: {
+            HStack(spacing: 6) {
+                Image(systemName: "timer").font(.system(size: 13, weight: .black))
                 TimelineView(.periodic(from: .now, by: 1)) { ctx in
-                    Label(t.finished ? "Gatavs!" : DinnerCookTimer.format(t.remaining(at: ctx.date)), systemImage: "timer")
-                        .font(.vSub)
+                    Text(t.finished ? "Gatavs!" : DinnerCookTimer.format(t.remaining(at: ctx.date)))
                         .monospacedDigit()
                 }
-                .padding(.horizontal, 12)
-                .frame(height: 32)
-                .background(t.finished ? Palette.lemon : Palette.saffronSoft, in: Capsule())
-                .overlay(Capsule().strokeBorder(Palette.ink, lineWidth: Size.outline))
+                Text("· \(t.stepIndex + 1). solis").foregroundStyle(Palette.label2)
             }
-            .buttonStyle(ChunkyPressStyle(shadow: 2))
-            .padding(.top, Space.xxs)
-            .accessibilityLabel(Text("Taimeris \(t.stepIndex + 1). solim"))
-            .accessibilityIdentifier("cook.timer.other")
-            .transition(.scale.combined(with: .opacity))
+            .font(.vSub)
+            .foregroundStyle(Palette.ink)
+            .padding(.horizontal, 12)
+            .frame(height: 32)
+            .background(t.finished ? Palette.lemon : Palette.saffronSoft, in: Capsule())
+            .overlay(Capsule().strokeBorder(Palette.ink, lineWidth: Size.outline))
         }
+        .buttonStyle(ChunkyPressStyle(shadow: 2))
+        .accessibilityLabel(Text("Taimeris \(t.stepIndex + 1). solim"))
+        .accessibilityIdentifier("cook.timer.other.\(t.stepIndex)")
     }
 
     private func progressCapsules(count: Int) -> some View {
@@ -345,7 +408,8 @@ struct CookCover: View {
                     .font(text.count > 160 ? Font.vCardTitle : Font.vStep)
                     .fixedSize(horizontal: false, vertical: true)
                 if !used.isEmpty {
-                    FlowLayout(spacing: Space.xs) {
+                    // Wraps onto new lines; a chip wider than the card truncates its name.
+                    DinnerChipWrap(spacing: Space.xs) {
                         ForEach(Array(used.enumerated()), id: \.offset) { _, ing in
                             ingredientChip(ing, factor: f)
                         }
@@ -366,20 +430,42 @@ struct CookCover: View {
 
     private func ingredientChip(_ ing: RecipeIngredient, factor f: Double) -> some View {
         let amount = Quantity.scale(ing.qty, by: f)
-        let label = amount.isEmpty ? ing.name.capitalizedFirst : "\(ing.name.capitalizedFirst) · \(amount)"
-        return Text(label)
-            .font(.vCaption)
-            .lineLimit(1)
-            .padding(.horizontal, 12)
-            .frame(height: 30)
-            .background(ShoppingParse.category(for: ing.name).colors.1, in: Capsule())
-            .overlay(Capsule().strokeBorder(Palette.ink, lineWidth: Size.outline))
+        let name = Self.chipName(ing.name).capitalizedFirst
+        return HStack(spacing: 4) {
+            Text(name)
+                .lineLimit(1)
+                .truncationMode(.tail)
+            if !amount.isEmpty {
+                Text("· \(amount)")
+                    .lineLimit(1)
+                    .fixedSize()
+            }
+        }
+        .font(.vCaption)
+        .padding(.horizontal, 12)
+        .frame(height: 30)
+        .background(ShoppingParse.category(for: ing.name).colors.1, in: Capsule())
+        .overlay(Capsule().strokeBorder(Palette.ink, lineWidth: Size.outline))
+        .accessibilityElement(children: .combine)
+    }
+
+    /// "Linsēklu «olas» (2 ēd.k. maltu linsēklu + 6 ēd.k. ūdens)" → "Linsēklu «olas»":
+    /// parenthesised notes are dropped from the chip (the prep list keeps the full name).
+    private static func chipName(_ name: String) -> String {
+        var s = name
+        while let open = s.firstIndex(of: "("), let close = s[open...].firstIndex(of: ")") {
+            s.removeSubrange(open...close)
+        }
+        let cleaned = s.split(separator: " ").joined(separator: " ").trimmed
+        return cleaned.isEmpty ? name.trimmed : cleaned
     }
 
     @ViewBuilder private func timerArea(step: RecipeStep, index: Int, minutes: Int) -> some View {
-        if let t = timer, t.stepIndex == index {
-            DinnerTimerCard(timer: t, flash: timerFlash,
-                            onPause: pauseTimer, onResume: resumeTimer, onCancel: cancelTimer)
+        if let t = timers[index] {
+            DinnerTimerCard(timer: t, flash: timerFlash[index] ?? 0,
+                            onPause: { pauseTimer(index) },
+                            onResume: { resumeTimer(index) },
+                            onCancel: { cancelTimer(index) })
                 .transition(.scale(scale: 0.95).combined(with: .opacity))
         } else {
             Button { startTimer(step: step, index: index, minutes: minutes) } label: {
@@ -417,63 +503,89 @@ struct CookCover: View {
         }
     }
 
-    // MARK: timer
+    // MARK: timer (one per step; several may run at once)
+
+    /// End of the running timer that finishes first — drives `waitForTimer`.
+    private var nextTimerEnd: Date? {
+        timers.values.compactMap { $0.isRunning ? $0.endDate : nil }.min()
+    }
 
     private func startTimer(step: RecipeStep, index: Int, minutes: Int) {
         let total = minutes * 60
-        LocalNotifications.cancelTimer()
         LocalNotifications.requestPermissionIfNeeded()
-        LocalNotifications.scheduleTimer(seconds: total, stepText: step.short)
         withAnimation(Motion.pop) {
-            timer = DinnerCookTimer(stepIndex: index, total: total, text: step.short,
-                                    endDate: Date().addingTimeInterval(Double(total)), pausedRemaining: total)
+            timers[index] = DinnerCookTimer(stepIndex: index, total: total, text: step.short,
+                                            endDate: Date().addingTimeInterval(Double(total)), pausedRemaining: total)
         }
+        rescheduleNotification()
     }
 
-    private func pauseTimer() {
-        guard var t = timer, let end = t.endDate else { return }
+    private func pauseTimer(_ index: Int) {
+        guard var t = timers[index], let end = t.endDate else { return }
         t.pausedRemaining = max(1, Int(end.timeIntervalSinceNow.rounded(.up)))
         t.endDate = nil
-        timer = t
-        LocalNotifications.cancelTimer()
+        timers[index] = t
+        rescheduleNotification()
     }
 
-    private func resumeTimer() {
-        guard var t = timer, t.endDate == nil, !t.finished else { return }
+    private func resumeTimer(_ index: Int) {
+        guard var t = timers[index], t.endDate == nil, !t.finished else { return }
         t.endDate = Date().addingTimeInterval(Double(t.pausedRemaining))
-        timer = t
-        LocalNotifications.scheduleTimer(seconds: t.pausedRemaining, stepText: t.text)
+        timers[index] = t
+        rescheduleNotification()
     }
 
-    private func cancelTimer() {
-        withAnimation(Motion.standard) { timer = nil }
+    private func cancelTimer(_ index: Int) {
+        withAnimation(Motion.standard) { _ = timers.removeValue(forKey: index) }
+        rescheduleNotification()
+    }
+
+    /// LocalNotifications has one timer slot: keep it pointed at the running timer that
+    /// ends first (sound / background when the app is not in front).
+    private func rescheduleNotification() {
         LocalNotifications.cancelTimer()
+        var soonest: DinnerCookTimer?
+        for t in timers.values where t.isRunning {
+            guard let end = t.endDate else { continue }
+            if let s = soonest, let sEnd = s.endDate, sEnd <= end { continue }
+            soonest = t
+        }
+        guard let next = soonest, let end = next.endDate else { return }
+        LocalNotifications.scheduleTimer(seconds: max(1, Int(end.timeIntervalSinceNow.rounded(.up))), stepText: next.text)
     }
 
-    /// Fires when the running timer reaches 0: flash + success haptic (the local
-    /// notification scheduled at start covers sound / background).
+    /// Fires when the next running timer reaches 0: that step's card flashes + success
+    /// haptic; then the notification moves on to the next running timer.
     private func waitForTimer() async {
-        guard let t = timer, let end = t.endDate, !t.finished else { return }
+        guard let end = nextTimerEnd else { return }
         let seconds = end.timeIntervalSinceNow
         if seconds > 0 {
             try? await Task.sleep(nanoseconds: UInt64(seconds * 1_000_000_000))
         }
-        guard !Task.isCancelled, var current = timer, current.endDate == end else { return }
-        current.finished = true
-        current.endDate = nil
-        current.pausedRemaining = 0
-        timer = current
-        timerFlash += 1
-        Haptics.success()
+        guard !Task.isCancelled else { return }
+        let now = Date().addingTimeInterval(0.05)
+        var fired = false
+        for (index, t) in timers {
+            guard t.isRunning, let tEnd = t.endDate, tEnd <= now else { continue }
+            var done = t
+            done.finished = true
+            done.endDate = nil
+            done.pausedRemaining = 0
+            timers[index] = done
+            timerFlash[index, default: 0] += 1
+            fired = true
+        }
+        if fired { Haptics.success() }
+        rescheduleNotification()
     }
 
     // MARK: 05c help
 
     private var helpSheet: some View {
-        let steps = recipe?.steps ?? []
+        let steps = current?.steps ?? []
         let step = steps.indices.contains(stepIndex) ? steps[stepIndex] : nil
         return DinnerCookHelpSheet(backend: model.backend,
-                                   recipeID: recipe?.id ?? recipeID,
+                                   recipeID: current?.id ?? recipeID,
                                    stepNumber: stepIndex + 1,
                                    stepText: step?.short ?? "",
                                    messages: $chat)
@@ -783,9 +895,18 @@ private struct DinnerCookFinishView: View {
             }
             .scrollIndicators(.hidden)
             .safeAreaInset(edge: .bottom, spacing: 0) { saveBar }
+        }
+        // Confetti on top of everything (bar included), never blocking taps.
+        .overlay {
             if party > 0 {
-                ConfettiView().id(party).ignoresSafeArea()
+                ConfettiView().id(party).ignoresSafeArea().allowsHitTesting(false)
             }
+        }
+        // "Super" → confetti + success haptic, whichever way the rating got selected.
+        .onChange(of: rating) { old, new in
+            guard new == .love, old != .love else { return }
+            party += 1
+            Haptics.success()
         }
         .onAppear {
             guard !didAppear else { return }
@@ -803,7 +924,7 @@ private struct DinnerCookFinishView: View {
                 .frame(width: 100, height: 100)
                 .sticker(Palette.lemon, radius: 32)
                 .rotationEffect(.degrees(-8))
-                .popIn(delay: 0.1)
+                .popIn()
                 .accessibilityHidden(true)
             Text("Līmenis pabeigts!")
                 .font(.system(size: 38, weight: .bold, design: .rounded))
@@ -824,7 +945,7 @@ private struct DinnerCookFinishView: View {
     private var ratingTiles: some View {
         HStack(spacing: Space.sm) {
             ForEach(Array(MealRating.allCases.enumerated()), id: \.element) { i, r in
-                ratingTile(r).popIn(delay: 0.25 + Double(i) * 0.08)
+                ratingTile(r).popIn(delay: 0.04 + Double(i) * 0.05)
             }
         }
     }
@@ -847,7 +968,7 @@ private struct DinnerCookFinishView: View {
                     .minimumScaleFactor(0.7)
             }
             .frame(maxWidth: .infinity, minHeight: 124)
-            .background(on ? Palette.accent : Palette.surface, in: shape)
+            .background(on ? Self.fill(for: r) : Palette.surface, in: shape)
             .overlay(shape.strokeBorder(Palette.ink, lineWidth: Size.outline))
             .background(shape.fill(Palette.ink).offset(y: on ? 1 : 4))
             .offset(y: on ? 3 : 0)
@@ -945,17 +1066,23 @@ private struct DinnerCookFinishView: View {
                 VButtonLabel(title: "Saglabāt", systemImage: "checkmark", isLoading: saving)
             }
             .buttonStyle(.vPrimary)
-            .disabled(rating == nil || saving)
+            .disabled(rating == nil)
+            .allowsHitTesting(!saving)
             .accessibilityIdentifier("cook.save")
+        }
+    }
+
+    /// Selected tile colour per the design: Super saffron, Normāli sky, Vairs ne tomato.
+    private static func fill(for r: MealRating) -> Color {
+        switch r {
+        case .love: Palette.accent
+        case .ok: Palette.sky
+        case .never: Palette.tomato
         }
     }
 
     private func choose(_ r: MealRating) {
         withAnimation(Motion.pop) { rating = r }
-        if r == .love {
-            party += 1
-            Haptics.success()
-        }
     }
 
     private func save() {
@@ -965,10 +1092,64 @@ private struct DinnerCookFinishView: View {
         let text = note.trimmed
         let ids = markUsed ? usedItems.map(\.id) : []
         Task {
+            // Failure: toast at the TOP of the cover (never over this bar) with "Mēģināt";
+            // rating, chips, note and toggle stay as the user left them.
             let ok = await model.finishCooking(recipe, rating: chosen, feedback: keys,
-                                               notes: text.isEmpty ? nil : text, markUsedItemIDs: ids)
+                                               notes: text.isEmpty ? nil : text, markUsedItemIDs: ids,
+                                               retry: { save() })
             saving = false
             if ok { onClose() }
         }
+    }
+}
+
+// MARK: - Chip wrap (05b ingredient chips)
+
+/// Flow layout that wraps chips onto new lines and never lets one run past the edge:
+/// a chip wider than the row is proposed the row width (its name then truncates).
+private struct DinnerChipWrap: Layout {
+    var spacing: CGFloat = Space.xs
+
+    private struct Item { let index: Int; let size: CGSize }
+    private struct Row { var items: [Item] = []; var width: CGFloat = 0; var height: CGFloat = 0 }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let rows = arrange(maxWidth: proposal.width ?? .infinity, subviews: subviews)
+        let height = rows.reduce(CGFloat(0)) { $0 + $1.height } + spacing * CGFloat(max(rows.count - 1, 0))
+        let width = rows.reduce(CGFloat(0)) { max($0, $1.width) }
+        return CGSize(width: proposal.width ?? width, height: height)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        var y = bounds.minY
+        for row in arrange(maxWidth: bounds.width, subviews: subviews) {
+            var x = bounds.minX
+            for item in row.items {
+                subviews[item.index].place(at: CGPoint(x: x, y: y), anchor: .topLeading, proposal: ProposedViewSize(item.size))
+                x += item.size.width + spacing
+            }
+            y += row.height + spacing
+        }
+    }
+
+    private func arrange(maxWidth: CGFloat, subviews: Subviews) -> [Row] {
+        var rows: [Row] = []
+        var row = Row()
+        for index in subviews.indices {
+            var size = subviews[index].sizeThatFits(.unspecified)
+            if size.width > maxWidth {
+                size = subviews[index].sizeThatFits(ProposedViewSize(width: maxWidth, height: nil))
+                size.width = min(size.width, maxWidth)
+            }
+            if !row.items.isEmpty, row.width + spacing + size.width > maxWidth {
+                rows.append(row)
+                row = Row()
+            }
+            row.width += row.items.isEmpty ? size.width : spacing + size.width
+            row.height = max(row.height, size.height)
+            row.items.append(Item(index: index, size: size))
+        }
+        if !row.items.isEmpty { rows.append(row) }
+        return rows
     }
 }
