@@ -1,0 +1,107 @@
+{
+  "pageid": 252231,
+  "title": "Krāsnī cepta menca kokosriekstu garozā",
+  "summary": "Menca kokospiena, ingvera un sezama marinādē, cepta ar kokosriekstu skaidiņām un pasniegta ar svaigu piparmētru.",
+  "category": "fish",
+  "servings": 4,
+  "time_active_min": 10,
+  "time_total_min": 35,
+  "kcal": 250,
+  "protein_g": 28,
+  "carbs_g": 3,
+  "fat_g": 13,
+  "tags": [
+    "healthy",
+    "light",
+    "high_protein",
+    "oven"
+  ],
+  "est_cost_eur": 12.0,
+  "ingredients": [
+    {
+      "name": "Kokosriekstu piens",
+      "qty": "120 ml",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Sojas mērce ar samazinātu sāli",
+      "qty": "1 ēd.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Sezama eļļa",
+      "qty": "1 ēd.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Čili pārslas",
+      "qty": "1 tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Svaigs ingvers",
+      "qty": "1 ēd.k. sasmalcināts",
+      "category": "produce"
+    },
+    {
+      "name": "Melnie pipari",
+      "qty": "1 tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Mencas fileja",
+      "qty": "4 gab. (~600 g)",
+      "category": "fish"
+    },
+    {
+      "name": "Kokosriekstu skaidiņas",
+      "qty": "3 ēd.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Svaiga piparmētra",
+      "qty": "1 ēd.k. sakapāta",
+      "category": "produce"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Uzkarsē cepeškrāsni līdz 180 °C un ieeļļo cepamo pannu.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Bļodā sajauc kokospienu, sojas mērci, sezama eļļu, čili pārslas, ingveru un piparus.",
+      "timer_min": null
+    },
+    {
+      "n": 3,
+      "text": "Mencu ieliec maisījumā un marinē 15 minūtes.",
+      "timer_min": 15
+    },
+    {
+      "n": 4,
+      "text": "Fileju liec uz pannas un pārkaisi ar 2 ēd.k. kokosriekstu skaidiņu.",
+      "timer_min": null
+    },
+    {
+      "n": 5,
+      "text": "Cep 15 minūtes, līdz zivs viegli šķeļas pārslās.",
+      "timer_min": 15
+    },
+    {
+      "n": 6,
+      "text": "Pannā bez eļļas viegli apgrauzdē atlikušās kokosriekstu skaidiņas, pārkaisi tās un piparmētru pāri zivij. Pasniedz ar rīsiem.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "baked cod coconut",
+  "source": {
+    "title": "Cookbook:Coconut Crusted Baked Cod",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Coconut_Crusted_Baked_Cod",
+    "revid": 4531775,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, mērvienības metriskās; zivs daudzums palielināts līdz 150 g porcijā; čili pārslas un melnie pipari samazināti no 1 ēd.k. līdz 1 tēj.k.; daļa kokosriekstu skaidiņu cepta virsū, lai veidojas garoza."
+}

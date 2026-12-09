@@ -1,0 +1,42 @@
+{
+  "pageid": 8658,
+  "title": "Mejadra — lēcas ar rīsiem un ceptiem sīpoliem",
+  "summary": "Tuvo Austrumu klasika: garšvielās apceptas lēcas un rīsi ar kraukšķīgiem, tumši zeltainiem sīpoliem. Lēti, sātīgi un vegāniski.",
+  "category": "vegetarian",
+  "servings": 4,
+  "time_active_min": 25,
+  "time_total_min": 45,
+  "kcal": 550,
+  "protein_g": 16,
+  "carbs_g": 77,
+  "fat_g": 20,
+  "tags": ["vegan", "vegetarian", "cheap", "gluten_free", "healthy"],
+  "est_cost_eur": 4,
+  "ingredients": [
+    {"name": "Zaļās vai brūnās lēcas", "qty": "200 g", "category": "pantry_dry"},
+    {"name": "Rīsi (garengraudu)", "qty": "200 g", "category": "pantry_dry"},
+    {"name": "Olīveļļa", "qty": "5 ēd.k.", "category": "condiments"},
+    {"name": "Sīpoli", "qty": "2 vidēji", "category": "produce"},
+    {"name": "Baharat garšvielu maisījums (vai smaržīgie pipari ar kanēli)", "qty": "1 tēj.k.", "category": "condiments"},
+    {"name": "Maltas ķimenes (kumīns)", "qty": "1 tēj.k.", "category": "condiments"},
+    {"name": "Malts kardamons", "qty": "1/2 tēj.k.", "category": "condiments"},
+    {"name": "Sāls", "qty": "pēc garšas", "category": "condiments"},
+    {"name": "Melnie pipari", "qty": "pēc garšas", "category": "condiments"},
+    {"name": "Ūdens", "qty": "~950 ml", "category": "other"}
+  ],
+  "steps": [
+    {"n": 1, "text": "Lēcas noskalo un nosusini. Katlā uzkarsē 1 ēd.k. eļļas un cep lēcas, nepārtraukti maisot, līdz pirmās sāk viegli piedegt.", "timer_min": 4},
+    {"n": 2, "text": "Pievieno sāli, baharat, ķimenes un pusi kardamona.", "timer_min": null},
+    {"n": 3, "text": "Pielej 500 ml ūdens, pārklāj, uzvāri un lēni vāri, līdz lēcas uzsūkušas visu ūdeni.", "timer_min": 20},
+    {"n": 4, "text": "Otrā katlā uzkarsē 1 ēd.k. eļļas un cep rīsus, maisot, līdz graudi maina krāsu. Pievieno sāli, piparus un atlikušo kardamonu.", "timer_min": 4},
+    {"n": 5, "text": "Pielej 450 ml ūdens, pārklāj, uzvāri un lēni vāri, tad noņem no uguns un ļauj nostāvēt zem vāka vēl 10 minūtes.", "timer_min": 12},
+    {"n": 6, "text": "Sīpolus sagriez plānās strēmelēs (~0,5×4 cm).", "timer_min": null},
+    {"n": 7, "text": "Pannā uzkarsē atlikušo eļļu un lēni cep sīpolus, līdz tie kraukšķīgi un tumši zeltaini brūni — nesteidzies, tieši tas dod garšu.", "timer_min": 20},
+    {"n": 8, "text": "Sajauc lēcas ar rīsiem un virsū izkārto ceptos sīpolus.", "timer_min": null}
+  ],
+  "photo_query": "mujaddara",
+  "source": {"title": "Cookbook:Rice and Lentils (Mejadra)",
+             "url": "https://en.wikibooks.org/wiki/Cookbook:Rice_and_Lentils_(Mejadra)",
+             "revid": 4656171, "license": "CC BY-SA 4.0"},
+  "changes": "Tulkota latviski; izlabota kļūdaina glāžu pārrēķināšana gramos (1 glāze lēcu/rīsu ≈ 200 g, nevis 80–100 g), līdz ar to četras pilnas porcijas; rīsu vārīšanas laiks pagarināts, lai tie izvārītos; sīpolu daudzums palielināts līdz diviem; uzturvērtība pārrēķināta (lapas tabulā tā bija nereāli zema)."
+}

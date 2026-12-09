@@ -1,0 +1,141 @@
+{
+  "pageid": 104947,
+  "title": "Siltie vācu kartupeļu salāti ar bekonu",
+  "summary": "Skābeni silti kartupeļu salāti ar kraukšķīgu bekonu, sarkano sīpolu un sinepju–etiķa mērci, kā tos gatavo Vācijas dienvidos.",
+  "category": "side",
+  "servings": 5,
+  "time_active_min": 25,
+  "time_total_min": 45,
+  "kcal": 340,
+  "protein_g": 7,
+  "carbs_g": 34,
+  "fat_g": 19,
+  "tags": [
+    "comfort",
+    "cheap",
+    "make_ahead"
+  ],
+  "est_cost_eur": 4.7,
+  "ingredients": [
+    {
+      "name": "Kartupeļi (cietie)",
+      "qty": "800 g",
+      "category": "produce"
+    },
+    {
+      "name": "Bekons",
+      "qty": "115 g",
+      "category": "meat"
+    },
+    {
+      "name": "Augu eļļa",
+      "qty": "4 ēd.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Majonēze",
+      "qty": "1 ēd.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Ābolu etiķis",
+      "qty": "5 ēd.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Sausais baltvīns (rīslings)",
+      "qty": "2 ēd.k.",
+      "category": "drinks"
+    },
+    {
+      "name": "Buljons (liellopa vai vistas)",
+      "qty": "120 ml",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Sarkanais sīpols",
+      "qty": "1 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Sāls",
+      "qty": "¼ tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Melnie pipari (malti)",
+      "qty": "¼ tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Kviešu milti",
+      "qty": "1 ēd.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Cukurs",
+      "qty": "1 ēd.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Graudainās sinepes",
+      "qty": "1 ēd.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Zaļie sīpolloki",
+      "qty": "1 ēd.k. (sakapāti)",
+      "category": "produce"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Kartupeļus ar mizu vāra sālītā ūdenī, līdz tie gatavi, bet vēl stingri.",
+      "timer_min": 20
+    },
+    {
+      "n": 2,
+      "text": "Nokāš, ļauj nedaudz atdzist, nomizo un sagriež plānās šķēlēs.",
+      "timer_min": null
+    },
+    {
+      "n": 3,
+      "text": "Pannā cep sīki sagrieztu bekonu, līdz tas kraukšķīgs, un izņem.",
+      "timer_min": 6
+    },
+    {
+      "n": 4,
+      "text": "Pannā atstāj ap 1 ēd.k. tauku, iemaisa miltus, izjaucot visus kunkuļus, un īsi pakarsē, nebrūninot.",
+      "timer_min": 1
+    },
+    {
+      "n": 5,
+      "text": "Pievieno bekonu un visas pārējās sastāvdaļas — eļļu, majonēzi, etiķi, vīnu, buljonu, sakapātu sarkano sīpolu, sāli, piparus, cukuru, sinepes un sīpolloku — un samaisa.",
+      "timer_min": null
+    },
+    {
+      "n": 6,
+      "text": "Uz lēnas uguns vāra, līdz mērce ir gluda un viegli sabiezējusi.",
+      "timer_min": 10
+    },
+    {
+      "n": 7,
+      "text": "Mērci pārlej kartupeļiem un uzmanīgi samaisa.",
+      "timer_min": null
+    },
+    {
+      "n": 8,
+      "text": "Pasniedz siltus, istabas temperatūrā vai atdzesētus.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "german potato salad",
+  "source": {
+    "title": "Cookbook:German Potato Salad",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:German_Potato_Salad",
+    "revid": 4613709,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, pārrēķināta metriskajās mērvienībās un °C; kartupeļus vāra veselus un sagriež pēc tam, lai šķēles nesairtu, liellopa un vistas buljons apvienoti vienā, mērces vārīšanas laiks saīsināts no 20 uz 10 min."
+}

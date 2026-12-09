@@ -1,0 +1,123 @@
+{
+  "pageid": 102282,
+  "title": "Hraime — zivs ar dārzeņiem pikantā tomātu mērcē",
+  "summary": "Sefardu ebreju ēdiens: balta zivs, sautēta uz kartupeļu, paprikas un ķiploku kārtas ar tomātiem, papriku un zaļumiem.",
+  "category": "fish",
+  "servings": 4,
+  "time_active_min": 15,
+  "time_total_min": 50,
+  "kcal": 455,
+  "protein_g": 33,
+  "carbs_g": 31,
+  "fat_g": 22,
+  "tags": [
+    "healthy",
+    "one_pan",
+    "gluten_free",
+    "spicy",
+    "high_protein"
+  ],
+  "est_cost_eur": 16.0,
+  "ingredients": [
+    {
+      "name": "Kartupeļi",
+      "qty": "2 lieli (~600 g)",
+      "category": "produce"
+    },
+    {
+      "name": "Sarkanā paprika",
+      "qty": "2 vidējas",
+      "category": "produce"
+    },
+    {
+      "name": "Ķiploki",
+      "qty": "5 daiviņas",
+      "category": "produce"
+    },
+    {
+      "name": "Halapeņo vai cits čili pipars",
+      "qty": "1 mazs",
+      "category": "produce"
+    },
+    {
+      "name": "Sāls",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    },
+    {
+      "name": "Mencas fileja (vai cita balta zivs)",
+      "qty": "650 g",
+      "category": "fish"
+    },
+    {
+      "name": "Saldā paprika (pulveris)",
+      "qty": "1 ēd.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Tomāti",
+      "qty": "3 gatavi",
+      "category": "produce"
+    },
+    {
+      "name": "Svaigs koriandrs vai pētersīļi",
+      "qty": "1 saišķis (~30 g)",
+      "category": "produce"
+    },
+    {
+      "name": "Olīveļļa",
+      "qty": "80 ml",
+      "category": "pantry_dry"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Kartupeļus nomizo un sagriez apmēram 5 mm ripās. Papriku sagriez 1 cm daivās, ķiplokus saspied ar naža plakni, čili sagriez četrās daļās un izņem sēklas.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Platā katlā ar biezu dibenu izklāj kartupeļus, pārkaisi papriku, ķiplokus un čili, pasāli.",
+      "timer_min": null
+    },
+    {
+      "n": 3,
+      "text": "Virsū liec zivi, pārkaisi ar paprikas pulveri un sāli, pārklāj ar rupji sakapātiem tomātiem un zaļumiem.",
+      "timer_min": null
+    },
+    {
+      "n": 4,
+      "text": "Gar malām pielej 240 ml ūdens, virsu pārlej ar eļļu un pasāli.",
+      "timer_min": null
+    },
+    {
+      "n": 5,
+      "text": "Uz stipras uguns zem vāka uzvāri.",
+      "timer_min": 5
+    },
+    {
+      "n": 6,
+      "text": "Nedaudz samazini uguni un sautē 20 minūtes.",
+      "timer_min": 20
+    },
+    {
+      "n": 7,
+      "text": "Pārbaudi: ja šķidruma par daudz, noņem vāku. Sautē vēl 5–10 minūtes, līdz kartupeļi mīksti un zivs gatava.",
+      "timer_min": 8
+    },
+    {
+      "n": 8,
+      "text": "Pasniedz karstu vai siltu ar baltmaizi.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "chraime",
+  "source": {
+    "title": "Cookbook:Chraime (Sephardic Fish and Vegetable Casserole)",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Chraime_(Sephardic_Fish_and_Vegetable_Casserole)",
+    "revid": 4517395,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, mērvienības metriskās; precizēts kartupeļu griezums un ūdens daudzums; halas vietā ieteikta jebkura baltmaize."
+}

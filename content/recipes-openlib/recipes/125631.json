@@ -1,0 +1,40 @@
+{
+  "pageid": 125631,
+  "title": "Spageti ar vongole gliemenēm",
+  "summary": "Neapoles klasika — spageti ar gliemenēm, ķiploku, čili un tomātiem. Viegls ēdiens pusstundā, bez siera.",
+  "category": "pasta",
+  "servings": 4,
+  "time_active_min": 25,
+  "time_total_min": 30,
+  "kcal": 550,
+  "protein_g": 22,
+  "carbs_g": 77,
+  "fat_g": 17,
+  "tags": ["fast"],
+  "est_cost_eur": 16,
+  "ingredients": [
+    {"name": "Spageti", "qty": "400 g", "category": "pantry_dry"},
+    {"name": "Vongole gliemenes čaulās (svaigas vai saldētas)", "qty": "1 kg", "category": "fish"},
+    {"name": "Olīveļļa", "qty": "4 ēd.k.", "category": "condiments"},
+    {"name": "Ķiploki", "qty": "5 daivas", "category": "produce"},
+    {"name": "Čili pipars vai čili pārslas", "qty": "1 gab. vai 1/2 tēj.k.", "category": "produce"},
+    {"name": "Plūmju tomāti", "qty": "250 g", "category": "produce"},
+    {"name": "Pētersīļi", "qty": "1 sauja", "category": "produce"},
+    {"name": "Sāls", "qty": "pēc garšas", "category": "condiments"}
+  ],
+  "steps": [
+    {"n": 1, "text": "Gliemenes noskalo aukstā ūdenī (saldētas atkausē pēc iepakojuma norādēm). Izmet tās, kuru čaulas ir saplīsušas vai, uzsitot pa tām, neaizveras.", "timer_min": null},
+    {"n": 2, "text": "Lielā katlā uzvāri 4 l ūdens ar 1 ēd.k. sāls, iemet spageti un vāri al dente.", "timer_min": 8},
+    {"n": 3, "text": "Platā pannā uzkarsē tik daudz olīveļļas, lai pārklātu dibenu. Sakapāto ķiploku un čili cep, līdz ķiploks zeltains — uzmanies, lai nepiedeg.", "timer_min": 1},
+    {"n": 4, "text": "Pievieno gliemenes un kubiņos sagrieztos tomātus, uzliec vāku un sautē, ik pa minūtei pannu pakratot, lai gliemenes atveras.", "timer_min": 8},
+    {"n": 5, "text": "Izmet gliemenes, kas nav atvērušās.", "timer_min": null},
+    {"n": 6, "text": "Spageti nokāš, paturot nedaudz vārīšanas ūdens, un liec pannā pie gliemenēm. Samazini uguni.", "timer_min": null},
+    {"n": 7, "text": "Pievieno sāli pēc garšas un maisi, līdz pasta pārklājas ar tomātiem un eļļu. Ja sausi, pielej mazliet vārīšanas ūdens vai vēl karoti olīveļļas.", "timer_min": 2},
+    {"n": 8, "text": "Pārkaisi ar sakapātiem pētersīļiem un pasniedz karstu, bez siera.", "timer_min": null}
+  ],
+  "photo_query": "spaghetti alle vongole",
+  "source": {"title": "Cookbook:Spaghetti with Clams",
+             "url": "https://en.wikibooks.org/wiki/Cookbook:Spaghetti_with_Clams",
+             "revid": 4630303, "license": "CC BY-SA 4.0"},
+  "changes": "Tulkota latviski; porcijas pārrēķinātas četriem ēdājiem; izlaisti neobligātie konservētie gliemji un gliemju buljons (Latvijā grūti atrodami), to vietā pastas vārīšanas ūdens; atļautas saldētas gliemenes."
+}

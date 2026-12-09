@@ -1,0 +1,111 @@
+{
+  "pageid": 207550,
+  "title": "Teriyaki lasis",
+  "summary": "Lasis asā sojas, ingvera un citrona marinādē, ātri apcepts grilpannā līdz karamelizētai garozai.",
+  "category": "fish",
+  "servings": 4,
+  "time_active_min": 20,
+  "time_total_min": 55,
+  "kcal": 420,
+  "protein_g": 35,
+  "carbs_g": 5,
+  "fat_g": 27,
+  "tags": [
+    "high_protein",
+    "healthy",
+    "spicy"
+  ],
+  "est_cost_eur": 15.5,
+  "ingredients": [
+    {
+      "name": "Laša fileja ar ādu",
+      "qty": "4 gab. (~680 g)",
+      "category": "fish"
+    },
+    {
+      "name": "Sojas mērce",
+      "qty": "120 ml",
+      "category": "condiments"
+    },
+    {
+      "name": "Svaigs ingvers",
+      "qty": "1 ēd.k. sasmalcināts",
+      "category": "produce"
+    },
+    {
+      "name": "Ķiploki",
+      "qty": "2 tēj.k. sasmalcināti",
+      "category": "produce"
+    },
+    {
+      "name": "Rīsu etiķis",
+      "qty": "2 ēd.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Citrons (miziņai)",
+      "qty": "1 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Gaišais brūnais cukurs",
+      "qty": "1 ēd.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Mazie čili pipari",
+      "qty": "2 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Sezama eļļa",
+      "qty": "1 ēd.k.",
+      "category": "pantry_dry"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Blenderī gludi sablendē sojas mērci, ingveru, ķiplokus, etiķi, 1½ tēj.k. rīvētas citrona miziņas, cukuru un čili piparus bez kātiņiem.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Lasi ieliec aizveramā maisiņā, pārlej ar marinādi, izspied gaisu un liec ledusskapī uz 30 minūtēm (ne ilgāk kā 4 stundām).",
+      "timer_min": 30
+    },
+    {
+      "n": 3,
+      "text": "Izņem lasi no marinādes, nosusini ar papīra dvieli un visas puses apziež ar sezama eļļu.",
+      "timer_min": null
+    },
+    {
+      "n": 4,
+      "text": "Grilpannu vai grilu sakarsē ļoti karstu un viegli ieeļļo.",
+      "timer_min": null
+    },
+    {
+      "n": 5,
+      "text": "Lasi liec ar ādu uz augšu un cep 3–4 minūtes, pusceļā pagriežot par 90°, lai rodas grila svītras.",
+      "timer_min": 4
+    },
+    {
+      "n": 6,
+      "text": "Apgriez un cep vēl 3–4 minūtes, līdz lasis vidū ir tikko gatavs.",
+      "timer_min": 4
+    },
+    {
+      "n": 7,
+      "text": "Pārliec uz šķīvja, cieši pārklāj ar foliju un ļauj 5 minūtes atpūsties. Pasniedz ar rīsiem un dārzeņiem.",
+      "timer_min": 5
+    }
+  ],
+  "photo_query": "teriyaki salmon",
+  "source": {
+    "title": "Cookbook:Teriyaki Salmon",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Teriyaki_Salmon",
+    "revid": 4509987,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, mērvienības metriskās; ogļu grils aizstāts ar grilpannu (grils der vasarā); marinēšanas laiks saīsināts līdz 30 min, lai lasis nekļūst pārāk sāļš."
+}

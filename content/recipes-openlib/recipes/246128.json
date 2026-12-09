@@ -1,0 +1,43 @@
+{
+  "pageid": 246128,
+  "title": "Spinātu un rikotas lazanja",
+  "summary": "Bezgaļas lazanja ar lēni vārītu ķiploku tomātu mērci, krēmīgu rikotu un spinātiem zem mocarellas. Lieliski gatavot iepriekš.",
+  "category": "pasta",
+  "servings": 8,
+  "time_active_min": 45,
+  "time_total_min": 195,
+  "kcal": 585,
+  "protein_g": 31,
+  "carbs_g": 54,
+  "fat_g": 27,
+  "tags": ["vegetarian", "comfort", "oven", "make_ahead"],
+  "est_cost_eur": 19,
+  "ingredients": [
+    {"name": "Konservēti veseli tomāti", "qty": "4 bundžas (1,6 kg)", "category": "pantry_dry"},
+    {"name": "Ķiploki", "qty": "1 galviņa (~12 daivas)", "category": "produce"},
+    {"name": "Olīveļļa", "qty": "60 ml", "category": "condiments"},
+    {"name": "Sāls", "qty": "pēc garšas", "category": "condiments"},
+    {"name": "Rikota", "qty": "750 g", "category": "dairy"},
+    {"name": "Olas", "qty": "2 gab.", "category": "dairy"},
+    {"name": "Saldēti spināti", "qty": "750 g", "category": "frozen"},
+    {"name": "Lazanjas loksnes", "qty": "450 g", "category": "pantry_dry"},
+    {"name": "Rīvēta mocarella", "qty": "300 g", "category": "dairy"}
+  ],
+  "steps": [
+    {"n": 1, "text": "Biezā katlā uz vidēji mazas uguns uzkarsē eļļu ar nomizotām ķiploka daivām un maisi, līdz tās smaržo un uz tām parādās burbulīši.", "timer_min": 3},
+    {"n": 2, "text": "Pievieno tomātus, tos rokām saspaidot, samazini uguni un lēni vāri, līdz mērce sabiezē un samazinās līdz ~2/3 apjoma. Pa to laiku sagatavo pārējo.", "timer_min": 90},
+    {"n": 3, "text": "Rikotu liec caurdurī uz marles vai virtuves dvieļa un ļauj notecēt.", "timer_min": 30},
+    {"n": 4, "text": "Spinātus atkausē, notecini un kārtīgi izspied visu šķidrumu.", "timer_min": null},
+    {"n": 5, "text": "Kad mērce gatava, izņem ķiplokus, saspaidi tos ar dakšu un iemaisi atpakaļ mērcē. Pievieno sāli, pārklāj un ļauj nostāvēties.", "timer_min": 30},
+    {"n": 6, "text": "Rikotu ar olām sakul krēmīgu ar mikseri. Lazanjas loksnes novāri pēc iepakojuma norādēm, atdzesē aukstā ūdenī un izklāj uz mitra dvieļa.", "timer_min": 8},
+    {"n": 7, "text": "Uzsildi cepeškrāsni līdz 180 °C. Cepamtrauka (~23×33 cm) dibenā liec mērci un loksnes, tad retu kārtu spinātu un rikotas masu, atkal mērci, un atkārto, līdz trauks gandrīz pilns.", "timer_min": null},
+    {"n": 8, "text": "Pēdējo lokšņu kārtu pārlej ar mērci un pārkaisi ar mocarellu.", "timer_min": null},
+    {"n": 9, "text": "Cep, līdz siers izkusis un lazanja iekšā karsta (~65 °C).", "timer_min": 30},
+    {"n": 10, "text": "Pirms griešanas ļauj nostāvēties.", "timer_min": 15}
+  ],
+  "photo_query": "spinach ricotta lasagna",
+  "source": {"title": "Cookbook:Spinach and Ricotta Lasagna",
+             "url": "https://en.wikibooks.org/wiki/Cookbook:Spinach_and_Ricotta_Lasagna",
+             "revid": 4605245, "license": "CC BY-SA 4.0"},
+  "changes": "Tulkota latviski, pārrēķināta metriski un °C; San Marzano tomātu vietā jebkuri konservēti veseli tomāti; porcijas skaitītas astoņām pamatēdiena porcijām (oriģinālā 12)."
+}

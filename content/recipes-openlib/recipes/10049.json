@@ -1,0 +1,83 @@
+{
+  "pageid": 10049,
+  "title": "Burkānu salāti ar rozīnēm un citrusiem",
+  "summary": "Svaigi rīvēti burkāni ar rozīnēm, citrona un apelsīna miziņu un sulu — vienkārša, veselīga piedeva desmit minūtēs.",
+  "category": "side",
+  "servings": 2,
+  "time_active_min": 10,
+  "time_total_min": 30,
+  "kcal": 160,
+  "protein_g": 2,
+  "carbs_g": 36,
+  "fat_g": 1,
+  "tags": [
+    "vegetarian",
+    "salad",
+    "healthy",
+    "fast",
+    "cheap"
+  ],
+  "est_cost_eur": 1.8,
+  "ingredients": [
+    {
+      "name": "Burkāni",
+      "qty": "250 g (2 gab.)",
+      "category": "produce"
+    },
+    {
+      "name": "Rozīnes",
+      "qty": "40 g",
+      "category": "snacks"
+    },
+    {
+      "name": "Citrons",
+      "qty": "1 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Apelsīns",
+      "qty": "1 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Medus vai cukurs",
+      "qty": "1–2 tēj.k. (pēc garšas)",
+      "category": "pantry_dry"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Burkānus nomizo un sarīvē.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Bļodā sajauc burkānus ar rozīnēm.",
+      "timer_min": null
+    },
+    {
+      "n": 3,
+      "text": "Smalki norīvē citrona un apelsīna miziņu un pievieno ap 1 tēj.k. kopā; izspiež abu augļu sulu un pārlej.",
+      "timer_min": null
+    },
+    {
+      "n": 4,
+      "text": "Pievieno medu vai cukuru pēc garšas un visu labi samaisa.",
+      "timer_min": null
+    },
+    {
+      "n": 5,
+      "text": "Atdzesē ledusskapī un pasniedz.",
+      "timer_min": 20
+    }
+  ],
+  "photo_query": "carrot raisin salad",
+  "source": {
+    "title": "Cookbook:Carrot and Raisin Salad",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Carrot_and_Raisin_Salad",
+    "revid": 4523446,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, pārrēķināta metriskajās mērvienībās un °C; precizēts atdzesēšanas laiks un saldinātāja daudzums."
+}

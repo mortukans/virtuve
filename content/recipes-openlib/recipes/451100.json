@@ -1,0 +1,152 @@
+{
+  "pageid": 451100,
+  "title": "Šakšuka",
+  "summary": "Olas, sautētas pikantā tomātu un paprikas mērcē ar kumīnu, pārkaisītas ar fetu un zaļumiem — brokastis vai vēlās brokastis vienā pannā.",
+  "category": "breakfast",
+  "servings": 4,
+  "time_active_min": 15,
+  "time_total_min": 35,
+  "kcal": 495,
+  "protein_g": 19,
+  "carbs_g": 44,
+  "fat_g": 22,
+  "tags": [
+    "vegetarian",
+    "one_pan",
+    "healthy",
+    "comfort"
+  ],
+  "est_cost_eur": 11.0,
+  "ingredients": [
+    {
+      "name": "Olīveļļa",
+      "qty": "3 ēd.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Sīpols",
+      "qty": "1 liels",
+      "category": "produce"
+    },
+    {
+      "name": "Sarkanā paprika",
+      "qty": "1 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Zaļā paprika",
+      "qty": "1 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Ķiploks",
+      "qty": "4 daiviņas",
+      "category": "produce"
+    },
+    {
+      "name": "Malts kumīns (Romas ķimenes)",
+      "qty": "1 tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Saldās paprikas pulveris",
+      "qty": "1 tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Kūpinātās paprikas pulveris",
+      "qty": "½ tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Kajēnas pipari",
+      "qty": "¼ tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Smalcināti tomāti konservos",
+      "qty": "800 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Olas",
+      "qty": "6 gab.",
+      "category": "dairy"
+    },
+    {
+      "name": "Fetas siers",
+      "qty": "60 g",
+      "category": "dairy"
+    },
+    {
+      "name": "Pētersīļi vai koriandrs",
+      "qty": "1 sauja",
+      "category": "produce"
+    },
+    {
+      "name": "Maize vai pita",
+      "qty": "250 g",
+      "category": "bakery"
+    },
+    {
+      "name": "Sāls",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    },
+    {
+      "name": "Melnie pipari",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Sīpolu un abas paprikas sagriež kubiņos, ķiplokus sasmalcina.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Lielā, dziļā pannā uz vidējas uguns sakarsē olīveļļu, pievieno sīpolu un papriku un cep, līdz dārzeņi mīksti.",
+      "timer_min": 8
+    },
+    {
+      "n": 3,
+      "text": "Pievieno ķiplokus, kumīnu, abus paprikas pulverus un kajēnas piparus un maisot cep, līdz smaržo.",
+      "timer_min": 1
+    },
+    {
+      "n": 4,
+      "text": "Pievieno smalcinātos tomātus, pieber sāli un piparus, apmaisa un uzvāra.",
+      "timer_min": null
+    },
+    {
+      "n": 5,
+      "text": "Samazina uguni un sautē mērci, laiku pa laikam apmaisot, līdz tā nedaudz sabiezē.",
+      "timer_min": 10
+    },
+    {
+      "n": 6,
+      "text": "Ar karotes muguru mērcē izveido 6 iedobes un katrā iesit pa olai.",
+      "timer_min": null
+    },
+    {
+      "n": 7,
+      "text": "Pannu pārklāj ar vāku un cep, līdz olbaltums sarecējis, bet dzeltenums vēl šķidrs (cietākam dzeltenumam — ilgāk).",
+      "timer_min": 7
+    },
+    {
+      "n": 8,
+      "text": "Noņem no uguns, pārkaisa ar sadrupinātu fetu un sakapātiem zaļumiem un pasniedz uzreiz pannā ar maizi.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "shakshuka",
+  "source": {
+    "title": "Cookbook:Shakshuka",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Shakshuka",
+    "revid": 4634493,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, mērvienības metriskas; maize pievienota sastāvdaļām kā pasniegšanas daļa."
+}

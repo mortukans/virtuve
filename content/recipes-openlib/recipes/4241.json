@@ -1,0 +1,131 @@
+{
+  "pageid": 4241,
+  "title": "Feju kēksiņi – tauriņu kēksiņi ar ievārījumu un putukrējumu",
+  "summary": "Britu sviesta kēksiņi ar vaniļu, kuru virsotnes pārvērstas tauriņa spārniņos uz ievārījuma un putukrējuma — bērnu svētku klasika.",
+  "category": "dessert",
+  "servings": 18,
+  "time_active_min": 30,
+  "time_total_min": 60,
+  "kcal": 195,
+  "protein_g": 3,
+  "carbs_g": 26,
+  "fat_g": 9,
+  "tags": [
+    "kids",
+    "oven",
+    "vegetarian"
+  ],
+  "est_cost_eur": 6.0,
+  "ingredients": [
+    {
+      "name": "Sviests",
+      "qty": "125 g",
+      "category": "dairy"
+    },
+    {
+      "name": "Smalkais cukurs",
+      "qty": "165 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Vaniļas ekstrakts",
+      "qty": "1 tēj.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Olas",
+      "qty": "2 gab.",
+      "category": "dairy"
+    },
+    {
+      "name": "Kviešu milti",
+      "qty": "275 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Cepamais pulveris",
+      "qty": "3 tēj.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Piens",
+      "qty": "125 ml",
+      "category": "dairy"
+    },
+    {
+      "name": "Ievārījums",
+      "qty": "140 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Saldais krējums 33%",
+      "qty": "125 ml",
+      "category": "dairy"
+    },
+    {
+      "name": "Pūdercukurs",
+      "qty": "1 ēd.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Papīra kēksiņu formiņas",
+      "qty": "18 gab.",
+      "category": "other"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Uzsilda cepeškrāsni līdz 180 °C. Mafinu formas iedobēs ievieto 18 papīra formiņas.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Mīkstu sviestu ar cukuru un vaniļu saputo krēmīgu.",
+      "timer_min": null
+    },
+    {
+      "n": 3,
+      "text": "Pa vienai iekuļ olas, katru reizi labi saputojot.",
+      "timer_min": null
+    },
+    {
+      "n": 4,
+      "text": "Miltus izsijā kopā ar cepamo pulveri un pamīšus ar pienu saudzīgi iecilā sviesta masā.",
+      "timer_min": null
+    },
+    {
+      "n": 5,
+      "text": "Mīklu sadala formiņās, piepildot tās apmēram līdz ¾.",
+      "timer_min": null
+    },
+    {
+      "n": 6,
+      "text": "Cep, līdz kēksiņi labi uzrūguši un zeltaini.",
+      "timer_min": 14
+    },
+    {
+      "n": 7,
+      "text": "Kēksiņus atdzesē uz restītes.",
+      "timer_min": 20
+    },
+    {
+      "n": 8,
+      "text": "Saldo krējumu saputo putās. Katra kēksiņa virsū ar mazu nazīti izgriež apļveida vāciņu un pārgriež to uz pusēm — tie būs spārniņi.",
+      "timer_min": null
+    },
+    {
+      "n": 9,
+      "text": "Iedobē liek nedaudz ievārījuma un putukrējuma, iesprauž abus spārniņus un pirms pasniegšanas pārsijā ar pūdercukuru.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "butterfly cakes fairy cakes",
+  "source": {
+    "title": "Cookbook:Fairy Cakes",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Fairy_Cakes",
+    "revid": 4522393,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, mērvienības metriskas; pašcelšanās miltu vietā parastie milti ar cepamo pulveri, iekļauts tauriņu kēksiņu variants."
+}

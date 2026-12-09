@@ -1,0 +1,102 @@
+{
+  "pageid": 204235,
+  "title": "Kraukšķīgi cepti kartupeļi ar itāļu garšaugiem",
+  "summary": "Novārīti, miltos apviļāti un apžāvēti kartupeļi, cepti karstā krāsnī ar olīveļļu un garšaugiem — kraukšķīgi ārā, mīksti iekšā.",
+  "category": "side",
+  "servings": 5,
+  "time_active_min": 20,
+  "time_total_min": 105,
+  "kcal": 375,
+  "protein_g": 5,
+  "carbs_g": 46,
+  "fat_g": 19,
+  "tags": [
+    "vegetarian",
+    "vegan",
+    "oven",
+    "cheap"
+  ],
+  "est_cost_eur": 3.5,
+  "ingredients": [
+    {
+      "name": "Kartupeļi",
+      "qty": "1,2 kg (5 lieli)",
+      "category": "produce"
+    },
+    {
+      "name": "Sāls",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    },
+    {
+      "name": "Melnie pipari (svaigi malti)",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    },
+    {
+      "name": "Olīveļļa",
+      "qty": "120 ml",
+      "category": "condiments"
+    },
+    {
+      "name": "Itāļu garšaugi",
+      "qty": "2 ēd.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Ķiploku pulveris",
+      "qty": "1 ēd.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Kviešu milti",
+      "qty": "3 ēd.k.",
+      "category": "pantry_dry"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Kartupeļus sagriež ap 4 cm kubiņos. Bļodā sajauc olīveļļu, itāļu garšaugus un ķiploku pulveri un noliek malā.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Kartupeļus vāra lielā katlā sālītā ūdenī, līdz tie ir gandrīz, bet ne pavisam mīksti.",
+      "timer_min": 8
+    },
+    {
+      "n": 3,
+      "text": "Nokāš, apviļā miltos, izklāj uz restes un ļauj apžūt.",
+      "timer_min": 60
+    },
+    {
+      "n": 4,
+      "text": "Uzkarsē cepeškrāsni līdz 250 °C (maksimālajai temperatūrai) un ieziež cepešpannu.",
+      "timer_min": null
+    },
+    {
+      "n": 5,
+      "text": "Kartupeļus apmaisa eļļas maisījumā, izklāj pannā vienā kārtā un bagātīgi pārkaisa ar sāli un svaigi maltiem melnajiem pipariem.",
+      "timer_min": null
+    },
+    {
+      "n": 6,
+      "text": "Cep krāsns apakšējā trešdaļā, līdz kartupeļi brūni un kraukšķīgi, pusceļā apmaisot.",
+      "timer_min": 22
+    },
+    {
+      "n": 7,
+      "text": "Pasniedz siltus.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "roast potatoes",
+  "source": {
+    "title": "Cookbook:Crispy Roast Potatoes",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Crispy_Roast_Potatoes",
+    "revid": 4506004,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, pārrēķināta metriskajās mērvienībās un °C; krāsns temperatūra pielāgota mājas cepeškrāsnij (250 °C 260 °C vietā), eļļas daudzums samazināts no ¾ glāzes uz 120 ml."
+}

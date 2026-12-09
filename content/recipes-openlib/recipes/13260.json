@@ -1,0 +1,97 @@
+{
+  "pageid": 13260,
+  "title": "Krēmīgs olu kultenis",
+  "summary": "Pamata olu kultenis sviestā, noņemts no uguns īsi pirms gatavības, lai paliek mīksts un krēmīgs; ar grauzdiņiem.",
+  "category": "breakfast",
+  "servings": 2,
+  "time_active_min": 10,
+  "time_total_min": 10,
+  "kcal": 400,
+  "protein_g": 23,
+  "carbs_g": 13,
+  "fat_g": 28,
+  "tags": [
+    "fast",
+    "vegetarian",
+    "high_protein",
+    "kids"
+  ],
+  "est_cost_eur": 2.5,
+  "ingredients": [
+    {
+      "name": "Olas",
+      "qty": "6 gab.",
+      "category": "dairy"
+    },
+    {
+      "name": "Piens",
+      "qty": "3 ēd.k.",
+      "category": "dairy"
+    },
+    {
+      "name": "Sviests",
+      "qty": "30 g",
+      "category": "dairy"
+    },
+    {
+      "name": "Sāls",
+      "qty": "½ tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Melnie pipari",
+      "qty": "¼ tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Maize grauzdiņiem",
+      "qty": "2 šķēles",
+      "category": "bakery"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Olas iesit krūzē vai bļodā, pievieno pienu un sāli.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Ar putojamo slotiņu vai dakšiņu saputo, līdz masa kļūst putaina.",
+      "timer_min": null
+    },
+    {
+      "n": 3,
+      "text": "Pannā uz vidējas uguns izkausē sviestu un ielej olu masu.",
+      "timer_min": null
+    },
+    {
+      "n": 4,
+      "text": "Maisa, lai ola sadalās un šķidrā daļa nonāk saskarē ar pannu: ātra maisīšana dod sīkas pikuces, lēna — lielākas.",
+      "timer_min": 3
+    },
+    {
+      "n": 5,
+      "text": "Noņem no uguns brīdi pirms olas zaudē mitro spīdumu — tās turpinās gatavoties arī šķīvī.",
+      "timer_min": null
+    },
+    {
+      "n": 6,
+      "text": "Pārliek uz šķīvjiem un tikai tagad pārkaisa ar melnajiem pipariem, lai tie nesadeg un nekļūst rūgti.",
+      "timer_min": null
+    },
+    {
+      "n": 7,
+      "text": "Pasniedz ar sviestotiem grauzdiņiem; pēc vēlēšanās ar kečupu vai salsu.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "scrambled eggs",
+  "source": {
+    "title": "Cookbook:Basic Scrambled Eggs",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Basic_Scrambled_Eggs",
+    "revid": 4523414,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, mērvienības metriskas; daudzumi divām porcijām, sviesta daudzums uz olu nedaudz samazināts, pievienoti grauzdiņi."
+}

@@ -1,0 +1,118 @@
+{
+  "pageid": 110964,
+  "title": "Folijā cepta vista ar apelsīnu, spinātiem un ķiršu tomātiem",
+  "summary": "Dillēs un apelsīna miziņā marinētas vistas strēmeles, ceptas folijas paciņās uz spinātiem ar ķiršu tomātiem — sulīgi un viegli.",
+  "category": "chicken",
+  "servings": 4,
+  "time_active_min": 10,
+  "time_total_min": 30,
+  "kcal": 230,
+  "protein_g": 37,
+  "carbs_g": 7,
+  "fat_g": 6,
+  "tags": [
+    "fast",
+    "healthy",
+    "light",
+    "high_protein",
+    "gluten_free"
+  ],
+  "est_cost_eur": 11.0,
+  "ingredients": [
+    {
+      "name": "Vistas krūtiņas fileja",
+      "qty": "4 gab. (~600 g)",
+      "category": "meat"
+    },
+    {
+      "name": "Dilles",
+      "qty": "1 saišķis",
+      "category": "produce"
+    },
+    {
+      "name": "Apelsīns",
+      "qty": "1 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Ķiploki",
+      "qty": "3 daiviņas",
+      "category": "produce"
+    },
+    {
+      "name": "Sāls",
+      "qty": "¾ tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Melnie pipari",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    },
+    {
+      "name": "Ķiršu tomāti",
+      "qty": "500 g",
+      "category": "produce"
+    },
+    {
+      "name": "Olīveļļa",
+      "qty": "1 ēd.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Svaigi spināti",
+      "qty": "250 g",
+      "category": "produce"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Uzkarsē cepeškrāsni līdz 200 °C un ieliec tajā lielu cepešpannu, lai uzkarst.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Vidējā bļodā sajauc 4 ēd.k. sakapātu dilļu, 4 tēj.k. rīvētas apelsīna miziņas, sasmalcinātu ķiploku un sāli, pievieno piparus.",
+      "timer_min": null
+    },
+    {
+      "n": 3,
+      "text": "Mazā bļodā sajauc pārgrieztos tomātus, eļļu un 1 tēj.k. dilļu maisījuma.",
+      "timer_min": null
+    },
+    {
+      "n": 4,
+      "text": "Vistas filejas sagriez plānās šķērsšķēlēs, liec bļodā ar atlikušo dilļu maisījumu un apmaisi.",
+      "timer_min": null
+    },
+    {
+      "n": 5,
+      "text": "Sagatavo 4 apmēram 50 cm garas folijas loksnes; uz katras liec ceturtdaļu spinātu, virsū ceturtdaļu vistas un ceturtdaļu tomātu.",
+      "timer_min": null
+    },
+    {
+      "n": 6,
+      "text": "Foliju pārloki un malas cieši sakniebj, lai paciņas ir hermētiskas.",
+      "timer_min": null
+    },
+    {
+      "n": 7,
+      "text": "Saliec paciņas vienā kārtā uz karstās cepešpannas un cep, līdz vista tikko izcepusies.",
+      "timer_min": 15
+    },
+    {
+      "n": 8,
+      "text": "Paciņas liec uz šķīvjiem un ļauj pastāvēt; uzmanīgi atver (izplūst karsts tvaiks) un pasniedz ar rīsiem.",
+      "timer_min": 5
+    }
+  ],
+  "photo_query": "chicken foil packet",
+  "source": {
+    "title": "Cookbook:Chicken with Orange, Spinach and Cherry Tomatoes",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Chicken_with_Orange,_Spinach_and_Cherry_Tomatoes",
+    "revid": 4523941,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, °F pārrēķināti °C, tases un collas pārrēķinātas metriskajās mērvienībās."
+}

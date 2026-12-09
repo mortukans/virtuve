@@ -1,0 +1,41 @@
+{
+  "pageid": 95957,
+  "title": "Pasta ar desiņām, zaļajām pupiņām un tomātiem",
+  "summary": "Ātras itāļu stila pannas vakariņas — apbrūninātas desiņas, zaļās pupiņas un spirāļu pasta tomātu mērcē ar izkusušu sieru.",
+  "category": "pasta",
+  "servings": 4,
+  "time_active_min": 20,
+  "time_total_min": 30,
+  "kcal": 595,
+  "protein_g": 28,
+  "carbs_g": 63,
+  "fat_g": 26,
+  "tags": ["fast", "comfort", "kids", "cheap"],
+  "est_cost_eur": 9.5,
+  "ingredients": [
+    {"name": "Spirāļu pasta (fusilli, rotini)", "qty": "250 g", "category": "pantry_dry"},
+    {"name": "Svaigas cūkgaļas desiņas (itāļu vai grila)", "qty": "330 g", "category": "meat"},
+    {"name": "Augu eļļa", "qty": "2 tēj.k.", "category": "condiments"},
+    {"name": "Tomāti gabaliņos ar garšaugiem (konservēti)", "qty": "1 bundža (400 g)", "category": "pantry_dry"},
+    {"name": "Saldētas zaļās pupiņas", "qty": "400 g", "category": "frozen"},
+    {"name": "Tomātu pasta", "qty": "170 g", "category": "pantry_dry"},
+    {"name": "Vistas buljons", "qty": "240 ml", "category": "pantry_dry"},
+    {"name": "Kaltēti itāļu garšaugi", "qty": "1 tēj.k.", "category": "condiments"},
+    {"name": "Rīvēta mocarella vai provolone", "qty": "55 g", "category": "dairy"},
+    {"name": "Sāls", "qty": "pastas ūdenim", "category": "condiments"}
+  ],
+  "steps": [
+    {"n": 1, "text": "Pastu vāri sālītā ūdenī al dente un nokāš.", "timer_min": 10},
+    {"n": 2, "text": "Pa to laiku desiņas sagriez ripiņās. Lielā pannā uzkarsē eļļu un apbrūnini desiņas.", "timer_min": 5},
+    {"n": 3, "text": "Nolej no pannas lieko taukus.", "timer_min": null},
+    {"n": 4, "text": "Pievieno tomātus kopā ar sulu, tomātu pastu, buljonu, zaļās pupiņas un garšaugus, samaisi un uzvāri.", "timer_min": null},
+    {"n": 5, "text": "Samazini uguni, pārklāj ar vāku un lēni sautē, līdz pupiņas mīkstas un desiņas izcepušās cauri.", "timer_min": 10},
+    {"n": 6, "text": "Iemaisi izvārīto pastu.", "timer_min": null},
+    {"n": 7, "text": "Pārkaisi ar sieru, uz brīdi pārklāj ar vāku, lai siers izkūst, un pasniedz.", "timer_min": 2}
+  ],
+  "photo_query": "sausage pasta skillet",
+  "source": {"title": "Cookbook:Sweet Italian Sausage Skillet",
+             "url": "https://en.wikibooks.org/wiki/Cookbook:Sweet_Italian_Sausage_Skillet",
+             "revid": 4605244, "license": "CC BY-SA 4.0"},
+  "changes": "Tulkota latviski, pārrēķināta metriski; itāļu stila sautēto tomātu vietā konservēti tomāti ar garšaugiem, konservēto itāļu pupiņu vietā saldētas zaļās pupiņas, saldo itāļu desu vietā svaigas cūkgaļas desiņas; pastas daudzums nedaudz palielināts četrām porcijām."
+}

@@ -1,0 +1,117 @@
+{
+  "pageid": 22472,
+  "title": "Kraukšķīgas piparkūkas ar ingveru un kanēli",
+  "summary": "Plānas, kraukšķīgas piparkūkas ar sīrupu un brūno cukuru — mīklu uzvāra katliņā, atdzesē un izspiež figūriņas; der rotāšanai ar glazūru.",
+  "category": "dessert",
+  "servings": 22,
+  "time_active_min": 40,
+  "time_total_min": 240,
+  "kcal": 185,
+  "protein_g": 3,
+  "carbs_g": 30,
+  "fat_g": 6,
+  "tags": [
+    "kids",
+    "oven",
+    "vegetarian",
+    "make_ahead"
+  ],
+  "est_cost_eur": 5.5,
+  "ingredients": [
+    {
+      "name": "Brūnais cukurs",
+      "qty": "160 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Tumšais sīrups",
+      "qty": "160 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Malts ingvers",
+      "qty": "1 tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Malts kanēlis",
+      "qty": "1 tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Sāls",
+      "qty": "½ tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Dzeramā soda",
+      "qty": "1½ tēj.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Sviests",
+      "qty": "160 g",
+      "category": "dairy"
+    },
+    {
+      "name": "Olas",
+      "qty": "1 gab.",
+      "category": "dairy"
+    },
+    {
+      "name": "Kviešu milti",
+      "qty": "500 g",
+      "category": "pantry_dry"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Lielā katliņā liek brūno cukuru, sīrupu, ingveru, kanēli un sāli un, maisot, uzkarsē līdz vārīšanās temperatūrai. Noņem no uguns.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Iemaisa sodu (masa sāks putot), pievieno sviestu gabaliņos un maisa, līdz tas izkusis.",
+      "timer_min": null
+    },
+    {
+      "n": 3,
+      "text": "Ātri iemaisa olu, tad pievieno miltus un labi samīca.",
+      "timer_min": null
+    },
+    {
+      "n": 4,
+      "text": "Mīklu ietin pārtikas plēvē un atdzesē ledusskapī, līdz tā ir pietiekami cieta rullēšanai.",
+      "timer_min": 180
+    },
+    {
+      "n": 5,
+      "text": "Uzsilda cepeškrāsni līdz 170 °C. Cepamo plāti pārklāj ar cepampapīru.",
+      "timer_min": null
+    },
+    {
+      "n": 6,
+      "text": "Uz viegli miltotas virsmas mīklu izrullē plānu un ar formiņām izspiež piparkūkas.",
+      "timer_min": null
+    },
+    {
+      "n": 7,
+      "text": "Cep, līdz piparkūkas nedaudz satumšojušas un sausas. Atkārto ar atlikušo mīklu.",
+      "timer_min": 12
+    },
+    {
+      "n": 8,
+      "text": "Atdzesē uz restītes un glabā cieši noslēgtā kārbā, lai saglabātos kraukšķīgas.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "gingerbread cookies",
+  "source": {
+    "title": "Cookbook:Crispy Gingerbread Cookies",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Crispy_Gingerbread_Cookies",
+    "revid": 4674781,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, mērvienības metriskas; melase aizstāta ar tumšo sīrupu, cepšanas aerosola vietā cepampapīrs, cepšanas laiks nedaudz saīsināts plānām piparkūkām."
+}

@@ -1,0 +1,116 @@
+{
+  "pageid": 42294,
+  "title": "Taizemes zaļais karijs ar vistu",
+  "summary": "Kokosriekstu pienā sautēta vista ar zaļo karija pastu, citronzāli un laimu — smaržīgs karijs ar jasmīna rīsiem.",
+  "category": "chicken",
+  "servings": 4,
+  "time_active_min": 15,
+  "time_total_min": 40,
+  "kcal": 690,
+  "protein_g": 48,
+  "carbs_g": 64,
+  "fat_g": 26,
+  "tags": [
+    "spicy",
+    "gluten_free",
+    "high_protein"
+  ],
+  "est_cost_eur": 15.5,
+  "ingredients": [
+    {
+      "name": "Vistas fileja (krūtiņa vai šķiņķītis)",
+      "qty": "750 g",
+      "category": "meat"
+    },
+    {
+      "name": "Zaļā karija pasta",
+      "qty": "2 ēd.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Kokosriekstu piens",
+      "qty": "400 ml",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Rapšu eļļa",
+      "qty": "1 ēd.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Brūnais cukurs",
+      "qty": "1 ēd.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Citronzāle",
+      "qty": "1–2 stiebri",
+      "category": "produce"
+    },
+    {
+      "name": "Laims",
+      "qty": "2 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Zivju mērce",
+      "qty": "1 ēd.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Svaigs koriandrs",
+      "qty": "1 sauja",
+      "category": "produce"
+    },
+    {
+      "name": "Jasmīna rīsi",
+      "qty": "300 g",
+      "category": "pantry_dry"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Vistu sagriez kumosa lieluma gabalos, citronzāles resnos galus sasit ar mīklas rulli. Vienam laimam norīvē miziņu, abiem izspied sulu.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Rīsus noskalo un liec vārīties pēc iepakojuma norādēm.",
+      "timer_min": null
+    },
+    {
+      "n": 3,
+      "text": "Vokā vai lielā pannā uzkarsē eļļu, pievieno karija pastu un cukuru un uz diezgan stipras uguns cep, maisot ar citronzāli.",
+      "timer_min": 1
+    },
+    {
+      "n": 4,
+      "text": "Nedaudz samazini uguni, iemaisi vistu un laima miziņu (vai kafiru laima lapas, ja ir), lai gaļa pārklājas ar pastu.",
+      "timer_min": 2
+    },
+    {
+      "n": 5,
+      "text": "Pielej kokosriekstu pienu un zivju mērci, uzvāri un vāri lēnā uguni, līdz vista gatava un mērce nedaudz sabiezē.",
+      "timer_min": 25
+    },
+    {
+      "n": 6,
+      "text": "Iemaisi koriandru un laima sulu; nogaršo un, ja vajag, pievieno vēl zivju mērci.",
+      "timer_min": null
+    },
+    {
+      "n": 7,
+      "text": "Ļauj karijam dažas minūtes pastāvēt, lai mērce kļūst krēmīgāka, izņem citronzāli un pasniedz ar jasmīna rīsiem.",
+      "timer_min": 3
+    }
+  ],
+  "photo_query": "thai green curry chicken",
+  "source": {
+    "title": "Cookbook:Thai Green Curry with Chicken",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Thai_Green_Curry_with_Chicken",
+    "revid": 4599053,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, pārrēķināta metriskajās mērvienībās; kafiru laima lapas aizstāj laima miziņa (lapas var izmantot, ja pieejamas), sastāvdaļās iekļauti pasniegšanai paredzētie jasmīna rīsi."
+}

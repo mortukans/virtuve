@@ -1,0 +1,121 @@
+{
+  "pageid": 178943,
+  "title": "Cepta cūkgaļa ar ķimenēm, kartupeļiem un sīpoliem (Schweinsbraten)",
+  "summary": "Austriešu un Bavārijas svētku cepetis: ar ķimenēm un ķiplokiem ierīvēts cūkgaļas plecs ar kraukšķīgu ādu, alū aplietu mērci un kartupeļiem.",
+  "category": "pork",
+  "servings": 6,
+  "time_active_min": 30,
+  "time_total_min": 145,
+  "kcal": 780,
+  "protein_g": 42,
+  "carbs_g": 50,
+  "fat_g": 46,
+  "tags": [
+    "oven",
+    "comfort",
+    "high_protein"
+  ],
+  "est_cost_eur": 13.0,
+  "ingredients": [
+    {
+      "name": "Cūkgaļas plecs ar ādu",
+      "qty": "1,5 kg",
+      "category": "meat"
+    },
+    {
+      "name": "Gaišais alus",
+      "qty": "330 ml",
+      "category": "drinks"
+    },
+    {
+      "name": "Kartupeļi",
+      "qty": "8 vidēji (~1,5 kg)",
+      "category": "produce"
+    },
+    {
+      "name": "Ķimenes",
+      "qty": "2 ēd.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Sāls",
+      "qty": "2 tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Melnie pipari",
+      "qty": "½ tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Ķiploki",
+      "qty": "2 daiviņas",
+      "category": "produce"
+    },
+    {
+      "name": "Sīpols",
+      "qty": "2 gab.",
+      "category": "produce"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Uzkarsē cepeškrāsni līdz 190 °C. Gaļu nomazgā, nosusini un tauku pusē iegriez rombu rakstu ar apmēram 2,5 cm malām.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Gaļā labi ieberzē sāli, piparus un saspiestus ķiplokus.",
+      "timer_min": null
+    },
+    {
+      "n": 3,
+      "text": "Cepešpannā ielej ap 2 cm ūdens, gaļu liec ar tauku pusi uz leju, pārkaisi ar pusi ķimeņu un uzliec pusi sīpolu riņķu.",
+      "timer_min": null
+    },
+    {
+      "n": 4,
+      "text": "Blakus gaļai saliec nomizotos kartupeļus un cep 60 minūtes.",
+      "timer_min": 60
+    },
+    {
+      "n": 5,
+      "text": "Mīkstos kartupeļus izņem un apsedz ar foliju. Gaļu apgriez ar tauku pusi uz augšu, pārkaisi atlikušās ķimenes un plānās ripās sagrieztus sīpolus.",
+      "timer_min": null
+    },
+    {
+      "n": 6,
+      "text": "Cep vēl 40 minūtes, bieži aplejot ar pannas sulu vai alu; ja šķidruma par maz, pielej nedaudz ūdens.",
+      "timer_min": 40
+    },
+    {
+      "n": 7,
+      "text": "Ādu apziež ar aukstu alu, kartupeļus liec atpakaļ pannā un cep 10 minūtes 220 °C, līdz āda brūna un kraukšķīga.",
+      "timer_min": 10
+    },
+    {
+      "n": 8,
+      "text": "Pārbaudi, vai no gaļas tek dzidra sula, tad gaļu izņem un ļauj atpūsties.",
+      "timer_min": 10
+    },
+    {
+      "n": 9,
+      "text": "Pannu deglazē ar atlikušo alu un nedaudz karsta ūdens, nokasi piecepumus, pievieno sāli un piparus. Mērci nebiezini — tai jābūt dzidrai.",
+      "timer_min": 3
+    },
+    {
+      "n": 10,
+      "text": "Gaļu sagriez plānās šķēlēs un pasniedz ar kartupeļiem un mērci; labi der skābēti kāposti.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "schweinsbraten",
+  "source": {
+    "title": "Cookbook:Roasted Pork with Potatoes and Onions (Schweinsbraten)",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Roasted_Pork_with_Potatoes_and_Onions_(Schweinsbraten)",
+    "revid": 4508129,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski; izlabotas pretrunīgās cepeškrāsns temperatūras (190 °C, beigās 220 °C), sāls 'šķipsna' aizstāta ar reālu daudzumu; kartupeļi beigās sasildīti pannā."
+}

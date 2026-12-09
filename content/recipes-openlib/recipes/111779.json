@@ -1,0 +1,111 @@
+{
+  "pageid": 111779,
+  "title": "Babi kecap — Indonēzijas cūkgaļa ar ķiplokiem un sīpoliem",
+  "summary": "Cūkgaļas kubiņi, lēni sautēti saldā sojas mērcē ar daudz sīpolu, ķiploku un ingvera, pasniegti ar rīsiem.",
+  "category": "pork",
+  "servings": 6,
+  "time_active_min": 25,
+  "time_total_min": 90,
+  "kcal": 750,
+  "protein_g": 33,
+  "carbs_g": 69,
+  "fat_g": 38,
+  "tags": [
+    "cheap",
+    "comfort",
+    "high_protein"
+  ],
+  "est_cost_eur": 10.5,
+  "ingredients": [
+    {
+      "name": "Cūkgaļas plecs",
+      "qty": "1 kg",
+      "category": "meat"
+    },
+    {
+      "name": "Sīpols",
+      "qty": "5 lieli",
+      "category": "produce"
+    },
+    {
+      "name": "Ķiploki",
+      "qty": "5 daiviņas",
+      "category": "produce"
+    },
+    {
+      "name": "Svaigs ingvers",
+      "qty": "3 cm",
+      "category": "produce"
+    },
+    {
+      "name": "Saldā sojas mērce (kecap manis)",
+      "qty": "4 ēd.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Melnie pipari",
+      "qty": "½ tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Čili pipars (pēc vēlēšanās)",
+      "qty": "1 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Saulespuķu eļļa",
+      "qty": "2 ēd.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Rīsi",
+      "qty": "400 g",
+      "category": "pantry_dry"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Gaļu sagriez 2,5 cm kubiņos.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Plašā katlā ar biezu dibenu uzkarsē eļļu un uz stipras uguns cep sakapātus sīpolus, ķiplokus un sarīvētu ingveru, līdz sīpoli mīksti un sāk brūnēt.",
+      "timer_min": 8
+    },
+    {
+      "n": 3,
+      "text": "Pievieno gaļu, saldo sojas mērci, piparus un, ja vēlies, sakapātu čili. Maisot cep 3–4 minūtes.",
+      "timer_min": 4
+    },
+    {
+      "n": 4,
+      "text": "Pielej 100 ml ūdens, samazini uguni līdz lēnai un sautē zem vāka stundu, laiku pa laikam apmaisot.",
+      "timer_min": 60
+    },
+    {
+      "n": 5,
+      "text": "Tikmēr vāri rīsus pēc iepakojuma norādēm.",
+      "timer_min": 15
+    },
+    {
+      "n": 6,
+      "text": "Pēdējās minūtēs noņem vāku, lai mērce sabiezē, un pagaršo.",
+      "timer_min": 5
+    },
+    {
+      "n": 7,
+      "text": "Pasniedz ar rīsiem.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "babi kecap",
+  "source": {
+    "title": "Cookbook:Pork Braised with Garlic and Onions of Indonesia (Babi Kecap)",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Pork_Braised_with_Garlic_and_Onions_of_Indonesia_(Babi_Kecap)",
+    "revid": 4507094,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski; 4 tēj.k. parastās sojas mērces aizstātas ar 4 ēd.k. saldās sojas mērces (kecap manis — kā oriģinālā; der arī 3 ēd.k. sojas mērces + 1 ēd.k. brūnā cukura); pievienota eļļa, nedaudz ūdens sautēšanai un rīsu daudzums."
+}

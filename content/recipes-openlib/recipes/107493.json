@@ -1,0 +1,125 @@
+{
+  "pageid": 107493,
+  "title": "Maltās liellopa gaļas karijs ar citronu rīsiem",
+  "summary": "Lēts karijs no tā, kas parasti ir mājās: maltā gaļa, sīpols, paprika un tomātu pasta karija garšvielās, ar citronu rīsiem.",
+  "category": "beef",
+  "servings": 4,
+  "time_active_min": 15,
+  "time_total_min": 50,
+  "kcal": 535,
+  "protein_g": 27,
+  "carbs_g": 63,
+  "fat_g": 19,
+  "tags": [
+    "cheap",
+    "comfort"
+  ],
+  "est_cost_eur": 8.0,
+  "ingredients": [
+    {
+      "name": "Maltā liellopa gaļa",
+      "qty": "450 g",
+      "category": "meat"
+    },
+    {
+      "name": "Sīpols",
+      "qty": "1 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Paprika (vai 200 g saldētas paprikas)",
+      "qty": "1 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Karija pulveris",
+      "qty": "1–2 ēd.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Liellopa buljona kubiņš",
+      "qty": "1 gab.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Tomātu pasta",
+      "qty": "2 ēd.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Rīsi",
+      "qty": "280 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Citrons",
+      "qty": "1 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Mango čatnijs (pēc izvēles)",
+      "qty": "1 ēd.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Saldā paprika (malta, pēc izvēles)",
+      "qty": "1 tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Kurkuma (pēc izvēles)",
+      "qty": "½ tēj.k.",
+      "category": "condiments"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Nomizo un sakapā sīpolu un papriku.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Lielā pannā uz vidēji stipras uguns apbrūnini malto gaļu, irdinot gabalus, tad iemaisi karija pulveri.",
+      "timer_min": 7
+    },
+    {
+      "n": 3,
+      "text": "Pievieno sīpolu un papriku un cep vēl.",
+      "timer_min": 2
+    },
+    {
+      "n": 4,
+      "text": "Pievieno sadrupinātu buljona kubiņu, tomātu pastu, mango čatniju un malto papriku un samaisi.",
+      "timer_min": null
+    },
+    {
+      "n": 5,
+      "text": "Pielej tik ūdens (~400 ml), lai tas tikko pārklāj masu, uzvāri un sautē lēnā uguni, ik pēc 10 minūtēm apmaisot, līdz mērce sabiezē.",
+      "timer_min": 30
+    },
+    {
+      "n": 6,
+      "text": "Pa to laiku rīsus ar 650 ml ūdens (un kurkumu, ja vēlies dzeltenus rīsus) uzvāri, uzliec vāku un vāri uz pašas lēnākās uguns.",
+      "timer_min": 12
+    },
+    {
+      "n": 7,
+      "text": "Noņem rīsus no uguns un ļauj pastāvēt zem vāka.",
+      "timer_min": 10
+    },
+    {
+      "n": 8,
+      "text": "Rīsiem pievieno citrona sulu, izirdini ar dakšu un pasniedz ar kariju virsū.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "minced beef curry",
+  "source": {
+    "title": "Cookbook:Beef Curry",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Beef_Curry",
+    "revid": 4517520,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, tases pārrēķinātas metriskajās mērvienībās; sautēšanas laiks saīsināts no 1 h līdz 30 min (maltajai gaļai pietiek), precizēts karija pulvera un ūdens daudzums."
+}

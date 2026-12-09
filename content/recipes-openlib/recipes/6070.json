@@ -1,0 +1,162 @@
+{
+  "pageid": 6070,
+  "title": "Rosuls — poļu vistas buljons ar nūdelēm",
+  "summary": "Dzidrs, lēni vārīts poļu vistas buljons ar sakņu dārzeņiem, kadiķogām un smalkām olu nūdelēm.",
+  "category": "chicken",
+  "servings": 6,
+  "time_active_min": 30,
+  "time_total_min": 210,
+  "kcal": 440,
+  "protein_g": 35,
+  "carbs_g": 32,
+  "fat_g": 19,
+  "tags": [
+    "soup",
+    "comfort",
+    "make_ahead",
+    "healthy"
+  ],
+  "est_cost_eur": 12.0,
+  "ingredients": [
+    {
+      "name": "Vista (vesela vai zupas vista)",
+      "qty": "1,5 kg",
+      "category": "meat"
+    },
+    {
+      "name": "Sīpols",
+      "qty": "1 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Puravs",
+      "qty": "1 mazs",
+      "category": "produce"
+    },
+    {
+      "name": "Burkāni",
+      "qty": "2 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Selerijas sakne",
+      "qty": "½ gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Kātu selerija",
+      "qty": "1 kāts",
+      "category": "produce"
+    },
+    {
+      "name": "Pētersīļu sakne",
+      "qty": "1–2 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Pētersīļi",
+      "qty": "1 saišķis",
+      "category": "produce"
+    },
+    {
+      "name": "Baltie galviņkāposti",
+      "qty": "150 g",
+      "category": "produce"
+    },
+    {
+      "name": "Ķiploki",
+      "qty": "1 daiviņa",
+      "category": "produce"
+    },
+    {
+      "name": "Lauru lapas",
+      "qty": "2 gab.",
+      "category": "condiments"
+    },
+    {
+      "name": "Kadiķogas",
+      "qty": "4 gab.",
+      "category": "condiments"
+    },
+    {
+      "name": "Žāvētas meža sēnes",
+      "qty": "10 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Smaržīgie pipari",
+      "qty": "4 graudi",
+      "category": "condiments"
+    },
+    {
+      "name": "Sāls",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    },
+    {
+      "name": "Melnie pipari",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    },
+    {
+      "name": "Smalkās olu nūdeles",
+      "qty": "250 g",
+      "category": "pantry_dry"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Vistu (veselu vai sadalītu četrās daļās) liec lielā katlā, aplej ar apmēram 3 l auksta ūdens, nesālot, un uz stipras uguns uzvāri.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Samazini uguni un vāri lēnām, regulāri nosmeļot virspusē sakrājušās putas.",
+      "timer_min": 40
+    },
+    {
+      "n": 3,
+      "text": "Pievieno nomizotu ķiploku, gareniski pārgrieztus burkānus, selerijas sakni, pētersīļu sakni, puravu, kāpostu gabalu, kātu seleriju un pētersīļu kātus.",
+      "timer_min": null
+    },
+    {
+      "n": 4,
+      "text": "Sīpolu pārgriez uz pusēm un sausā pannā apcep griezuma pusi līdz tumši brūnai, tad liec buljonā — tas piešķirs zeltainu krāsu (gaišākam buljonam šo soli izlaid).",
+      "timer_min": 5
+    },
+    {
+      "n": 5,
+      "text": "Vāri ļoti lēnā uguni, lai buljons tikai tikko burbuļo — vārot strauji, tas kļūst duļķains.",
+      "timer_min": 120
+    },
+    {
+      "n": 6,
+      "text": "Pievieno lauru lapas, smaržīgos piparus, kadiķogas, žāvētās sēnes, sāli un piparus un vāri vēl.",
+      "timer_min": 20
+    },
+    {
+      "n": 7,
+      "text": "Nūdeles atsevišķi novāri sālītā ūdenī pēc iepakojuma norādēm un nokāš.",
+      "timer_min": null
+    },
+    {
+      "n": 8,
+      "text": "Izņem kāpostu, selerijas sakni, pētersīļu sakni un garšvielas; burkānus sagriez ripiņās, vistas gaļu atdali no kauliem.",
+      "timer_min": null
+    },
+    {
+      "n": 9,
+      "text": "Šķīvjos liec nūdeles, burkānus un gaļu, pārlej ar karstu buljonu un pārkaisa ar sakapātiem pētersīļiem.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "rosół",
+  "source": {
+    "title": "Cookbook:Rosół (Polish Meat Soup)",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Rosół_(Polish_Meat_Soup)",
+    "revid": 4523434,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, pārrēķināta metriskajās mērvienībās; precizēts ūdens daudzums (3 l) un vārīšanas laiki, sastāvdaļās iekļautas pasniegšanai paredzētās nūdeles."
+}

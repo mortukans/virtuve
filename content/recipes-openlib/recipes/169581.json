@@ -1,0 +1,117 @@
+{
+  "pageid": 169581,
+  "title": "Racuszki – poļu kefīra plācenīši ar āboliem",
+  "summary": "Pūkaini kefīra plācenīši ar ābolu gabaliņiem, rozīnēm un kanēli, pasniegti ar cukuru — vienkāršas poļu brokastis.",
+  "category": "breakfast",
+  "servings": 4,
+  "time_active_min": 25,
+  "time_total_min": 35,
+  "kcal": 545,
+  "protein_g": 13,
+  "carbs_g": 87,
+  "fat_g": 16,
+  "tags": [
+    "cheap",
+    "vegetarian",
+    "kids",
+    "comfort"
+  ],
+  "est_cost_eur": 4.0,
+  "ingredients": [
+    {
+      "name": "Kefīrs",
+      "qty": "500 ml",
+      "category": "dairy"
+    },
+    {
+      "name": "Kviešu milti",
+      "qty": "250 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Dzeramā soda",
+      "qty": "1 tēj.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Sāls",
+      "qty": "šķipsna",
+      "category": "condiments"
+    },
+    {
+      "name": "Olas",
+      "qty": "2 gab.",
+      "category": "dairy"
+    },
+    {
+      "name": "Āboli",
+      "qty": "3 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Malts kanēlis",
+      "qty": "½ tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Rozīnes",
+      "qty": "60 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Saulespuķu eļļa",
+      "qty": "4 ēd.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Cukurs",
+      "qty": "2 ēd.k.",
+      "category": "pantry_dry"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Lielā bļodā rūpīgi sajauc miltus, sodu un sāli.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Pievieno kefīru un olas un samaisa gludu, biezu mīklu. Ļauj tai nostāvēties, līdz parādās burbulīši.",
+      "timer_min": 10
+    },
+    {
+      "n": 3,
+      "text": "Ābolus nomizo, izņem serdes un sagriež plānās šķēlītēs vai mazos gabaliņos. Iemaisa mīklā kopā ar kanēli un rozīnēm.",
+      "timer_min": null
+    },
+    {
+      "n": 4,
+      "text": "Pannā uz vidējas uguns sakarsē nedaudz eļļas un lej tajā pa ēdamkarotei mīklas, atstājot atstarpes.",
+      "timer_min": null
+    },
+    {
+      "n": 5,
+      "text": "Cep, līdz plācenīšu malas apžūst un apakša ir zeltaina.",
+      "timer_min": 3
+    },
+    {
+      "n": 6,
+      "text": "Apgriež un cep otru pusi zeltainu. Atkārto ar atlikušo mīklu, pēc vajadzības pievienojot eļļu.",
+      "timer_min": 2
+    },
+    {
+      "n": 7,
+      "text": "Pasniedz uzreiz, pārkaisītus ar cukuru; der arī ievārījums vai kausēts sviests.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "racuchy apple pancakes",
+  "source": {
+    "title": "Cookbook:Racuszki (Polish Pancakes)",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Racuszki_(Polish_Pancakes)",
+    "revid": 4525528,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski; skābpiena vietā kefīrs, labotas proporcijas (oriģinālā 1 l piena uz 1 tasi miltu — pārāk šķidri), samazināts ābolu daudzums, pievienots mīklas nostāvēšanās laiks."
+}

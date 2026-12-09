@@ -1,0 +1,147 @@
+{
+  "pageid": 480538,
+  "title": "Kuku sabzi — persiešu zaļumu omlete ar kartupeļiem",
+  "summary": "Bieza pannas omlete ar kartupeļu šķēlēm, koriandru, dillēm un puravu — persiešu kuku sabzi un spāņu tortiljas krustojums.",
+  "category": "vegetarian",
+  "servings": 2,
+  "time_active_min": 35,
+  "time_total_min": 40,
+  "kcal": 375,
+  "protein_g": 16,
+  "carbs_g": 28,
+  "fat_g": 21,
+  "tags": [
+    "vegetarian",
+    "gluten_free",
+    "cheap",
+    "one_pan"
+  ],
+  "est_cost_eur": 5.0,
+  "ingredients": [
+    {
+      "name": "Olas",
+      "qty": "4 gab.",
+      "category": "dairy"
+    },
+    {
+      "name": "Sāls",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    },
+    {
+      "name": "Melnie pipari (malti)",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    },
+    {
+      "name": "Muskatrieksts (malts)",
+      "qty": "šķipsna",
+      "category": "condiments"
+    },
+    {
+      "name": "Piens",
+      "qty": "2 ēd.k.",
+      "category": "dairy"
+    },
+    {
+      "name": "Kartupelis",
+      "qty": "1 gab. (liels, ~250 g)",
+      "category": "produce"
+    },
+    {
+      "name": "Sviests",
+      "qty": "30 g",
+      "category": "dairy"
+    },
+    {
+      "name": "Paprika (malta)",
+      "qty": "¼ tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Sīpols",
+      "qty": "½ gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Svaigs koriandrs",
+      "qty": "½ saišķa",
+      "category": "produce"
+    },
+    {
+      "name": "Puravs",
+      "qty": "1 gab. (neliels)",
+      "category": "produce"
+    },
+    {
+      "name": "Dilles",
+      "qty": "½ saišķa",
+      "category": "produce"
+    },
+    {
+      "name": "Kaltētas sierāboliņa (methi) lapas",
+      "qty": "1 ēd.k. (pēc izvēles)",
+      "category": "condiments"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Lielā bļodā sakuļ olas ar sāli, pipariem, muskatriekstu un pienu, līdz masa ir viendabīga un spīdīga.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Kartupeli sagriež plānās šķēlēs, noskalo, pārlej ar karstu ūdeni un atstāj, lai atdalās lieka ciete. Nokāš un nosusina.",
+      "timer_min": 10
+    },
+    {
+      "n": 3,
+      "text": "30 cm pannā uz pusi sviesta ar malto papriku cep kartupeļu šķēles, līdz tās ir mīkstas un brūnas, pannu pa laikam pagrozot.",
+      "timer_min": 12
+    },
+    {
+      "n": 4,
+      "text": "Pievieno plānās pusripās grieztu sīpolu, smalki sakapātu koriandru, puravu, dilles un methi lapas, samaisa un sautē, līdz sīpols ir mīksts un caurspīdīgs.",
+      "timer_min": 5
+    },
+    {
+      "n": 5,
+      "text": "Pievieno atlikušo sviestu, samaisa, lai viss pārklājas ar taukiem, un samazina uguni.",
+      "timer_min": null
+    },
+    {
+      "n": 6,
+      "text": "Pārlej sakultās olas, pannu pagrozot, lai olas apņem dārzeņus. Cep, līdz malas sastingušas.",
+      "timer_min": 5
+    },
+    {
+      "n": 7,
+      "text": "Ar divām lāpstiņām omletes malas ieloka ap 1 cm uz centru, izslēdz uguni un ļauj pannai nedaudz atdzist.",
+      "timer_min": 2
+    },
+    {
+      "n": 8,
+      "text": "Uzliek pannai šķīvi un uzmanīgi apgāž, tad omleti ar nesacepto pusi uz leju ieslidina atpakaļ pannā.",
+      "timer_min": null
+    },
+    {
+      "n": 9,
+      "text": "Uz stipras uguns cep, līdz arī apakšā izveidojusies brūna garoziņa.",
+      "timer_min": 3
+    },
+    {
+      "n": 10,
+      "text": "Ar lāpstiņu pārceļ kuku sabzi uz šķīvja un pasniedz.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "kuku sabzi",
+  "source": {
+    "title": "Cookbook:Kuku Sabzi with Potato Slices",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Kuku_Sabzi_with_Potato_Slices",
+    "revid": 4608918,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, pārrēķināta metriskajās mērvienībās un °C; precizēts kartupeļa lielums, methi lapas norādītas kā izvēles sastāvdaļa, sviesta un olīveļļas variantā izvēlēts sviests."
+}

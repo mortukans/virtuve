@@ -1,0 +1,153 @@
+{
+  "pageid": 214394,
+  "title": "Vistas un melnacu pupiņu sautējums ar rīsiem",
+  "summary": "Pikants, sātīgs viena katla sautējums ar vistu, pupiņām, rīsiem, tomātiem un karija-citrona mērci.",
+  "category": "chicken",
+  "servings": 6,
+  "time_active_min": 25,
+  "time_total_min": 80,
+  "kcal": 405,
+  "protein_g": 19,
+  "carbs_g": 49,
+  "fat_g": 15,
+  "tags": [
+    "cheap",
+    "one_pan",
+    "spicy",
+    "comfort",
+    "healthy"
+  ],
+  "est_cost_eur": 9.5,
+  "ingredients": [
+    {
+      "name": "Vistas kājas",
+      "qty": "2 gab. (~450 g)",
+      "category": "meat"
+    },
+    {
+      "name": "Melnacu pupiņas vai baltās pupiņas (konservētas)",
+      "qty": "2 bundžas (2 × 400 g)",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Rapšu eļļa",
+      "qty": "3 ēd.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Sīpoli",
+      "qty": "2 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Burkāni",
+      "qty": "2 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Kātu selerija",
+      "qty": "1 kāts",
+      "category": "produce"
+    },
+    {
+      "name": "Ķiploki",
+      "qty": "6 daiviņas",
+      "category": "produce"
+    },
+    {
+      "name": "Svaigs ingvers",
+      "qty": "1–2 ēd.k. (sasmalcināts)",
+      "category": "produce"
+    },
+    {
+      "name": "Sāls",
+      "qty": "½ tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Melnie pipari",
+      "qty": "1 tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Garengraudu rīsi (vēlams brūnie)",
+      "qty": "185 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Vistas buljons",
+      "qty": "500 ml",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Tomāti kubiņos (konservēti)",
+      "qty": "400 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Čili pipari (pēc izvēles)",
+      "qty": "2 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Karija pulveris",
+      "qty": "2 tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Citrons",
+      "qty": "½ gab.",
+      "category": "produce"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Lielā katlā uzkarsē eļļu un sautē sakapātus sīpolus, burkānus un seleriju (ar lapām).",
+      "timer_min": 5
+    },
+    {
+      "n": 2,
+      "text": "Pievieno ķiploku, ingveru, sāli un piparus un cep vēl.",
+      "timer_min": 2
+    },
+    {
+      "n": 3,
+      "text": "Iemaisi rīsus, lai tie pārklājas ar eļļu.",
+      "timer_min": null
+    },
+    {
+      "n": 4,
+      "text": "Pievieno buljonu un tomātus un uzvāri.",
+      "timer_min": null
+    },
+    {
+      "n": 5,
+      "text": "Pievieno nokāstās pupiņas un vistas kājas un vāri.",
+      "timer_min": 5
+    },
+    {
+      "n": 6,
+      "text": "Samazini uguni, uzliec vāku un sautē, līdz rīsi mīksti un vista izcepusies; ik pa laikam apmaisi un, ja vajag, pielej nedaudz ūdens.",
+      "timer_min": 40
+    },
+    {
+      "n": 7,
+      "text": "Karija pulveri iemaisi pusa citrona sulā un kopā ar sasmalcinātiem čili pipariem pievieno sautējumam; vāri vēl.",
+      "timer_min": 10
+    },
+    {
+      "n": 8,
+      "text": "Vistas gaļu var atdalīt no kauliem un iemaisīt atpakaļ; pasniedz karstu.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "chicken black-eyed pea stew",
+  "source": {
+    "title": "Cookbook:Chicken and Black-eyed Pea Stew",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Chicken_and_Black-eyed_Pea_Stew",
+    "revid": 4518586,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, pārrēķināta metriskajās mērvienībās; sauso pupiņu vietā konservētas (melnacu pupiņas var aizstāt ar baltajām), sautēšanas laiks pagarināts, lai vista uz kaula droši izceptos."
+}

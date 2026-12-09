@@ -1,0 +1,43 @@
+{
+  "pageid": 20333,
+  "title": "Baklažānu parmidžana ar mocarellu",
+  "summary": "Itāļu klasika — cepti baklažāni kārtās ar tomātu mērci, mocarellu, parmezānu un baziliku, apcepti zeltaini.",
+  "category": "vegetarian",
+  "servings": 4,
+  "time_active_min": 40,
+  "time_total_min": 140,
+  "kcal": 575,
+  "protein_g": 24,
+  "carbs_g": 34,
+  "fat_g": 38,
+  "tags": ["vegetarian", "oven", "comfort", "make_ahead"],
+  "est_cost_eur": 13,
+  "ingredients": [
+    {"name": "Baklažāni", "qty": "3 lieli (~1,2 kg)", "category": "produce"},
+    {"name": "Sāls", "qty": "pēc vajadzības", "category": "condiments"},
+    {"name": "Kviešu milti", "qty": "4 ēd.k.", "category": "pantry_dry"},
+    {"name": "Olīveļļa", "qty": "6 ēd.k.", "category": "condiments"},
+    {"name": "Tomātu passata", "qty": "700 g", "category": "pantry_dry"},
+    {"name": "Ķiploki", "qty": "2 daivas", "category": "produce"},
+    {"name": "Mocarella", "qty": "250 g", "category": "dairy"},
+    {"name": "Parmezāns", "qty": "80 g", "category": "dairy"},
+    {"name": "Baziliks", "qty": "1 saujiņa", "category": "produce"},
+    {"name": "Melnie pipari", "qty": "pēc garšas", "category": "condiments"}
+  ],
+  "steps": [
+    {"n": 1, "text": "Baklažānus nomazgā un sagriez 1–1,5 cm biezās šķēlēs.", "timer_min": null},
+    {"n": 2, "text": "Šķēles no abām pusēm apsāli, sakārto caurdurī, pārklāj un nospied ar smagumu (piem., katlu ar ūdeni), lai izdalās sula.", "timer_min": 60},
+    {"n": 3, "text": "Pa to laiku katliņā uzkarsē 1 ēd.k. eļļas, īsi apcep sakapātus ķiplokus, pielej passatu, pievieno sāli un piparus un lēni vāri, līdz mērce nedaudz sabiezē.", "timer_min": 15},
+    {"n": 4, "text": "Baklažānus noskalo no sāls un rūpīgi nosusini.", "timer_min": null},
+    {"n": 5, "text": "Uzsildi cepeškrāsni līdz 200 °C. Šķēles izkārto uz pannām ar cepamo papīru, apkaisi ar miltiem un apslaki ar atlikušo eļļu. Cep, līdz mīkstas un gaiši zeltainas — nepārcep.", "timer_min": 15},
+    {"n": 6, "text": "Samazini cepeškrāsns temperatūru līdz 180 °C. Cepamtraukā kārto plānu mērces kārtu, baklažānus, mērci, mocarellas šķēles, parmezānu un bazilika lapas; atkārto 3–4 kārtās.", "timer_min": null},
+    {"n": 7, "text": "Virsū bagātīgi pārkaisi parmezānu, lai izveidojas garoziņa.", "timer_min": null},
+    {"n": 8, "text": "Cep, līdz siers virspusē viegli apbrūnējis.", "timer_min": 25},
+    {"n": 9, "text": "Pirms griešanas ļauj nostāvēties.", "timer_min": 10}
+  ],
+  "photo_query": "melanzane alla parmigiana",
+  "source": {"title": "Cookbook:Eggplant Parmesan (Melanzane alla Parmigiana) I",
+             "url": "https://en.wikibooks.org/wiki/Cookbook:Eggplant_Parmesan_(Melanzane_alla_Parmigiana)_I",
+             "revid": 4663115, "license": "CC BY-SA 4.0"},
+  "changes": "Tulkota latviski; norādīti visi daudzumi (oriģinālā tomātu mērce, siers un eļļa bez daudzuma) un vienkārša passatas mērce; no divām apstrādes metodēm izvēlēta vieglākā — miltos apviļātus baklažānus cep cepeškrāsnī, temperatūra paaugstināta līdz 200 °C, lai tie izcepas."
+}

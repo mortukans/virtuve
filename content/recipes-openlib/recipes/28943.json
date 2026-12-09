@@ -1,0 +1,126 @@
+{
+  "pageid": 28943,
+  "title": "Ananāsu teriyaki vista ar rīsiem",
+  "summary": "Ātrs vokā cepts vistas, paprikas un ananāsu ēdiens saldenā teriyaki mērcē, pasniegts ar rīsiem.",
+  "category": "chicken",
+  "servings": 4,
+  "time_active_min": 20,
+  "time_total_min": 30,
+  "kcal": 565,
+  "protein_g": 32,
+  "carbs_g": 85,
+  "fat_g": 11,
+  "tags": [
+    "fast",
+    "kids",
+    "high_protein"
+  ],
+  "est_cost_eur": 11.0,
+  "ingredients": [
+    {
+      "name": "Rīsi (īsgraudu vai jasmīna)",
+      "qty": "300 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Sāls",
+      "qty": "šķipsna",
+      "category": "condiments"
+    },
+    {
+      "name": "Rapšu eļļa",
+      "qty": "2 ēd.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Vistas fileja",
+      "qty": "450 g",
+      "category": "meat"
+    },
+    {
+      "name": "Sīpols",
+      "qty": "1 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Paprikas",
+      "qty": "2 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Ananāsu gabaliņi (konservēti)",
+      "qty": "1 bundža (565 g)",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Teriyaki mērce",
+      "qty": "80 ml",
+      "category": "condiments"
+    },
+    {
+      "name": "Kukurūzas ciete",
+      "qty": "1 ēd.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Šampinjoni (pēc izvēles)",
+      "qty": "150 g",
+      "category": "produce"
+    },
+    {
+      "name": "Ķiploki (pēc izvēles)",
+      "qty": "2 daiviņas",
+      "category": "produce"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Rīsus ar 450 ml ūdens un šķipsnu sāls uzvāri, uzliec vāku, samazini uguni un vāri lēnām.",
+      "timer_min": 15
+    },
+    {
+      "n": 2,
+      "text": "Noņem rīsus no uguns, izirdini ar dakšu un ļauj pastāvēt zem vāka.",
+      "timer_min": 5
+    },
+    {
+      "n": 3,
+      "text": "Kamēr rīsi vārās, vistu, sīpolu un paprikas sagriez kubiņos, šampinjonus — šķēlēs, ķiplokus sasmalcini; ananāsus nokāš, sulu paturot.",
+      "timer_min": null
+    },
+    {
+      "n": 4,
+      "text": "Lielā, dziļā pannā vai vokā uz stipras uguns uzkarsē eļļu un apcep vistu, līdz tā gandrīz gatava.",
+      "timer_min": 5
+    },
+    {
+      "n": 5,
+      "text": "Pievieno sīpolu un ķiploku, tad paprikas un šampinjonus un cep, maisot, līdz dārzeņi ir kraukšķīgi mīksti.",
+      "timer_min": 4
+    },
+    {
+      "n": 6,
+      "text": "Pievieno ananāsus un cep vēl.",
+      "timer_min": 1
+    },
+    {
+      "n": 7,
+      "text": "Cieti izšķīdini 60 ml ananāsu sulas, sajauc ar teriyaki mērci un ielej pannā; uzvāri un vāri, līdz mērce sabiezē. Ja par biezu, atšķaidi ar sulu.",
+      "timer_min": 2
+    },
+    {
+      "n": 8,
+      "text": "Pasniedz uz rīsiem.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "pineapple chicken teriyaki",
+  "source": {
+    "title": "Cookbook:Pineapple Teriyaki",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Pineapple_Teriyaki",
+    "revid": 4610533,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, pārrēķināta metriskajās mērvienībās; izlabota rīsu un ūdens attiecība (2 tases rīsu uz 2 tasēm ūdens bija par maz), recepte pielāgota 4 porcijām, tofu variants izlaists."
+}

@@ -1,0 +1,117 @@
+{
+  "pageid": 159964,
+  "title": "Kaizeršmarns – austriešu plēstā pankūka",
+  "summary": "Gaisīga, ar putotiem olbaltumiem pagatavota pankūka ar rozīnēm, pannā saplēsta gabaliņos un pārkaisīta ar pūdercukuru; pasniedz ar plūmju kompotu vai brūkleņu ievārījumu.",
+  "category": "dessert",
+  "servings": 4,
+  "time_active_min": 25,
+  "time_total_min": 30,
+  "kcal": 535,
+  "protein_g": 14,
+  "carbs_g": 84,
+  "fat_g": 16,
+  "tags": [
+    "fast",
+    "vegetarian",
+    "kids",
+    "comfort"
+  ],
+  "est_cost_eur": 4.0,
+  "ingredients": [
+    {
+      "name": "Olas",
+      "qty": "3 gab.",
+      "category": "dairy"
+    },
+    {
+      "name": "Piens",
+      "qty": "500 ml",
+      "category": "dairy"
+    },
+    {
+      "name": "Cukurs",
+      "qty": "1 ēd.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Sāls",
+      "qty": "šķipsna",
+      "category": "condiments"
+    },
+    {
+      "name": "Kviešu milti",
+      "qty": "200 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Rozīnes",
+      "qty": "40 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Sviests",
+      "qty": "40 g",
+      "category": "dairy"
+    },
+    {
+      "name": "Pūdercukurs",
+      "qty": "1 ēd.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Brūkleņu ievārījums vai plūmju kompots",
+      "qty": "160 g",
+      "category": "pantry_dry"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Atdala olbaltumus no dzeltenumiem.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Bļodā labi saputo dzeltenumus ar pienu, cukuru un sāli.",
+      "timer_min": null
+    },
+    {
+      "n": 3,
+      "text": "Pakāpeniski iemaisa miltus, līdz mīkla ir gluda un bieza, tad iemaisa rozīnes.",
+      "timer_min": null
+    },
+    {
+      "n": 4,
+      "text": "Olbaltumus saputo stingrās putās un saudzīgi iecilā mīklā.",
+      "timer_min": null
+    },
+    {
+      "n": 5,
+      "text": "Lielā pannā uz vidējas uguns izkausē sviestu, ielej mīklu un cep, līdz apakša sarecējusi un zeltaina.",
+      "timer_min": 5
+    },
+    {
+      "n": 6,
+      "text": "Ar koka lāpstiņu sadala pankūku četrās daļās, katru apgriež un cep vēl brīdi.",
+      "timer_min": 3
+    },
+    {
+      "n": 7,
+      "text": "Ar divām lāpstiņām saplēš pankūku nelielos gabaliņos un, laiku pa laikam apmaisot, cep, līdz gabaliņi izcepušies cauri un viegli apbrūnējuši.",
+      "timer_min": 4
+    },
+    {
+      "n": 8,
+      "text": "Pasniedz karstu, pārkaisītu ar pūdercukuru, ar plūmju kompotu vai brūkleņu ievārījumu.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "kaiserschmarrn",
+  "source": {
+    "title": "Cookbook:Kaiserschmarrn (Austrian Shredded Pancake)",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Kaiserschmarrn_(Austrian_Shredded_Pancake)",
+    "revid": 4540907,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski; labota miltu un piena attiecība (oriģinālā gramos norādīti 350 g miltu, kas neatbilst 1½ tasei), palielināts rozīņu daudzums, pievienots tradicionālais pasniegšanas ievārījums."
+}

@@ -1,0 +1,42 @@
+{
+  "pageid": 256191,
+  "title": "Tunča un rikotas bumbiņas cepeškrāsnī",
+  "summary": "Mīkstas itāļu stila zivju bumbiņas ar tunci, rikotu, parmezānu un kaperiem — garšīgas gan siltas, gan aukstas.",
+  "category": "fish",
+  "servings": 4,
+  "time_active_min": 15,
+  "time_total_min": 45,
+  "kcal": 410,
+  "protein_g": 29,
+  "carbs_g": 21,
+  "fat_g": 23,
+  "tags": ["high_protein", "oven", "kids", "make_ahead"],
+  "est_cost_eur": 11,
+  "ingredients": [
+    {"name": "Tuncis olīveļļā", "qty": "200 g (nokāsts)", "category": "pantry_dry"},
+    {"name": "Rikota", "qty": "200 g", "category": "dairy"},
+    {"name": "Olas", "qty": "2 gab.", "category": "dairy"},
+    {"name": "Kaperi", "qty": "50 g", "category": "condiments"},
+    {"name": "Rīvmaize", "qty": "100 g", "category": "bakery"},
+    {"name": "Parmezāns", "qty": "50 g", "category": "dairy"},
+    {"name": "Pētersīļi vai baziliks", "qty": "1 ēd.k. sakapāti", "category": "produce"},
+    {"name": "Citrons", "qty": "1 gab.", "category": "produce"},
+    {"name": "Olīveļļa", "qty": "2 ēd.k.", "category": "condiments"},
+    {"name": "Sāls", "qty": "šķipsna", "category": "condiments"},
+    {"name": "Melnie pipari", "qty": "pēc garšas", "category": "condiments"}
+  ],
+  "steps": [
+    {"n": 1, "text": "Uzsildi cepeškrāsni līdz 180 °C.", "timer_min": null},
+    {"n": 2, "text": "Bļodā sakul olas, pievieno nokāstu tunci un rikotu un kārtīgi samaisi.", "timer_min": null},
+    {"n": 3, "text": "Pievieno nedaudz sāls un piparu, citrona miziņu, sakapātus zaļumus, rupji sakapātus kaperus, rīvētu parmezānu un pusi rīvmaizes. Samīci viendabīgu masu.", "timer_min": null},
+    {"n": 4, "text": "Cepamtrauka dibenu viegli apslaki ar olīveļļu.", "timer_min": null},
+    {"n": 5, "text": "Ar divām karotēm veido vidēja izmēra bumbiņas, apviļā tās atlikušajā rīvmaizē un sakārto traukā.", "timer_min": null},
+    {"n": 6, "text": "Cep, līdz bumbiņas ir zeltainas un stingras.", "timer_min": 25},
+    {"n": 7, "text": "Pirms pasniegšanas apslaki ar citrona sulu. Pasniedz siltas vai aukstas ar zaļajiem salātiem.", "timer_min": null}
+  ],
+  "photo_query": "tuna ricotta balls",
+  "source": {"title": "Cookbook:Tuna Melt Fishcakes",
+             "url": "https://en.wikibooks.org/wiki/Cookbook:Tuna_Melt_Fishcakes",
+             "revid": 4525570, "license": "CC BY-SA 4.0"},
+  "changes": "Tulkota latviski; oriģinālā sastāvdaļās minētie kaperi, kas pagatavošanā bija aizmirsti, iemaisīti masā; precizēts sāls un eļļas daudzums."
+}

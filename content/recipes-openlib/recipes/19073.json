@@ -1,0 +1,106 @@
+{
+  "pageid": 19073,
+  "title": "Sviesta rīsi ar vermišelēm un burkāniem (pilafs)",
+  "summary": "Sviestā apcepti rīsi ar zeltainām vermišelēm, sīpolu un burkāniem, vārīti buljonā — irdena piedeva gaļai vai zivij.",
+  "category": "side",
+  "servings": 8,
+  "time_active_min": 20,
+  "time_total_min": 60,
+  "kcal": 320,
+  "protein_g": 6,
+  "carbs_g": 50,
+  "fat_g": 9,
+  "tags": [
+    "cheap",
+    "comfort",
+    "one_pan"
+  ],
+  "est_cost_eur": 4.5,
+  "ingredients": [
+    {
+      "name": "Sviests",
+      "qty": "85 g",
+      "category": "dairy"
+    },
+    {
+      "name": "Vermišeles vai orzo makaroni",
+      "qty": "90 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Garengraudu rīsi",
+      "qty": "400 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Vistas buljons",
+      "qty": "900 ml",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Sīpols",
+      "qty": "1 liels",
+      "category": "produce"
+    },
+    {
+      "name": "Burkāni",
+      "qty": "2 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Ķiploks",
+      "qty": "4 daiviņas",
+      "category": "produce"
+    },
+    {
+      "name": "Sāls",
+      "qty": "¼ tēj.k.",
+      "category": "condiments"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Sīpolu smalki sakapā, burkānus sagriež mazos kubiņos, ķiplokus sasmalcina. Vermišeles salauž īsos gabaliņos. Buljonu uzvāra.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Biezsienu katlā uz vidējas uguns izkausē sviestu, pievieno sīpolu, burkānus un ķiplokus un viegli sautē, līdz mīksti, bet neapbrūnējuši.",
+      "timer_min": 5
+    },
+    {
+      "n": 3,
+      "text": "Pieber vermišeles un, nepārtraukti maisot, cep, līdz tās kļūst zeltaini brūnas.",
+      "timer_min": 3
+    },
+    {
+      "n": 4,
+      "text": "Pieber rīsus, apmaisa, lai visi graudi pārklājas ar sviestu, un pacep vēl 1–2 minūtes.",
+      "timer_min": 2
+    },
+    {
+      "n": 5,
+      "text": "Ielej verdošo buljonu, pievieno sāli un apmaisa.",
+      "timer_min": null
+    },
+    {
+      "n": 6,
+      "text": "Samazina uguni līdz lēnai vārīšanās, uzliek vāku un vāra, līdz šķidrums uzsūcies. Vāku pa vidu necel.",
+      "timer_min": 25
+    },
+    {
+      "n": 7,
+      "text": "Noņem no uguns, rīsus saudzīgi uzirdina ar dakšiņu, atkal uzliek vāku un ļauj nostāvēties pirms pasniegšanas.",
+      "timer_min": 15
+    }
+  ],
+  "photo_query": "rice pilaf vermicelli",
+  "source": {
+    "title": "Cookbook:Rice Pilaf",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Rice_Pilaf",
+    "revid": 4494435,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, pārrēķināta metriskajās mērvienībās; buljona daudzums nedaudz samazināts irdenākiem rīsiem, dārzeņi un vermišeles apvienotas vienā receptē."
+}

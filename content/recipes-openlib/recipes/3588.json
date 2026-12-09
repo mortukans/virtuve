@@ -1,0 +1,40 @@
+{
+  "pageid": 3588,
+  "title": "Bazilika pesto ar spageti",
+  "summary": "Paštaisīts Dženovas pesto no svaiga bazilika, ķiploka, priežu riekstiem un pekorino, samaisīts ar karstu pastu.",
+  "category": "pasta",
+  "servings": 6,
+  "time_active_min": 25,
+  "time_total_min": 30,
+  "kcal": 585,
+  "protein_g": 13,
+  "carbs_g": 61,
+  "fat_g": 32,
+  "tags": ["vegetarian", "fast", "make_ahead"],
+  "est_cost_eur": 12,
+  "ingredients": [
+    {"name": "Svaigs baziliks", "qty": "100 g", "category": "produce"},
+    {"name": "Olīveļļa (extra virgin)", "qty": "150 ml", "category": "condiments"},
+    {"name": "Pekorino vai parmezāns", "qty": "35 g + pasniegšanai", "category": "dairy"},
+    {"name": "Priežu rieksti (vai saulespuķu sēklas, valrieksti)", "qty": "35 g", "category": "snacks"},
+    {"name": "Ķiploki", "qty": "4 daivas", "category": "produce"},
+    {"name": "Spageti vai lingvīni", "qty": "500 g", "category": "pantry_dry"},
+    {"name": "Sāls", "qty": "pēc garšas", "category": "condiments"},
+    {"name": "Melnie pipari", "qty": "pēc garšas", "category": "condiments"}
+  ],
+  "steps": [
+    {"n": 1, "text": "Lielā katlā uzliec vārīties sālītu ūdeni pastai.", "timer_min": null},
+    {"n": 2, "text": "Priežu riekstus grauzdē sausā pannā uz vidējas uguns, bieži maisot, līdz tie zeltaini. Pārber šķīvī.", "timer_min": 4},
+    {"n": 3, "text": "Tajā pašā pannā uzkarsē 2 ēd.k. olīveļļas un saspiestos ķiplokus sautē, līdz tie mīksti, bet nav brūni.", "timer_min": 3},
+    {"n": 4, "text": "Bazilika lapas noplūc, nomazgā un rūpīgi nosusini.", "timer_min": null},
+    {"n": 5, "text": "Piestā vai blenderī sasmalcini baziliku, ķiplokus, riekstus un rīvētu sieru, pamazām pielejot atlikušo eļļu, līdz izveidojas gluda pasta. Pievieno sāli un piparus.", "timer_min": null},
+    {"n": 6, "text": "Pastu vāri verdošajā ūdenī al dente.", "timer_min": 10},
+    {"n": 7, "text": "Pastu nokāš, paturot ~100 ml vārīšanas ūdens. Bļodā (ne uz uguns) samaisi pastu ar pesto, pielejot ūdeni, līdz mērce krēmīga.", "timer_min": null},
+    {"n": 8, "text": "Pasniedz uzreiz ar papildu sieru. Ja pesto gatavo uz priekšu, glabā to burkā zem plānas eļļas kārtas ledusskapī līdz nedēļai.", "timer_min": null}
+  ],
+  "photo_query": "pesto pasta",
+  "source": {"title": "Cookbook:Pesto I",
+             "url": "https://en.wikibooks.org/wiki/Cookbook:Pesto_I",
+             "revid": 4518820, "license": "CC BY-SA 4.0"},
+  "changes": "Tulkota latviski; pesto papildināts ar pastu, lai tas būtu pilnvērtīgas vakariņas; rieksti grauzdēti pannā, nevis cepeškrāsnī; eļļas daudzums noteikts 150 ml; dārgos priežu riekstus var aizstāt ar saulespuķu sēklām vai valriekstiem."
+}

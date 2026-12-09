@@ -1,0 +1,107 @@
+{
+  "pageid": 205352,
+  "title": "Itāļu vistas rullīši ar sieru tomātu mērcē",
+  "summary": "Plāni izklapētas vistas filejas, pildītas ar rikotu, krēmsieru un mocarellu, ceptas tomātu mērcē zem kūstoša siera.",
+  "category": "chicken",
+  "servings": 4,
+  "time_active_min": 20,
+  "time_total_min": 45,
+  "kcal": 315,
+  "protein_g": 37,
+  "carbs_g": 7,
+  "fat_g": 15,
+  "tags": [
+    "high_protein",
+    "oven",
+    "gluten_free",
+    "kids"
+  ],
+  "est_cost_eur": 8.8,
+  "ingredients": [
+    {
+      "name": "Vistas krūtiņas fileja",
+      "qty": "2 lielas (~500 g)",
+      "category": "meat"
+    },
+    {
+      "name": "Rikota",
+      "qty": "60 g",
+      "category": "dairy"
+    },
+    {
+      "name": "Krēmsiers",
+      "qty": "60 g",
+      "category": "dairy"
+    },
+    {
+      "name": "Mocarella (rīvēta)",
+      "qty": "100 g",
+      "category": "dairy"
+    },
+    {
+      "name": "Sāls",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    },
+    {
+      "name": "Melnie pipari (svaigi malti)",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    },
+    {
+      "name": "Tomātu mērce makaroniem",
+      "qty": "250 ml",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Olīveļļa",
+      "qty": "1 tēj.k.",
+      "category": "condiments"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Uzkarsē cepeškrāsni līdz 220 °C. Sajauc rikotu, krēmsieru un pusi mocarellas.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Katru fileju pārgriez uz pusēm, liec starp divām pārtikas plēves loksnēm un izklapē līdz apmēram 6 mm biezumam.",
+      "timer_min": null
+    },
+    {
+      "n": 3,
+      "text": "Vienu gaļas pusi bagātīgi apber ar sāli un pipariem, otru pārsmērē ar siera masu un sarullē.",
+      "timer_min": null
+    },
+    {
+      "n": 4,
+      "text": "Rullīšus ar šuvi uz leju saliec ieeļļotā cepamtraukā un pārlej ar tomātu mērci.",
+      "timer_min": null
+    },
+    {
+      "n": 5,
+      "text": "Cep, līdz vista iekšpusē sasniedz 74 °C.",
+      "timer_min": 20
+    },
+    {
+      "n": 6,
+      "text": "Pārkaisa ar atlikušo mocarellu un liec zem cepeškrāsns grila, līdz siers izkusis.",
+      "timer_min": 4
+    },
+    {
+      "n": 7,
+      "text": "Pasniedz siltu ar makaroniem, rīsiem vai zaļajiem salātiem.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "stuffed chicken rolls",
+  "source": {
+    "title": "Cookbook:Italian Chicken Rolls",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Italian_Chicken_Rolls",
+    "revid": 4605270,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, °F un collas pārrēķinātas metriskajās mērvienībās; atsevišķās itāļu tomātu mērces receptes vietā gatava tomātu mērce makaroniem."
+}

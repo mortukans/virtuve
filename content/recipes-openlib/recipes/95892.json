@@ -1,0 +1,196 @@
+{
+  "pageid": 95892,
+  "title": "Grieķu musaka",
+  "summary": "Cepti baklažāni kārtām ar kanēli smaržojošu maltās gaļas mērci un siera bešamelu — sātīgs krāsns ēdiens nedēļas nogalei.",
+  "category": "beef",
+  "servings": 8,
+  "time_active_min": 60,
+  "time_total_min": 150,
+  "kcal": 600,
+  "protein_g": 33,
+  "carbs_g": 18,
+  "fat_g": 43,
+  "tags": [
+    "oven",
+    "comfort",
+    "make_ahead"
+  ],
+  "est_cost_eur": 27.0,
+  "ingredients": [
+    {
+      "name": "Baklažāni",
+      "qty": "3 gab. (~900 g)",
+      "category": "produce"
+    },
+    {
+      "name": "Sāls",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    },
+    {
+      "name": "Olīveļļa",
+      "qty": "120 ml",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Sīpols",
+      "qty": "1 liels",
+      "category": "produce"
+    },
+    {
+      "name": "Ķiploki",
+      "qty": "6 daiviņas",
+      "category": "produce"
+    },
+    {
+      "name": "Liellopa maltā gaļa (vai jēra)",
+      "qty": "1 kg",
+      "category": "meat"
+    },
+    {
+      "name": "Tomāti savā sulā, kubiņos",
+      "qty": "800 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Sausais sarkanvīns",
+      "qty": "250 ml",
+      "category": "drinks"
+    },
+    {
+      "name": "Pētersīļi",
+      "qty": "2 ēd.k. kapāti",
+      "category": "produce"
+    },
+    {
+      "name": "Baziliks (pēc vēlēšanās)",
+      "qty": "2 ēd.k. kapāts",
+      "category": "produce"
+    },
+    {
+      "name": "Lauru lapas",
+      "qty": "2 gab.",
+      "category": "condiments"
+    },
+    {
+      "name": "Cukurs",
+      "qty": "1 tēj.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Kanēļa standziņa",
+      "qty": "1 gab.",
+      "category": "condiments"
+    },
+    {
+      "name": "Malts kanēlis",
+      "qty": "šķipsna",
+      "category": "condiments"
+    },
+    {
+      "name": "Melnie pipari",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    },
+    {
+      "name": "Tomātu pasta",
+      "qty": "2 ēd.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Sviests",
+      "qty": "45 g",
+      "category": "dairy"
+    },
+    {
+      "name": "Kviešu milti",
+      "qty": "4 ēd.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Piens",
+      "qty": "500 ml",
+      "category": "dairy"
+    },
+    {
+      "name": "Muskatrieksts",
+      "qty": "šķipsna",
+      "category": "condiments"
+    },
+    {
+      "name": "Parmezāns",
+      "qty": "50 g",
+      "category": "dairy"
+    },
+    {
+      "name": "Edamas siers",
+      "qty": "100 g + pārkaisīšanai",
+      "category": "dairy"
+    },
+    {
+      "name": "Olas",
+      "qty": "1 gab.",
+      "category": "dairy"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Baklažānus sagriez 5 mm ripās, izklāj un bagātīgi pārkaisi ar sāli. Atstāj vismaz uz stundu, lai izvelk rūgtumu.",
+      "timer_min": 60
+    },
+    {
+      "n": 2,
+      "text": "Katlā uzkarsē 3 ēd.k. olīveļļas un apcep sasmalcināto sīpolu un ķiplokus, līdz sīpols sāk mainīt krāsu.",
+      "timer_min": 5
+    },
+    {
+      "n": 3,
+      "text": "Pievieno malto gaļu un apcep, līdz brūna. Ieliec lauru lapas un kanēļa standziņu un maisot cep, līdz gaļas šķidrums iztvaikojis.",
+      "timer_min": 12
+    },
+    {
+      "n": 4,
+      "text": "Pievieno tomātus, tomātu pastu, pētersīļus, baziliku, cukuru un piparus. Vāri 15 minūtes, laiku pa laikam apmaisot.",
+      "timer_min": 15
+    },
+    {
+      "n": 5,
+      "text": "Pielej vīnu un sautē, līdz mērce ir ļoti bieza un šķidruma gandrīz nav. Izņem lauru lapas un kanēli, atdzesē.",
+      "timer_min": 20
+    },
+    {
+      "n": 6,
+      "text": "Bešamelam izkausē sviestu uz lēnas uguns, iemaisi miltus un maisot karsē 3 minūtes. Pielej pienu, uzvāri un maisot vāri 1 minūti. Noņem no uguns, iemaisi parmezānu, sarīvēto Edamas sieru, muskatriekstu, kanēli un piparus; atdzesē.",
+      "timer_min": 5
+    },
+    {
+      "n": 7,
+      "text": "Baklažānus noskalo, nosusini ar papīra dvieli un partijās apcep olīveļļā abās pusēs, līdz tie mīksti un ieguvuši krāsu.",
+      "timer_min": 15
+    },
+    {
+      "n": 8,
+      "text": "Uzkarsē cepeškrāsni līdz 200 °C. Cepamajā traukā kārto baklažānus un gaļas mērci kārtām, līdz 3 cm no trauka malas.",
+      "timer_min": null
+    },
+    {
+      "n": 9,
+      "text": "Atdzisušajā siera mērcē iemaisi olu, pārklāj ar to virsējo kārtu, pārkaisi ar sieru un cep 45 minūtes.",
+      "timer_min": 45
+    },
+    {
+      "n": 10,
+      "text": "Ļauj musakai 10 minūtes nostāvēties, tad griez porcijās. Pasniedz ar grieķu salātiem un maizi.",
+      "timer_min": 10
+    }
+  ],
+  "photo_query": "moussaka",
+  "source": {
+    "title": "Cookbook:Greek Moussaka",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Greek_Moussaka",
+    "revid": 4522774,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, mērvienības metriskās; viens baklažāns aizstāts ar trim, lai pietiktu 1 kg gaļas; 'siera' vietā norādīts Edamas siers un konkrēti daudzumi."
+}

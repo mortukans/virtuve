@@ -1,0 +1,126 @@
+{
+  "pageid": 108065,
+  "title": "Rizoto Milānas gaumē ar safrānu",
+  "summary": "Zeltains, krēmīgs safrāna rizoto ar sviestu un parmezānu — klasisks itāļu ēdiens, kas pagatavojams ap 45 minūtēs.",
+  "category": "vegetarian",
+  "servings": 4,
+  "time_active_min": 40,
+  "time_total_min": 45,
+  "kcal": 530,
+  "protein_g": 9,
+  "carbs_g": 61,
+  "fat_g": 23,
+  "tags": [
+    "vegetarian",
+    "comfort",
+    "gluten_free"
+  ],
+  "est_cost_eur": 10.5,
+  "ingredients": [
+    {
+      "name": "Safrāns",
+      "qty": "0,2 g",
+      "category": "condiments"
+    },
+    {
+      "name": "Dārzeņu buljons",
+      "qty": "1 l",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Sviests",
+      "qty": "100 g",
+      "category": "dairy"
+    },
+    {
+      "name": "Sīpols",
+      "qty": "1 gab. (liels)",
+      "category": "produce"
+    },
+    {
+      "name": "Rizoto rīsi (arborio)",
+      "qty": "300 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Sausais baltvīns",
+      "qty": "120 ml",
+      "category": "drinks"
+    },
+    {
+      "name": "Sāls",
+      "qty": "½ tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Melnie pipari (malti)",
+      "qty": "šķipsna",
+      "category": "condiments"
+    },
+    {
+      "name": "Parmezāns",
+      "qty": "40 g",
+      "category": "dairy"
+    },
+    {
+      "name": "Pētersīļi",
+      "qty": "dažas vārpstiņas",
+      "category": "produce"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Safrāna pavedienus piestā saberž pulverī un ieber krūzē.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Buljonu uzvāra katliņā, tad samazina uguni, lai tas paliek karsts. 120 ml karstā buljona ielej safrāna krūzē un samaisa.",
+      "timer_min": null
+    },
+    {
+      "n": 3,
+      "text": "Biezsienu pannā vai katlā uz vidējas uguns izkausē 85 g sviesta, pievieno sakapātu sīpolu un maisot sautē, līdz tas mīksts.",
+      "timer_min": 5
+    },
+    {
+      "n": 4,
+      "text": "Pievieno rīsus un maisot karsē.",
+      "timer_min": 2
+    },
+    {
+      "n": 5,
+      "text": "Pielej vīnu, pievieno sāli un piparus un bez vāka maisot vāra, līdz vīns iztvaikojis.",
+      "timer_min": 4
+    },
+    {
+      "n": 6,
+      "text": "Pielej vienu kausiņu (ap 120 ml) karstā buljona, samazina uguni un maisot ļauj tam iesūkties. Atkārto vēl 3 reizes.",
+      "timer_min": null
+    },
+    {
+      "n": 7,
+      "text": "Pielej safrāna buljonu, tad pa kausiņam atlikušo buljonu, līdz rīsi ir mīksti, bet ar kodienu, un rizoto krēmīgs (kopā ap 20 min no pirmā buljona; viss buljons var nebūt vajadzīgs).",
+      "timer_min": 12
+    },
+    {
+      "n": 8,
+      "text": "Noņem no uguns un iemaisa atlikušos 15 g sviesta un rīvētu parmezānu.",
+      "timer_min": null
+    },
+    {
+      "n": 9,
+      "text": "Pārkaisa sakapātus pētersīļus un pasniedz nekavējoties.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "risotto alla milanese",
+  "source": {
+    "title": "Cookbook:Risotto alla Milanese",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Risotto_alla_Milanese",
+    "revid": 4517968,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, pārrēķināta metriskajās mērvienībās un °C; vistas buljons aizstāts ar dārzeņu buljonu (oriģināls to atļauj), lai ēdiens būtu veģetārs; margarīna variants izlaists, tomātu dekors nav iekļauts."
+}

@@ -1,0 +1,113 @@
+{
+  "pageid": 259473,
+  "title": "Ceptā sviesta ķirbja zupa",
+  "summary": "Krāsnī cepts sviesta ķirbis un sīpoli, sablendēti samtainā zupā ar ķiplokiem, šeriju un muskatriekstu.",
+  "category": "vegetarian",
+  "servings": 4,
+  "time_active_min": 20,
+  "time_total_min": 90,
+  "kcal": 235,
+  "protein_g": 4,
+  "carbs_g": 37,
+  "fat_g": 8,
+  "tags": [
+    "vegetarian",
+    "vegan",
+    "soup",
+    "healthy",
+    "oven"
+  ],
+  "est_cost_eur": 5.0,
+  "ingredients": [
+    {
+      "name": "Sviesta ķirbis (butternut)",
+      "qty": "1 gab. (~1,2 kg)",
+      "category": "produce"
+    },
+    {
+      "name": "Sīpoli",
+      "qty": "2 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Olīveļļa",
+      "qty": "2 ēd.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Ķiploki",
+      "qty": "2 daiviņas",
+      "category": "produce"
+    },
+    {
+      "name": "Dārzeņu buljons",
+      "qty": "1 l",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Saldais šerijs vai portvīns",
+      "qty": "60 ml",
+      "category": "drinks"
+    },
+    {
+      "name": "Muskatrieksts (malts)",
+      "qty": "½ tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Sāls",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    },
+    {
+      "name": "Melnie pipari (malti)",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Uzkarsē cepeškrāsni līdz 200 °C.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Ķirbi pārgriež gareniski uz pusēm un izņem sēklas. Sīpolus nomizo un pārgriež uz pusēm.",
+      "timer_min": null
+    },
+    {
+      "n": 3,
+      "text": "Ķirbi un sīpolus ieziež ar olīveļļu, liek uz pannas ar griezuma pusi uz augšu un cep bez pārsega, līdz ķirbis ir pilnīgi mīksts.",
+      "timer_min": 60
+    },
+    {
+      "n": 4,
+      "text": "Ļauj nedaudz atdzist.",
+      "timer_min": 10
+    },
+    {
+      "n": 5,
+      "text": "Ķirbja mīkstumu ar karoti izkasa blenderī, pievieno sīpolus un 250–500 ml buljona un sablendē gludu.",
+      "timer_min": null
+    },
+    {
+      "n": 6,
+      "text": "Pārlej katlā, pievieno sasmalcinātus ķiplokus, šeriju un muskatriekstu un maisot karsē uz vidējas uguns.",
+      "timer_min": 3
+    },
+    {
+      "n": 7,
+      "text": "Pielej atlikušo buljonu, uzkarsē un pievieno sāli un piparus pēc garšas.",
+      "timer_min": 5
+    }
+  ],
+  "photo_query": "butternut squash soup",
+  "source": {
+    "title": "Cookbook:Butternut Squash Soup",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Butternut_Squash_Soup",
+    "revid": 4520338,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, pārrēķināta metriskajās mērvienībās un °C; vistas vai dārzeņu buljona variantā izvēlēts dārzeņu buljons, muskatrieksta daudzums samazināts uz pusi, šerijam pieļauta aizstāšana ar portvīnu."
+}

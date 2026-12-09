@@ -1,0 +1,113 @@
+{
+  "pageid": 414032,
+  "title": "Mannas putra ar citrona miziņu un vaniļu",
+  "summary": "Krēmīga mannas putra pienā ar citrona miziņu, kanēli un vaniļu, kurai gaisīgumu piešķir iecilāts olbaltums — ātrs, lēts deserts.",
+  "category": "dessert",
+  "servings": 4,
+  "time_active_min": 15,
+  "time_total_min": 20,
+  "kcal": 425,
+  "protein_g": 13,
+  "carbs_g": 62,
+  "fat_g": 14,
+  "tags": [
+    "fast",
+    "cheap",
+    "kids",
+    "comfort",
+    "vegetarian"
+  ],
+  "est_cost_eur": 3.0,
+  "ingredients": [
+    {
+      "name": "Piens",
+      "qty": "1 l",
+      "category": "dairy"
+    },
+    {
+      "name": "Sāls",
+      "qty": "šķipsna",
+      "category": "condiments"
+    },
+    {
+      "name": "Citrons (miziņai)",
+      "qty": "½ gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Malts kanēlis",
+      "qty": "šķipsna",
+      "category": "condiments"
+    },
+    {
+      "name": "Manna",
+      "qty": "125 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Cukurs",
+      "qty": "100 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Vaniļas cukurs",
+      "qty": "1 paciņa (10 g)",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Sviests",
+      "qty": "30 g",
+      "category": "dairy"
+    },
+    {
+      "name": "Olas",
+      "qty": "1 gab.",
+      "category": "dairy"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Lielā katlā liek pienu, sāli, citrona rīvētu miziņu un kanēli un uzvāra, uzmanot, lai piens nepārvārās.",
+      "timer_min": 6
+    },
+    {
+      "n": 2,
+      "text": "Plānā strūkliņā, nepārtraukti maisot, ieber mannu.",
+      "timer_min": null
+    },
+    {
+      "n": 3,
+      "text": "Uz mazas uguns, nemitīgi maisot, vāra, līdz putraimi uzbriest un putra sabiezē.",
+      "timer_min": 4
+    },
+    {
+      "n": 4,
+      "text": "Iemaisa cukuru, vaniļas cukuru un sviestu, tad noņem katlu no uguns.",
+      "timer_min": null
+    },
+    {
+      "n": 5,
+      "text": "Atdala olu. Dzeltenumu sakuļ un ātri iemaisa karstajā putrā.",
+      "timer_min": null
+    },
+    {
+      "n": 6,
+      "text": "Olbaltumu saputo mīkstās putās un saudzīgi iecilā vēl karstajā putrā.",
+      "timer_min": null
+    },
+    {
+      "n": 7,
+      "text": "Pasniedz siltu vai atdzesētu, pēc vēlēšanās ar ogām vai ievārījumu.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "semolina pudding",
+  "source": {
+    "title": "Cookbook:Semolina Pudding",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Semolina_Pudding",
+    "revid": 4587444,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski; mīksto kviešu mannas putraimi aizstāti ar parasto mannu, no tauku variantiem izvēlēts sviests, ola iestrādāta kā standarta solis."
+}

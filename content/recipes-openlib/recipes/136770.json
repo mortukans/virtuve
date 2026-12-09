@@ -1,0 +1,112 @@
+{
+  "pageid": 136770,
+  "title": "Heks zaļumu un rīvmaizes panējumā",
+  "summary": "Balta zivs kraukšķīgā rīvmaizes, pētersīļu, diļļu un priežu riekstu garozā, cepta krāsnī — vienkāršas un vieglas vakariņas.",
+  "category": "fish",
+  "servings": 2,
+  "time_active_min": 10,
+  "time_total_min": 30,
+  "kcal": 560,
+  "protein_g": 41,
+  "carbs_g": 39,
+  "fat_g": 27,
+  "tags": [
+    "fast",
+    "healthy",
+    "oven",
+    "high_protein"
+  ],
+  "est_cost_eur": 10.0,
+  "ingredients": [
+    {
+      "name": "Rīvmaize",
+      "qty": "60 g",
+      "category": "bakery"
+    },
+    {
+      "name": "Pētersīļi un dilles",
+      "qty": "1 saišķis (~25 g)",
+      "category": "produce"
+    },
+    {
+      "name": "Priežu rieksti",
+      "qty": "1 ēd.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Olīveļļa",
+      "qty": "2 ēd.k. + nedaudz pārliešanai",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Sāls",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    },
+    {
+      "name": "Melnie pipari",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    },
+    {
+      "name": "Heka fileja (vai menca)",
+      "qty": "2 gab. (~360 g)",
+      "category": "fish"
+    },
+    {
+      "name": "Olas",
+      "qty": "1 gab.",
+      "category": "dairy"
+    },
+    {
+      "name": "Citrons",
+      "qty": "½ gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Salātu lapu maisījums",
+      "qty": "100 g",
+      "category": "produce"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Uzkarsē cepeškrāsni līdz 180 °C.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Virtuves kombainā sasmalcini rīvmaizi, zaļumus, priežu riekstus, sāli un piparus, beigās pielej eļļu — masai jābūt viegli mitrai.",
+      "timer_min": null
+    },
+    {
+      "n": 3,
+      "text": "Katru fileju iemērc sakultā olā un tad vienmērīgi apviļā rīvmaizes maisījumā.",
+      "timer_min": null
+    },
+    {
+      "n": 4,
+      "text": "Fileju liec cepamā traukā un virsū pārlej nedaudz eļļas.",
+      "timer_min": null
+    },
+    {
+      "n": 5,
+      "text": "Cep 20 minūtes, līdz panējums brūns.",
+      "timer_min": 20
+    },
+    {
+      "n": 6,
+      "text": "Pārslaki ar citrona sulu un pasniedz ar pārlietiem salātiem.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "breaded hake fillet",
+  "source": {
+    "title": "Cookbook:Hake in Herby Breadcrumbs",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Hake_in_Herby_Breadcrumbs",
+    "revid": 4513512,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, mērvienības metriskās; 'gas mark 4' pārrēķināts uz 180 °C; zaļumos estragona vietā dilles; pievienoti salāti pasniegšanai."
+}

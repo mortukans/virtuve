@@ -1,0 +1,103 @@
+{
+  "pageid": 164154,
+  "title": "Īru sodas maize ar pilngraudu miltiem",
+  "summary": "Bezrauga maize no pilngraudu un kviešu miltiem ar paniņām un sodu — samaisa dažās minūtēs, cep stundu.",
+  "category": "breakfast",
+  "servings": 12,
+  "time_active_min": 10,
+  "time_total_min": 95,
+  "kcal": 160,
+  "protein_g": 6,
+  "carbs_g": 32,
+  "fat_g": 1,
+  "tags": [
+    "cheap",
+    "vegetarian",
+    "oven",
+    "make_ahead",
+    "healthy"
+  ],
+  "est_cost_eur": 2.0,
+  "ingredients": [
+    {
+      "name": "Pilngraudu kviešu milti",
+      "qty": "240 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Kviešu milti",
+      "qty": "250 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Dzeramā soda",
+      "qty": "1 tēj.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Sāls",
+      "qty": "1 tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Paniņas vai kefīrs",
+      "qty": "480 ml",
+      "category": "dairy"
+    },
+    {
+      "name": "Eļļa formas ieziešanai",
+      "qty": "1 tēj.k.",
+      "category": "pantry_dry"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Uzsilda cepeškrāsni līdz 165 °C. Apmēram 23 × 13 cm maizes formu ieziež ar eļļu un viegli apkaisa ar miltiem.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Lielā bļodā sajauc abus miltus, sodu un sāli un vidū izveido iedobi.",
+      "timer_min": null
+    },
+    {
+      "n": 3,
+      "text": "Iedobē ielej paniņas un samaisa tikai tik, lai milti samitrinās — pārāk ilga jaukšana padara maizi cietu.",
+      "timer_min": null
+    },
+    {
+      "n": 4,
+      "text": "Mīklu saudzīgi ievieto formā un izlīdzina.",
+      "timer_min": null
+    },
+    {
+      "n": 5,
+      "text": "Ar asu nazi virsu vismaz trīs reizes iegriež.",
+      "timer_min": null
+    },
+    {
+      "n": 6,
+      "text": "Cep, līdz maizē iesprausts koka irbulis iznāk tīrs.",
+      "timer_min": 68
+    },
+    {
+      "n": 7,
+      "text": "Izņem no formas un atdzesē uz restītes.",
+      "timer_min": 15
+    },
+    {
+      "n": 8,
+      "text": "Labākai garšai ietin dvielī vai folijā un ļauj nostāvēties dažas stundas vai pa nakti.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "irish soda bread wholemeal",
+  "source": {
+    "title": "Cookbook:Whole Wheat Irish Soda Bread",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Whole_Wheat_Irish_Soda_Bread",
+    "revid": 4512592,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, mērvienības metriskas; paniņu vietā der arī kefīrs, ieteiktais cepšanas aerosols aizstāts ar eļļu un miltiem."
+}

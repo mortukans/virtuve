@@ -1,0 +1,92 @@
+{
+  "pageid": 144311,
+  "title": "Krēmīgi spināti zviedru gaumē",
+  "summary": "Zviedru stuvad spenat — spināti, sautēti saldajā krējumā ar muskatriekstu; klasiska piedeva vārītiem kartupeļiem, zivij vai desiņām.",
+  "category": "side",
+  "servings": 4,
+  "time_active_min": 10,
+  "time_total_min": 15,
+  "kcal": 110,
+  "protein_g": 4,
+  "carbs_g": 5,
+  "fat_g": 9,
+  "tags": [
+    "fast",
+    "light",
+    "vegetarian",
+    "gluten_free"
+  ],
+  "est_cost_eur": 4.0,
+  "ingredients": [
+    {
+      "name": "Spināti (svaigi vai saldēti)",
+      "qty": "500 g",
+      "category": "produce"
+    },
+    {
+      "name": "Saldais krējums 33%",
+      "qty": "100 ml",
+      "category": "dairy"
+    },
+    {
+      "name": "Ķiploks",
+      "qty": "1 daiviņa",
+      "category": "produce"
+    },
+    {
+      "name": "Malts muskatrieksts",
+      "qty": "šķipsna",
+      "category": "condiments"
+    },
+    {
+      "name": "Sāls",
+      "qty": "½ tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Melnie pipari",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Svaigus spinātus rūpīgi nomazgā un nolasa rupjākos kātus. Saldētus spinātus atkausē pēc iepakojuma norādēm.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Katlā uzvāra 200 ml ūdens ar sāli, iebēr spinātus un vāra, līdz tie pilnībā saplakuši.",
+      "timer_min": 5
+    },
+    {
+      "n": 3,
+      "text": "Spinātus nokāš caurdurī, viegli izspiež ūdeni un ļauj minūti nožūt.",
+      "timer_min": 1
+    },
+    {
+      "n": 4,
+      "text": "Ja vēlas smalkāku konsistenci, spinātus uz dēlīša rupji sakapā.",
+      "timer_min": null
+    },
+    {
+      "n": 5,
+      "text": "Spinātus liek atpakaļ katlā, pievieno saldo krējumu, sasmalcinātu ķiploku un muskatriekstu un lēni sautē, līdz mērce nedaudz sabiezē.",
+      "timer_min": 3
+    },
+    {
+      "n": 6,
+      "text": "Pagaršo un pievieno sāli un piparus. Pasniedz uzreiz ar vārītiem kartupeļiem un zivi vai desiņām.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "creamed spinach",
+  "source": {
+    "title": "Cookbook:Creamed Spinach",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Creamed_Spinach",
+    "revid": 4524018,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, apvienota oriģināla pirmā variācija ar ieteikto ķiploku un muskatriekstu; saldā krējuma daudzums nedaudz palielināts krēmīgākai mērcei."
+}

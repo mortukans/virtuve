@@ -1,0 +1,118 @@
+{
+  "pageid": 236559,
+  "title": "Ābolu un pastinaku krēmzupa",
+  "summary": "Maigi salda pastinaku, burkānu un ābolu krēmzupa ar muskatriekstu un citronu — garšīga gan karsta, gan auksta.",
+  "category": "vegetarian",
+  "servings": 4,
+  "time_active_min": 15,
+  "time_total_min": 50,
+  "kcal": 220,
+  "protein_g": 2,
+  "carbs_g": 36,
+  "fat_g": 8,
+  "tags": [
+    "vegetarian",
+    "vegan",
+    "soup",
+    "cheap",
+    "healthy"
+  ],
+  "est_cost_eur": 3.5,
+  "ingredients": [
+    {
+      "name": "Sīpols",
+      "qty": "1 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Olīveļļa",
+      "qty": "2 ēd.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Āboli",
+      "qty": "2 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Burkāns",
+      "qty": "1 gab. (liels)",
+      "category": "produce"
+    },
+    {
+      "name": "Pastinaki",
+      "qty": "2 gab. (~400 g)",
+      "category": "produce"
+    },
+    {
+      "name": "Citrons",
+      "qty": "1 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Ūdens",
+      "qty": "1 l",
+      "category": "other"
+    },
+    {
+      "name": "Muskatrieksts (malts)",
+      "qty": "½ tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Dārzeņu buljona kubiņš",
+      "qty": "1 gab. (pēc izvēles)",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Sāls",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    },
+    {
+      "name": "Melnie pipari (malti)",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Sīpolu sakapā un katlā olīveļļā apcep, līdz tas zeltains.",
+      "timer_min": 8
+    },
+    {
+      "n": 2,
+      "text": "Ābolus nomizo un izņem serdes, burkānu un pastinakus nomizo; visu sagriež gabaliņos un liek katlā.",
+      "timer_min": null
+    },
+    {
+      "n": 3,
+      "text": "Pielej ūdeni, pievieno muskatriekstu, buljona kubiņu un citrona sulu un uzvāra.",
+      "timer_min": null
+    },
+    {
+      "n": 4,
+      "text": "Zem vāka lēni vāra, līdz burkāni un pastinaki ir pilnīgi mīksti.",
+      "timer_min": 30
+    },
+    {
+      "n": 5,
+      "text": "Zupu sablendē pavisam gludu, bez gabaliņiem.",
+      "timer_min": null
+    },
+    {
+      "n": 6,
+      "text": "Pievieno sāli un piparus pēc garšas un pasniedz karstu vai atdzesētu.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "parsnip soup",
+  "source": {
+    "title": "Cookbook:Apple Parsnip Soup",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Apple_Parsnip_Soup",
+    "revid": 4518340,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, pārrēķināta metriskajās mērvienībās un °C; pastinaku daudzums divkāršots, lai zupa nebūtu ūdeņaina, vārīšanas laiks saīsināts no 1 h uz 30 min, muskatrieksta daudzums samazināts, zupas maisījuma vietā buljona kubiņš."
+}

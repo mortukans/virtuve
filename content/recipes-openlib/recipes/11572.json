@@ -1,0 +1,132 @@
+{
+  "pageid": 11572,
+  "title": "Auzu pārslu cepumi ar rozīnēm un valriekstiem",
+  "summary": "Mīksti, košļājami auzu pārslu cepumi ar brūno cukuru, kanēli, rozīnēm un valriekstiem — apmēram 48 gabali vienā reizē.",
+  "category": "dessert",
+  "servings": 24,
+  "time_active_min": 20,
+  "time_total_min": 50,
+  "kcal": 200,
+  "protein_g": 3,
+  "carbs_g": 27,
+  "fat_g": 9,
+  "tags": [
+    "oven",
+    "kids",
+    "vegetarian",
+    "make_ahead"
+  ],
+  "est_cost_eur": 8.0,
+  "ingredients": [
+    {
+      "name": "Sviests",
+      "qty": "170 g",
+      "category": "dairy"
+    },
+    {
+      "name": "Brūnais cukurs",
+      "qty": "250 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Olas",
+      "qty": "1 gab.",
+      "category": "dairy"
+    },
+    {
+      "name": "Piens",
+      "qty": "80 ml",
+      "category": "dairy"
+    },
+    {
+      "name": "Vaniļas ekstrakts",
+      "qty": "1½ tēj.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Auzu pārslas",
+      "qty": "270 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Kviešu milti",
+      "qty": "125 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Dzeramā soda",
+      "qty": "½ tēj.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Sāls",
+      "qty": "½ tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Malts kanēlis",
+      "qty": "¼ tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Rozīnes",
+      "qty": "150 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Valrieksti",
+      "qty": "90 g",
+      "category": "snacks"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Uzsilda cepeškrāsni līdz 175 °C. Cepamo plāti viegli ieziež ar sviestu vai pārklāj ar cepampapīru.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Mīkstu sviestu, brūno cukuru, olu, pienu un vaniļu ar mikseri lielā ātrumā saputo viendabīgu.",
+      "timer_min": null
+    },
+    {
+      "n": 3,
+      "text": "Atsevišķā bļodā sajauc auzu pārslas, miltus, sodu, sāli un kanēli.",
+      "timer_min": null
+    },
+    {
+      "n": 4,
+      "text": "Sausās sastāvdaļas pievieno sviesta masai un samaisa tikai līdz viendabīgai mīklai.",
+      "timer_min": null
+    },
+    {
+      "n": 5,
+      "text": "Iemaisa rozīnes un sakapātus valriekstus.",
+      "timer_min": null
+    },
+    {
+      "n": 6,
+      "text": "Ar ēdamkaroti liek mīklas pikuces uz plāts apmēram 5 cm attālumā vienu no otras.",
+      "timer_min": null
+    },
+    {
+      "n": 7,
+      "text": "Cep, līdz cepumi viegli brūni. Atkārto ar atlikušo mīklu.",
+      "timer_min": 12
+    },
+    {
+      "n": 8,
+      "text": "Ļauj cepumiem uz plāts nedaudz sacietēt, tad pārliek uz restītes atdzist.",
+      "timer_min": 5
+    }
+  ],
+  "photo_query": "oatmeal raisin cookies",
+  "source": {
+    "title": "Cookbook:Oatmeal Raisin Cookies",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Oatmeal_Raisin_Cookies",
+    "revid": 4523264,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, tasītes pārrēķinātas gramos un temperatūra °C; no tauku variantiem izvēlēts sviests."
+}

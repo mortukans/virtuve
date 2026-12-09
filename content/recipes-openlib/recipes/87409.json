@@ -1,0 +1,42 @@
+{
+  "pageid": 87409,
+  "title": "Pildīti cukini ar spinātiem un sēnēm",
+  "summary": "Cukini laiviņas, pildītas ar spinātiem, šampinjoniem, sīpoliem un ķiplokiem, apkaisītas ar papriku un ceptas cepeškrāsnī.",
+  "category": "vegetarian",
+  "servings": 4,
+  "time_active_min": 25,
+  "time_total_min": 60,
+  "kcal": 245,
+  "protein_g": 11,
+  "carbs_g": 18,
+  "fat_g": 15,
+  "tags": ["vegetarian", "healthy", "light", "gluten_free", "oven"],
+  "est_cost_eur": 9,
+  "ingredients": [
+    {"name": "Cukini", "qty": "6 vidēji (~1,5 kg)", "category": "produce"},
+    {"name": "Olīveļļa", "qty": "3 ēd.k.", "category": "condiments"},
+    {"name": "Saldēti spināti (sasmalcināti)", "qty": "280 g", "category": "frozen"},
+    {"name": "Sīpoli", "qty": "2 gab.", "category": "produce"},
+    {"name": "Šampinjoni", "qty": "250 g", "category": "produce"},
+    {"name": "Olas", "qty": "2 gab.", "category": "dairy"},
+    {"name": "Ķiploki", "qty": "4 daivas", "category": "produce"},
+    {"name": "Saldā paprika (malta)", "qty": "1 tēj.k.", "category": "condiments"},
+    {"name": "Sāls", "qty": "pēc garšas", "category": "condiments"},
+    {"name": "Melnie pipari", "qty": "pēc garšas", "category": "condiments"}
+  ],
+  "steps": [
+    {"n": 1, "text": "Uzsildi cepeškrāsni līdz 180 °C. Spinātus atkausē un izspied, sīpolus, sēnes un ķiplokus smalki sakapā.", "timer_min": null},
+    {"n": 2, "text": "Cukini nogriez galus un vāri verdošā ūdenī zem vāka, tad nokāš.", "timer_min": 5},
+    {"n": 3, "text": "Pārgriez cukini gareniski uz pusēm un izkasi mīkstumu, atstājot ~7 mm biezas sieniņas. Mīkstumu sakapā.", "timer_min": null},
+    {"n": 4, "text": "Pannā uzkarsē olīveļļu un sautē cukini mīkstumu, spinātus, sīpolus un ķiplokus.", "timer_min": 5},
+    {"n": 5, "text": "Pievieno sēnes un sautē vēl.", "timer_min": 3},
+    {"n": 6, "text": "Noņem no uguns, iemaisi viegli sakultas olas, sāli un piparus un labi samaisi.", "timer_min": null},
+    {"n": 7, "text": "Ar karoti pildi cukini laiviņas, sakārto tās cepamtraukā un apkaisi ar papriku.", "timer_min": null},
+    {"n": 8, "text": "Cep, līdz pildījums sarecējis un cukini mīksti. Pasniedz ar rīsiem vai maizi.", "timer_min": 30}
+  ],
+  "photo_query": "stuffed zucchini",
+  "source": {"title": "Cookbook:Stuffed Zucchini",
+             "url": "https://en.wikibooks.org/wiki/Cookbook:Stuffed_Zucchini",
+             "revid": 4610530, "license": "CC BY-SA 4.0"},
+  "changes": "Tulkota latviski, pārrēķināta metriski; norādīts papriku daudzums; noteiktas četras porcijas kā viegls pamatēdiens."
+}

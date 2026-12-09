@@ -1,0 +1,111 @@
+{
+  "pageid": 207546,
+  "title": "Paprikas, pildītas ar gaļu un rīsiem",
+  "summary": "Paprikas ar maltās gaļas un rīsu pildījumu, sautētas tomātu mērcē — mājīgas vakariņas visai ģimenei.",
+  "category": "beef",
+  "servings": 4,
+  "time_active_min": 25,
+  "time_total_min": 60,
+  "kcal": 470,
+  "protein_g": 24,
+  "carbs_g": 33,
+  "fat_g": 27,
+  "tags": [
+    "comfort",
+    "kids",
+    "gluten_free"
+  ],
+  "est_cost_eur": 11.0,
+  "ingredients": [
+    {
+      "name": "Paprika",
+      "qty": "4 lielas",
+      "category": "produce"
+    },
+    {
+      "name": "Maltā gaļa (liellopa/cūkas)",
+      "qty": "500 g",
+      "category": "meat"
+    },
+    {
+      "name": "Tomātu passata",
+      "qty": "500 ml",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Rīsi",
+      "qty": "100 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Sīpols",
+      "qty": "1 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Saulespuķu eļļa",
+      "qty": "1 ēd.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Sāls",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    },
+    {
+      "name": "Melnie pipari",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Paprikas nomazgā. Ar asu nazi izgriez ap kātiņu apmēram 5 cm apli un to saglabā kā vāciņu; izņem sēklas un baltās starpsienas, noskalo.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Rīsus vāri 250 ml ūdens 15 minūtes, noliec malā.",
+      "timer_min": 15
+    },
+    {
+      "n": 3,
+      "text": "Pannā eļļā apcep sasmalcinātu sīpolu un malto gaļu, sadrupinot, līdz gaļa brūna. Nolej liekos taukus, pievieno sāli un piparus.",
+      "timer_min": 10
+    },
+    {
+      "n": 4,
+      "text": "Bļodā samaisi rīsus, gaļu un 1 ēd.k. passatas.",
+      "timer_min": null
+    },
+    {
+      "n": 5,
+      "text": "Ar karoti vai pirkstiem piepildi paprikas līdz augšai un uzliec vāciņus.",
+      "timer_min": null
+    },
+    {
+      "n": 6,
+      "text": "Paprikas saliec stāvus nelielā katlā, lai neapgāžas. Pielej atlikušo passatu, apkārt liec atlikušo pildījumu un pielej ūdeni, lai paprikas ir apsegtas 2/3 augstumā. Uzliec vāku.",
+      "timer_min": null
+    },
+    {
+      "n": 7,
+      "text": "Sautē uz vidējas uguns apmēram 25 minūtes, līdz paprikas mīkstas; uzmani, lai nepārvārās.",
+      "timer_min": 25
+    },
+    {
+      "n": 8,
+      "text": "Pasniedz paprikas ar mērci no katla.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "stuffed peppers",
+  "source": {
+    "title": "Cookbook:Meat and Rice-Stuffed Bell Peppers",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Meat_and_Rice-Stuffed_Bell_Peppers",
+    "revid": 4518716,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski; 3 paprikas aizstātas ar 4 lielām, lai pietiktu pildījuma; pievienots sīpols gaļai; konservētās tomātu mērces vietā tomātu passata."
+}

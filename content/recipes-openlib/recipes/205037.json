@@ -1,0 +1,107 @@
+{
+  "pageid": 205037,
+  "title": "Kāpostu salāti coleslaw ar sarkanajiem un Ķīnas kāpostiem",
+  "summary": "Kraukšķīgi divu kāpostu salāti ar majonēzes mērci, ābolu etiķi un grauzdētām garšvielām — lieliski pie vistas vai ribiņām.",
+  "category": "side",
+  "servings": 4,
+  "time_active_min": 15,
+  "time_total_min": 165,
+  "kcal": 230,
+  "protein_g": 2,
+  "carbs_g": 8,
+  "fat_g": 21,
+  "tags": [
+    "vegetarian",
+    "salad",
+    "gluten_free",
+    "make_ahead"
+  ],
+  "est_cost_eur": 3.3,
+  "ingredients": [
+    {
+      "name": "Ķīnas kāposti",
+      "qty": "250 g (¼ galviņas)",
+      "category": "produce"
+    },
+    {
+      "name": "Sarkanie kāposti",
+      "qty": "250 g (¼ galviņas)",
+      "category": "produce"
+    },
+    {
+      "name": "Rupjā sāls",
+      "qty": "2 ēd.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Majonēze",
+      "qty": "115 g",
+      "category": "condiments"
+    },
+    {
+      "name": "Ābolu etiķis",
+      "qty": "60 ml",
+      "category": "condiments"
+    },
+    {
+      "name": "Ķimenes",
+      "qty": "½ tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Kumīns (malts)",
+      "qty": "¼ tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Koriandrs (malts)",
+      "qty": "1 tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Sinepju pulveris",
+      "qty": "1 ēd.k.",
+      "category": "condiments"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Abus kāpostus smalki sagriež, sajauc ar rupjo sāli, liek caurdurī virs bļodas un atstāj istabas temperatūrā.",
+      "timer_min": 120
+    },
+    {
+      "n": 2,
+      "text": "Kāpostus noskalo ar aukstu ūdeni un labi nosusina (salātu centrifūgā vai dvielī).",
+      "timer_min": null
+    },
+    {
+      "n": 3,
+      "text": "Mazā katliņā sajauc etiķi, saberztas ķimenes, kumīnu, koriandru un sinepju pulveri (to var aizstāt ar 1 ēd.k. asajām sinepēm) un uzvāra.",
+      "timer_min": 1
+    },
+    {
+      "n": 4,
+      "text": "Ļauj mērcei nedaudz atdzist un iecilā majonēzi.",
+      "timer_min": null
+    },
+    {
+      "n": 5,
+      "text": "Iecilā kāpostus un atdzesē ledusskapī, līdz salāti ir auksti.",
+      "timer_min": 30
+    },
+    {
+      "n": 6,
+      "text": "Pasniedz aukstus pie ceptas vistas, ribiņām vai grilētas gaļas.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "coleslaw",
+  "source": {
+    "title": "Cookbook:Coleslaw II",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Coleslaw_II",
+    "revid": 4630333,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, pārrēķināta metriskajās mērvienībās un °C; selerijas sēklu vietā ķimenes, mērci uzvāra katliņā, nevis mikroviļņu krāsnī, košera sāls vietā rupjā sāls."
+}

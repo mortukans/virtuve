@@ -1,0 +1,131 @@
+{
+  "pageid": 180182,
+  "title": "Segedinas gulašs ar skābētiem kāpostiem",
+  "summary": "Ungāru-austriešu cūkgaļas gulašs ar papriku, skābētiem kāpostiem un skābo krējumu — garšas, kas latviešu virtuvei labi pazīstamas.",
+  "category": "pork",
+  "servings": 4,
+  "time_active_min": 30,
+  "time_total_min": 100,
+  "kcal": 600,
+  "protein_g": 28,
+  "carbs_g": 14,
+  "fat_g": 48,
+  "tags": [
+    "comfort",
+    "gluten_free",
+    "make_ahead"
+  ],
+  "est_cost_eur": 9.5,
+  "ingredients": [
+    {
+      "name": "Cūkgaļas speķa tauki",
+      "qty": "50 g",
+      "category": "meat"
+    },
+    {
+      "name": "Cūkgaļas plecs",
+      "qty": "600 g",
+      "category": "meat"
+    },
+    {
+      "name": "Sīpols",
+      "qty": "1 liels",
+      "category": "produce"
+    },
+    {
+      "name": "Tomātu pasta",
+      "qty": "2 ēd.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Saldā paprika (pulveris)",
+      "qty": "2 tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Liellopa buljons vai ūdens",
+      "qty": "600 ml",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Lauru lapas",
+      "qty": "2 gab.",
+      "category": "condiments"
+    },
+    {
+      "name": "Ķiploki",
+      "qty": "2 daiviņas",
+      "category": "produce"
+    },
+    {
+      "name": "Sāls",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    },
+    {
+      "name": "Melnie pipari",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    },
+    {
+      "name": "Skābēti kāposti",
+      "qty": "700 g",
+      "category": "produce"
+    },
+    {
+      "name": "Skābais krējums 20%",
+      "qty": "125 g",
+      "category": "dairy"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Katlā uzkarsē taukus, apcep kumosa lieluma gaļas kubiņus apmēram 3 minūtes un izņem uz šķīvja.",
+      "timer_min": 3
+    },
+    {
+      "n": 2,
+      "text": "Tajos pašos taukos cep smalki sakapātu sīpolu, līdz tas zeltaini brūns.",
+      "timer_min": 8
+    },
+    {
+      "n": 3,
+      "text": "Iemaisi tomātu pastu un papriku un uzreiz pielej nedaudz buljona, lai paprika nepiedeg.",
+      "timer_min": null
+    },
+    {
+      "n": 4,
+      "text": "Pievieno gaļu, lauru lapas un sasmalcinātus ķiplokus, pielej buljonu, lai gaļa apsegta; pievieno sāli un piparus.",
+      "timer_min": null
+    },
+    {
+      "n": 5,
+      "text": "Samazini uguni un sautē zem vāka 30 minūtes.",
+      "timer_min": 30
+    },
+    {
+      "n": 6,
+      "text": "Pievieno skābētos kāpostus (piekto daļu vari paturēt beigām vitamīniem) un sautē vēl 40 minūtes.",
+      "timer_min": 40
+    },
+    {
+      "n": 7,
+      "text": "Iemaisi atlikušos kāpostus un skābo krējumu, uzsildi, bet nevāri.",
+      "timer_min": null
+    },
+    {
+      "n": 8,
+      "text": "Pasniedz uz siltiem šķīvjiem ar vārītiem kartupeļiem.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "szegedin goulash",
+  "source": {
+    "title": "Cookbook:Szegedin Goulash",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Szegedin_Goulash",
+    "revid": 4512108,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski; speķa tauku daudzums samazināts no 100 g līdz 50 g, paprikas nedaudz vairāk; norādīts konkrēts buljona daudzums."
+}

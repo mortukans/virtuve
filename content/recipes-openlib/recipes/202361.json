@@ -1,0 +1,135 @@
+{
+  "pageid": 202361,
+  "title": "Gjūdons — japāņu liellopa gaļas bļoda ar rīsiem",
+  "summary": "Plānas liellopa gaļas šķēles un sīpols saldenā sojas un mirina mērcē uz rīsiem, ar mīkstu olu virsū.",
+  "category": "beef",
+  "servings": 2,
+  "time_active_min": 20,
+  "time_total_min": 30,
+  "kcal": 620,
+  "protein_g": 32,
+  "carbs_g": 75,
+  "fat_g": 21,
+  "tags": [
+    "fast",
+    "high_protein"
+  ],
+  "est_cost_eur": 9.0,
+  "ingredients": [
+    {
+      "name": "Olas",
+      "qty": "2 gab.",
+      "category": "dairy"
+    },
+    {
+      "name": "Liellopa gaļa plānās šķēlēs",
+      "qty": "200 g",
+      "category": "meat"
+    },
+    {
+      "name": "Sīpols",
+      "qty": "½ gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Sausais šerijs vai sake",
+      "qty": "1 ēd.k.",
+      "category": "drinks"
+    },
+    {
+      "name": "Cukurs",
+      "qty": "1 ēd.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Mirins",
+      "qty": "1 ēd.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Sojas mērce",
+      "qty": "2 ēd.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Dashi pulveris (vai ½ buljona kubiņa)",
+      "qty": "½ tēj.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Svaigs ingvers",
+      "qty": "5 g",
+      "category": "produce"
+    },
+    {
+      "name": "Rīsi",
+      "qty": "150 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Marinēts ingvers",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    },
+    {
+      "name": "Čili pārslas vai shichimi",
+      "qty": "šķipsna",
+      "category": "condiments"
+    },
+    {
+      "name": "Zaļie lociņi",
+      "qty": "2 stiebri",
+      "category": "produce"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Rīsus vāri pēc iepakojuma norādēm.",
+      "timer_min": 15
+    },
+    {
+      "n": 2,
+      "text": "Olas ieliec katliņā, pārlej ar verdošu ūdeni, lai apsegtas, uzliec vāku un atstāj 20 minūtes ārpus uguns. Uzmanīgi nomizo — iekšā tās paliek mīkstas.",
+      "timer_min": 20
+    },
+    {
+      "n": 3,
+      "text": "Gaļu uz 1 minūti iemet verdošā ūdenī un nokāš.",
+      "timer_min": 1
+    },
+    {
+      "n": 4,
+      "text": "Pannā sajauc šeriju, mirinu, sojas mērci un cukuru, maisot sakarsē uz vidējas uguns.",
+      "timer_min": null
+    },
+    {
+      "n": 5,
+      "text": "Pievieno gaļu un cep apmēram 2 minūtes; izņem gaļu, pirms mērce pilnībā iztvaikojusi.",
+      "timer_min": 2
+    },
+    {
+      "n": 6,
+      "text": "Mērcei pielej 100 ml ūdens, pievieno dashi, sarīvētu ingveru un daiviņās sagrieztu sīpolu. Uzliec vāku un vāri, līdz sīpols mīksts.",
+      "timer_min": 5
+    },
+    {
+      "n": 7,
+      "text": "Iemaisi gaļu atpakaļ mērcē.",
+      "timer_min": null
+    },
+    {
+      "n": 8,
+      "text": "Rīsus liec bļodās, virsū gaļu ar mērci, mīksto olu un marinēto ingveru; pārkaisi lociņus un čili pārslas.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "gyudon",
+  "source": {
+    "title": "Cookbook:Gyudon (Japanese Beef and Rice Bowl)",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Gyudon_(Japanese_Beef_and_Rice_Bowl)",
+    "revid": 4536308,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski; sake var aizstāt ar sauso šeriju, dashi — ar buljonu, shichimi — ar čili pārslām; pievienots rīsu daudzums divām porcijām."
+}

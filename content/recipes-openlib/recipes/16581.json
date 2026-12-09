@@ -1,0 +1,140 @@
+{
+  "pageid": 16581,
+  "title": "Cūkgaļas gjozas (japāņu pelmeņi)",
+  "summary": "Plānas pelmeņu loksnes ar sulīgu cūkgaļas un kāpostu pildījumu, apakšā kraukšķīgi apceptas un pēc tam tvaicētas.",
+  "category": "pork",
+  "servings": 4,
+  "time_active_min": 60,
+  "time_total_min": 75,
+  "kcal": 580,
+  "protein_g": 23,
+  "carbs_g": 66,
+  "fat_g": 26,
+  "tags": [
+    "kids",
+    "make_ahead"
+  ],
+  "est_cost_eur": 10.0,
+  "ingredients": [
+    {
+      "name": "Cūkgaļas maltā gaļa",
+      "qty": "300 g",
+      "category": "meat"
+    },
+    {
+      "name": "Ķīnas kāposti",
+      "qty": "150 g",
+      "category": "produce"
+    },
+    {
+      "name": "Sāls",
+      "qty": "½ tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Sinepes",
+      "qty": "2 tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Sojas mērce",
+      "qty": "1½ ēd.k. + mērcei",
+      "category": "condiments"
+    },
+    {
+      "name": "Zaļie lociņi",
+      "qty": "2 ēd.k. sakapāti",
+      "category": "produce"
+    },
+    {
+      "name": "Sarkanā paprika",
+      "qty": "2 ēd.k. smalki sakapāta",
+      "category": "produce"
+    },
+    {
+      "name": "Čili pipars (pēc vēlēšanās)",
+      "qty": "½ gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Gjozu vai vontonu loksnes",
+      "qty": "~50 gab.",
+      "category": "frozen"
+    },
+    {
+      "name": "Saulespuķu eļļa",
+      "qty": "2 ēd.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Vistas buljons vai ūdens",
+      "qty": "~250 ml",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Rīsu etiķis",
+      "qty": "2 ēd.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Svaigs ingvers",
+      "qty": "1 cm",
+      "category": "produce"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Kāpostus smalki sakapā, sajauc ar sāli un pēc 10 minūtēm izspied šķidrumu.",
+      "timer_min": 10
+    },
+    {
+      "n": 2,
+      "text": "Bļodā ar tīrām rokām samīci gaļu, sinepes, sojas mērci, lociņus, papriku, čili un kāpostus, kamēr masa kļūst lipīga.",
+      "timer_min": null
+    },
+    {
+      "n": 3,
+      "text": "Loksnes pārklāj ar mitru dvieli, lai neizžūst. Katras vidū liec ½–1 tēj.k. pildījuma.",
+      "timer_min": null
+    },
+    {
+      "n": 4,
+      "text": "Pusi loksnes malas samitrini, pārloki uz pusēm un cieši saspied vai sakroko malas. Ja negatavo uzreiz, gjozas var sasaldēt līdz 6 mēnešiem.",
+      "timer_min": null
+    },
+    {
+      "n": 5,
+      "text": "Smagu pannu uzkarsē uz vidēji stipras uguns, viegli ieeļļo un saliec 8–10 gjozas, nepārblīvējot.",
+      "timer_min": null
+    },
+    {
+      "n": 6,
+      "text": "Cep neaiztiekot apmēram 2 minūtes, līdz apakša brūna un gjozas pielipušas pannai.",
+      "timer_min": 2
+    },
+    {
+      "n": 7,
+      "text": "Pielej apmēram 80 ml buljona vai ūdens, cieši uzliec vāku un tvaicē, līdz šķidrums pilnībā iztvaikojis un pildījums gatavs.",
+      "timer_min": 4
+    },
+    {
+      "n": 8,
+      "text": "Uzmanīgi izņem gjozas un tāpat pagatavo pārējās.",
+      "timer_min": null
+    },
+    {
+      "n": 9,
+      "text": "Pasniedz karstas ar mērci no sojas mērces, rīsu etiķa un smalki sagriezta ingvera.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "gyoza",
+  "source": {
+    "title": "Cookbook:Pork Gyoza",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Pork_Gyoza",
+    "revid": 4613393,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, mērvienības metriskās; gaļas daudzums palielināts un pievienoti Ķīnas kāposti, lai pildījums sakristu ar lokšņu skaitu; tvaicēšanas laiks pagarināts līdz 4 min, lai jēlā gaļa droši izceptos; no daudzajām mērcēm izvēlēta viena."
+}

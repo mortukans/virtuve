@@ -1,0 +1,131 @@
+{
+  "pageid": 28941,
+  "title": "Ņujorkas siera kūka",
+  "summary": "Blīva, bagātīga krēmsiera kūka ar citrona miziņu uz sviestainas cepumu pamatnes, cepta lēnā cepeškrāsnī, lai virsma neplaisā.",
+  "category": "dessert",
+  "servings": 12,
+  "time_active_min": 30,
+  "time_total_min": 420,
+  "kcal": 600,
+  "protein_g": 10,
+  "carbs_g": 46,
+  "fat_g": 42,
+  "tags": [
+    "oven",
+    "make_ahead",
+    "vegetarian"
+  ],
+  "est_cost_eur": 17.5,
+  "ingredients": [
+    {
+      "name": "Digestive cepumi",
+      "qty": "140 g",
+      "category": "snacks"
+    },
+    {
+      "name": "Cukurs",
+      "qty": "390 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Sviests",
+      "qty": "60 g",
+      "category": "dairy"
+    },
+    {
+      "name": "Krēmsiers",
+      "qty": "1,1 kg",
+      "category": "dairy"
+    },
+    {
+      "name": "Kukurūzas ciete",
+      "qty": "1 ēd.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Kviešu milti",
+      "qty": "3 ēd.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Citrons (miziņai)",
+      "qty": "1 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Vaniļas ekstrakts",
+      "qty": "1 tēj.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Olas",
+      "qty": "7 gab.",
+      "category": "dairy"
+    },
+    {
+      "name": "Saldais krējums 33%",
+      "qty": "60 ml",
+      "category": "dairy"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Noņemamo malu formu (26 cm) ieziež ar sviestu. Cepumus sasmalcina smalkās drupačās, sajauc ar 40 g cukura un ar dakšiņu iemaisa izkausētu sviestu.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Masu iespiež formas pamatnē un apmēram trešdaļā malu augstuma, tad atdzesē ledusskapī.",
+      "timer_min": 60
+    },
+    {
+      "n": 3,
+      "text": "Pārliecinās, ka visas pildījuma sastāvdaļas ir istabas temperatūrā. Uzsilda cepeškrāsni līdz 245 °C. Sajauc atlikušo cukuru ar miltiem un cieti.",
+      "timer_min": null
+    },
+    {
+      "n": 4,
+      "text": "Ar koka karoti sajauc krēmsieru ar cukura maisījumu, citrona miziņu un vaniļu gludu masu — nepārputo, citādi kūka plaisās.",
+      "timer_min": null
+    },
+    {
+      "n": 5,
+      "text": "Pa vienai iemaisa 5 veselas olas un 2 dzeltenumus, katru reizi tikai viegli samaisot, tad saudzīgi iemaisa saldo krējumu.",
+      "timer_min": null
+    },
+    {
+      "n": 6,
+      "text": "Masu ielej formā, formu novieto uz cepamās plāts un cep 245 °C.",
+      "timer_min": 15
+    },
+    {
+      "n": 7,
+      "text": "Samazina temperatūru līdz 105 °C un cep tālāk.",
+      "timer_min": 60
+    },
+    {
+      "n": 8,
+      "text": "Paaugstina temperatūru līdz 120 °C un cep vēl, līdz malas stingras, bet vidus viegli trīc.",
+      "timer_min": 15
+    },
+    {
+      "n": 9,
+      "text": "Izņem kūku, ļauj tai nedaudz atdzist un pārklāj ar tīru dvieli un virsū plāti, lai uz kūkas nepil kondensāts.",
+      "timer_min": 30
+    },
+    {
+      "n": 10,
+      "text": "Atdzesē ledusskapī, līdz pilnībā sastingusi, tad atbrīvo no formas un griež ar karstā ūdenī sasildītu nazi.",
+      "timer_min": 240
+    }
+  ],
+  "photo_query": "new york cheesecake",
+  "source": {
+    "title": "Cookbook:New York Cheesecake",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:New_York_Cheesecake",
+    "revid": 4517122,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, mērvienības metriskas, temperatūras °C; dzīvnieku formas krekeri aizstāti ar Digestive cepumiem, atdzesēšanas laiks pagarināts līdz pilnīgai sastingšanai, kūka sadalīta 12 porcijās."
+}

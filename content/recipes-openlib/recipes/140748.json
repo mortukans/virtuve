@@ -1,0 +1,121 @@
+{
+  "pageid": 140748,
+  "title": "Cūkgaļas karbonādes kačatores mērcē ar polentu",
+  "summary": "Biezas karbonādes, sautētas tomātu, sīpolu, ķiploku un burkānu mērcē, pasniegtas uz mīkstas polentas.",
+  "category": "pork",
+  "servings": 6,
+  "time_active_min": 35,
+  "time_total_min": 55,
+  "kcal": 620,
+  "protein_g": 37,
+  "carbs_g": 48,
+  "fat_g": 31,
+  "tags": [
+    "comfort",
+    "gluten_free",
+    "high_protein"
+  ],
+  "est_cost_eur": 12.5,
+  "ingredients": [
+    {
+      "name": "Polenta (kukurūzas putraimi)",
+      "qty": "300 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Sāls",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    },
+    {
+      "name": "Sviests",
+      "qty": "15 g + 30 g polentai",
+      "category": "dairy"
+    },
+    {
+      "name": "Cūkgaļas karbonādes bez kaula (4 cm biezas)",
+      "qty": "6 gab. (~1 kg)",
+      "category": "meat"
+    },
+    {
+      "name": "Tomāti savā sulā",
+      "qty": "800 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Burkāns",
+      "qty": "1 liels",
+      "category": "produce"
+    },
+    {
+      "name": "Sīpols",
+      "qty": "1 vidējs",
+      "category": "produce"
+    },
+    {
+      "name": "Olīveļļa",
+      "qty": "1 ēd.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Ķiploki",
+      "qty": "4 daiviņas",
+      "category": "produce"
+    },
+    {
+      "name": "Melnie pipari",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Uzvāri 1,2 l sālīta ūdens, maisot iebēr polentu un vāri uz lēnas uguns pēc iepakojuma norādēm, bieži maisot; beigās iemaisi 30 g sviesta un turi siltu.",
+      "timer_min": 30
+    },
+    {
+      "n": 2,
+      "text": "Tikmēr sīpolu sagriez 1 cm pusripās un lielā pannā olīveļļā un 15 g sviesta uz vidējas uguns sautē, līdz tas caurspīdīgs.",
+      "timer_min": 6
+    },
+    {
+      "n": 3,
+      "text": "Pastum sīpolus malās, ieliec pasālītas un popiparotas karbonādes un viegli apbrūnini no abām pusēm. Izņem un noliec malā.",
+      "timer_min": 6
+    },
+    {
+      "n": 4,
+      "text": "Ļauj pannā nedaudz piedegt piecepumiem, tad deglazē ar ceturto daļu tomātu.",
+      "timer_min": null
+    },
+    {
+      "n": 5,
+      "text": "Atlikušos tomātus kopā ar ķiplokiem sablendē rupjā masā un pievieno sīpoliem.",
+      "timer_min": null
+    },
+    {
+      "n": 6,
+      "text": "Uz stipras uguns vāri, līdz mērce nedaudz sabiezē un kļūst tumšāka, tad samazini uguni.",
+      "timer_min": 5
+    },
+    {
+      "n": 7,
+      "text": "Iemaisi smalki sakapātu burkānu, iegulda karbonādes mērcē un sautē apmēram 20 minūtes, līdz gaļas iekšpusē ir 63–65 °C. Pagaršo ar sāli un pipariem.",
+      "timer_min": 20
+    },
+    {
+      "n": 8,
+      "text": "Polentu liec šķīvjos, virsū karbonādi un mērci, un pasniedz uzreiz.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "pork chops cacciatore",
+  "source": {
+    "title": "Cookbook:Pork Chops Cacciatore",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Pork_Chops_Cacciatore",
+    "revid": 4497721,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski; 'dubultā polentas porcija' aizstāta ar konkrētu daudzumu; pievienots sāls un pipari, norādīta gaļas iekšējā temperatūra."
+}

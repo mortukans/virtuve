@@ -1,0 +1,145 @@
+{
+  "pageid": 13296,
+  "title": "Zviedru kotletītes ar krējuma mērci un brūklenēm",
+  "summary": "Mazas, maigas liellopa un cūkgaļas kotletītes sviestā ar krējuma mērci, kartupeļu biezeni un brūkleņu ievārījumu.",
+  "category": "beef",
+  "servings": 4,
+  "time_active_min": 40,
+  "time_total_min": 50,
+  "kcal": 800,
+  "protein_g": 32,
+  "carbs_g": 63,
+  "fat_g": 47,
+  "tags": [
+    "comfort",
+    "kids"
+  ],
+  "est_cost_eur": 10.5,
+  "ingredients": [
+    {
+      "name": "Piens",
+      "qty": "350 ml",
+      "category": "dairy"
+    },
+    {
+      "name": "Rīvmaize",
+      "qty": "30 g",
+      "category": "bakery"
+    },
+    {
+      "name": "Maltā liellopa gaļa",
+      "qty": "250 g",
+      "category": "meat"
+    },
+    {
+      "name": "Maltā cūkgaļa",
+      "qty": "250 g",
+      "category": "meat"
+    },
+    {
+      "name": "Ola",
+      "qty": "1 gab.",
+      "category": "dairy"
+    },
+    {
+      "name": "Sīpols",
+      "qty": "1 mazs",
+      "category": "produce"
+    },
+    {
+      "name": "Sāls",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    },
+    {
+      "name": "Melnie pipari",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    },
+    {
+      "name": "Sviests",
+      "qty": "50 g",
+      "category": "dairy"
+    },
+    {
+      "name": "Kviešu milti",
+      "qty": "1 ēd.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Liellopa buljons",
+      "qty": "300 ml",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Saldais krējums 35%",
+      "qty": "100 ml",
+      "category": "dairy"
+    },
+    {
+      "name": "Sojas mērce",
+      "qty": "1 tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Kartupeļi",
+      "qty": "1 kg",
+      "category": "produce"
+    },
+    {
+      "name": "Brūkleņu ievārījums",
+      "qty": "4 ēd.k.",
+      "category": "pantry_dry"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Kartupeļus nomizo, sagriez un vāri sālītā ūdenī, līdz mīksti.",
+      "timer_min": 20
+    },
+    {
+      "n": 2,
+      "text": "Bļodā sajauc 250 ml piena ar rīvmaizi un ļauj uzbriest.",
+      "timer_min": 8
+    },
+    {
+      "n": 3,
+      "text": "Pievieno malto gaļu, olu, smalki sarīvētu sīpolu, apmēram 1 tēj.k. sāls un piparus un labi samīci.",
+      "timer_min": null
+    },
+    {
+      "n": 4,
+      "text": "Ar mitrām rokām veido 2–3 cm bumbiņas.",
+      "timer_min": null
+    },
+    {
+      "n": 5,
+      "text": "Pannā izkausē 2 ēd.k. sviesta un uz vidējas uguns porcijās cep kotletītes, pannu laiku pa laikam pakratot, līdz tās no visām pusēm brūnas un vidū vairs nav rozā; izņem.",
+      "timer_min": 10
+    },
+    {
+      "n": 6,
+      "text": "Tajā pašā pannā iemaisi miltus, pielej buljonu un krējumu, pievieno sojas mērci un vāri, maisot, līdz mērce sabiezē; nogaršo.",
+      "timer_min": 4
+    },
+    {
+      "n": 7,
+      "text": "Liec kotletītes atpakaļ mērcē un pakarsē.",
+      "timer_min": 3
+    },
+    {
+      "n": 8,
+      "text": "Kartupeļus nokāš un saspaidi biezenī ar atlikušo pienu un sviestu; pasniedz ar kotletītēm, mērci un brūkleņu ievārījumu.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "swedish meatballs",
+  "source": {
+    "title": "Cookbook:Swedish Meatballs I",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Swedish_Meatballs_I",
+    "revid": 4523303,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski; avotā tikai pieminētā krējuma mērce un kartupeļu biezenis iekļauti ar daudzumiem un soļiem, teļa gaļas mērces vietā liellopa buljons ar krējumu."
+}

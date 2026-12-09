@@ -1,0 +1,103 @@
+{
+  "pageid": 75523,
+  "title": "Kartupeļu un puravu zupa (potage Parmentier)",
+  "summary": "Franču klasika no trim pamatproduktiem — puraviem, kartupeļiem un ūdens — samtaini sablendēta un pabeigta ar krējumu.",
+  "category": "vegetarian",
+  "servings": 8,
+  "time_active_min": 20,
+  "time_total_min": 75,
+  "kcal": 135,
+  "protein_g": 3,
+  "carbs_g": 22,
+  "fat_g": 4,
+  "tags": [
+    "vegetarian",
+    "soup",
+    "cheap",
+    "light",
+    "make_ahead"
+  ],
+  "est_cost_eur": 4.5,
+  "ingredients": [
+    {
+      "name": "Puravi",
+      "qty": "450 g",
+      "category": "produce"
+    },
+    {
+      "name": "Kartupeļi (miltainie)",
+      "qty": "800 g",
+      "category": "produce"
+    },
+    {
+      "name": "Ūdens",
+      "qty": "2 l",
+      "category": "other"
+    },
+    {
+      "name": "Sāls",
+      "qty": "1 ēd.k. (pēc garšas)",
+      "category": "condiments"
+    },
+    {
+      "name": "Baltie pipari (malti)",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    },
+    {
+      "name": "Saldais krējums 35%",
+      "qty": "80 ml",
+      "category": "dairy"
+    },
+    {
+      "name": "Lociņi",
+      "qty": "1 saišķis",
+      "category": "produce"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Puraviem nogriež saknes un tumši zaļās lapas, sagriež ripās un ļoti rūpīgi izskalo, lai nepaliek smiltis.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Kartupeļus nomizo un sagriež biezās šķēlēs.",
+      "timer_min": null
+    },
+    {
+      "n": 3,
+      "text": "Dārzeņus, ūdeni un sāli liek katlā un uzvāra.",
+      "timer_min": null
+    },
+    {
+      "n": 4,
+      "text": "Samazina uguni un daļēji apsegtā katlā lēni vāra, līdz dārzeņus var viegli saspaidīt pret katla malu.",
+      "timer_min": 45
+    },
+    {
+      "n": 5,
+      "text": "Zupu izspiež caur biezeņa dzirnaviņām vai īsi sablendē (ne pārāk ilgi, lai kartupeļi nekļūst lipīgi), ja vēlas, izberž caur sietu.",
+      "timer_min": null
+    },
+    {
+      "n": 6,
+      "text": "Zupu lēni uzsilda līdz vārīšanās temperatūrai vai, ja pasniegs aukstu, atdzesē.",
+      "timer_min": 5
+    },
+    {
+      "n": 7,
+      "text": "Tieši pirms pasniegšanas katrā porcijā iemaisa ap 2 tēj.k. krējuma, pēc garšas pievieno sāli un baltos piparus, pārkaisa sagrieztus lociņus.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "leek and potato soup",
+  "source": {
+    "title": "Cookbook:Potage Parmentier",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Potage_Parmentier",
+    "revid": 4518488,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, pārrēķināta metriskajās mērvienībās un °C; sāls daudzums samazināts (oriģinālā 2 ēd.k. paredzētas rupjajai košera sālij), kā dekors pievienoti lociņi, izvēles dārzeņi izlaisti."
+}

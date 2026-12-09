@@ -1,0 +1,112 @@
+{
+  "pageid": 38748,
+  "title": "Blīvi kakao braunīši",
+  "summary": "Tumši, mitri un blīvi šokolādes braunīši no kakao, sviesta un cukura, samaisīti vienā katliņā — 16 gabali.",
+  "category": "dessert",
+  "servings": 16,
+  "time_active_min": 15,
+  "time_total_min": 100,
+  "kcal": 160,
+  "protein_g": 2,
+  "carbs_g": 22,
+  "fat_g": 7,
+  "tags": [
+    "oven",
+    "kids",
+    "vegetarian",
+    "make_ahead"
+  ],
+  "est_cost_eur": 4.5,
+  "ingredients": [
+    {
+      "name": "Sviests",
+      "qty": "110 g",
+      "category": "dairy"
+    },
+    {
+      "name": "Cukurs",
+      "qty": "280 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Kakao pulveris",
+      "qty": "75 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Vaniļas ekstrakts",
+      "qty": "1 tēj.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Sāls",
+      "qty": "¼ tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Olas",
+      "qty": "2 gab.",
+      "category": "dairy"
+    },
+    {
+      "name": "Kviešu milti",
+      "qty": "70 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Alumīnija folija",
+      "qty": "1 loksne",
+      "category": "other"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Uzsilda cepeškrāsni līdz 160 °C. 20 × 20 cm formu izklāj ar alumīnija foliju tā, lai tā pāri malām brīvi nokarātos abās pusēs.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Katliņā uz mazas uguns izkausē sviestu.",
+      "timer_min": null
+    },
+    {
+      "n": 3,
+      "text": "Lēnām iemaisa cukuru, līdz tas izšķīdis, tad iemaisa kakao. Noņem no uguns un pievieno vaniļu un sāli.",
+      "timer_min": null
+    },
+    {
+      "n": 4,
+      "text": "Atsevišķā bļodā sakuļ aukstas olas un labi iemaisa šokolādes masā.",
+      "timer_min": null
+    },
+    {
+      "n": 5,
+      "text": "Pieber miltus un maisa, līdz mīkla vienmērīgas krāsas, tad vēl apmēram 50 reizes.",
+      "timer_min": null
+    },
+    {
+      "n": 6,
+      "text": "Mīklu ielej sagatavotajā formā un cep.",
+      "timer_min": 26
+    },
+    {
+      "n": 7,
+      "text": "Aiz folijas malām braunīšus uzmanīgi izceļ no formas, pārloka foliju pāri virsai un liek ledusskapī, līdz pilnībā atdzisuši.",
+      "timer_min": 60
+    },
+    {
+      "n": 8,
+      "text": "Sagriež 16 kvadrātos.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "fudge brownies",
+  "source": {
+    "title": "Cookbook:Fudge Brownies",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Fudge_Brownies",
+    "revid": 4630848,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski; labotas oriģinālā kļūdainās miltu un kakao gramu vērtības (½ tase miltu ≈ 70 g, ¾ tase kakao ≈ 75 g), atdzesēšana ledusskapī iekļauta kā solis."
+}

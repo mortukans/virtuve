@@ -1,0 +1,117 @@
+{
+  "pageid": 112261,
+  "title": "Vidusjūras zaļā vista ar pētersīļiem un sinepēm",
+  "summary": "Vistas gabali pētersīļu, šalotes, ķiploku un Dižonas sinepju marinādē, cepti cepeškrāsnī — vienkārši un lēti.",
+  "category": "chicken",
+  "servings": 4,
+  "time_active_min": 15,
+  "time_total_min": 120,
+  "kcal": 710,
+  "protein_g": 50,
+  "carbs_g": 3,
+  "fat_g": 56,
+  "tags": [
+    "high_protein",
+    "oven",
+    "gluten_free",
+    "cheap"
+  ],
+  "est_cost_eur": 9.8,
+  "ingredients": [
+    {
+      "name": "Vista (sadalīta 8 gabalos)",
+      "qty": "1,5 kg",
+      "category": "meat"
+    },
+    {
+      "name": "Pētersīļi (cirtainie)",
+      "qty": "1 saišķis",
+      "category": "produce"
+    },
+    {
+      "name": "Šalotes",
+      "qty": "2 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Ķiploki",
+      "qty": "3 daiviņas",
+      "category": "produce"
+    },
+    {
+      "name": "Olīveļļa",
+      "qty": "6 ēd.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Dižonas sinepes",
+      "qty": "3 ēd.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Itāļu garšaugu maisījums",
+      "qty": "1 ēd.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Citrons",
+      "qty": "1 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Melnie pipari",
+      "qty": "1 tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Sāls",
+      "qty": "1 tēj.k.",
+      "category": "condiments"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Blenderī gludi sablendē pētersīļus, šalotes, ķiplokus, eļļu, sinepes, garšaugus, citrona sulu, piparus un sāli.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Vistas gabalus liec lielā aizveramā maisiņā vai traukā, pārlej ar marinādi un apmaisi, lai tā pārklāj gaļu no visām pusēm.",
+      "timer_min": null
+    },
+    {
+      "n": 3,
+      "text": "Noslēdz un marinē ledusskapī.",
+      "timer_min": 60
+    },
+    {
+      "n": 4,
+      "text": "Uzkarsē cepeškrāsni līdz 200 °C.",
+      "timer_min": null
+    },
+    {
+      "n": 5,
+      "text": "Vistas gabalus saliec uz cepešpannas ar maliņām.",
+      "timer_min": null
+    },
+    {
+      "n": 6,
+      "text": "Cep, tad gabalus apgriez.",
+      "timer_min": 20
+    },
+    {
+      "n": 7,
+      "text": "Cep vēl, līdz gaļa izcepusies un, iedurot, sula ir dzidra (iekšpusē 75 °C).",
+      "timer_min": 25
+    }
+  ],
+  "photo_query": "baked chicken parsley",
+  "source": {
+    "title": "Cookbook:Mediterranean Green Chicken",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Mediterranean_Green_Chicken",
+    "revid": 4613415,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski; cepšanas temperatūra paaugstināta no 150 °C līdz 200 °C (vistai ar kauliem 150 °C 40 minūtēs nepietiek), samazināts melno piparu daudzums (2 ēd.k. → 1 tēj.k.) un precizēts sāls."
+}
