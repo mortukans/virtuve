@@ -4,13 +4,7 @@ import { json, preflight } from '../_shared/cors.ts';
 import { callClaude, extractJson, TEXT_MODEL } from '../_shared/claude.ts';
 import { adminClient, HttpError, requireMember, requireUser, userClient } from '../_shared/supa.ts';
 import { loadContext } from '../_shared/context.ts';
-
-const MEAT_CATS = new Set(['chicken', 'beef', 'pork', 'fish']);
-const MEAT_TERMS = ['gaļ', 'vist', 'cāl', 'cūk', 'liellop', 'jēr', 'speķ', 'bekon', 'šķiņķ', 'desa', 'kotlet', 'frikadel', 'malt', 'zivs', 'zivj', 'lasi', 'tunz', 'garnel', 'vēž', 'siļķ'];
-const ENCODED = /^(cat|p|c|f):/;
-const norm = (s: string) => s.toLowerCase().trim();
-
-interface Cand { id: string; title: string; summary: string; tags: string[]; kcal: number | null; time_total_min: number }
+import { candidateLines, loadLibrary, shortlist } from '../_shared/library.ts';
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return preflight();
@@ -36,37 +30,17 @@ Deno.serve(async (req) => {
       return Math.max(-2, Math.min(2, avg));
     });
 
-    // Candidate recipes = the global photo library, dietary-filtered.
+    // Candidates = the photo recipe library only (dinners, allergies/diet respected).
     const ctx = await loadContext(admin, t.household_id);
-    const avoid = ctx.avoid.map(norm).filter(Boolean);
-    const veg = ctx.diet.some((d) => d === 'vegetarian' || d === 'vegan');
-    const { data: lib } = await admin.from('recipes')
-      .select('id,title,summary,tags,kcal,time_total_min').is('household_id', null).limit(500);
-    const allowed = ((lib ?? []) as Cand[]).filter((r) => {
-      const title = norm(r.title); const tags = (r.tags ?? []).map(norm);
-      if (avoid.some((b) => title.includes(b) || tags.some((tg) => tg.includes(b)))) return false;
-      if (veg) {
-        const cat = (r.tags ?? []).find((tg) => tg.startsWith('cat:'))?.slice(4);
-        if (cat && MEAT_CATS.has(cat)) return false;
-        if (MEAT_TERMS.some((m) => title.includes(m)) && !(r.tags ?? []).includes('vegetarian')) return false;
-      }
-      return true;
-    });
-    if (allowed.length === 0) throw new HttpError(502, 'no_candidates');
-
-    // Shuffle + cap to keep the prompt bounded while varying the pool.
-    for (let i = allowed.length - 1; i > 0; i -= 1) { const j = Math.floor(Math.random() * (i + 1)); [allowed[i], allowed[j]] = [allowed[j], allowed[i]]; }
-    const cands = allowed.slice(0, 70);
+    const cands = shortlist(await loadLibrary(admin, ctx), ctx, { size: 70 });
+    if (cands.length === 0) throw new HttpError(502, 'no_candidates');
 
     const qLines = questions.map((q, i) => `- "${q.text}" → ${leans[i] >= 0 ? '+' : ''}${leans[i].toFixed(1)}`).join('\n');
-    const cLines = cands.map((c, i) => {
-      const vis = (c.tags ?? []).filter((tg) => !ENCODED.test(tg)).slice(0, 4).join(', ');
-      return `${i + 1}. ${c.title}${vis ? ` [${vis}]` : ''} · ${c.time_total_min} min${c.kcal ? ` · ${c.kcal} kcal` : ''}`;
-    }).join('\n');
+    const cLines = candidateLines(cands);
 
     const SYSTEM = `Tu izvēlies VIENU vakariņu ieteikumu mājsaimniecībai, balstoties uz viņu "garšas testa" atbildēm.
 Atbildi TIKAI ar JSON {"pick": <numurs no saraksta>, "reason":"<īss pamatojums latviski, 1 teikums>"}.
-Izvēlies recepti no saraksta, kas vislabāk atbilst kopējai noskaņai. Pamatojumā paskaidro, kāpēc tieši šī sakrīt ar to, ko viņi vēlas.`;
+Izvēlies recepti TIKAI no saraksta (neko neizdomā), kas vislabāk atbilst kopējai noskaņai. Pamatojumā paskaidro, kāpēc tieši šī sakrīt ar to, ko viņi vēlas.`;
     const prompt = [
       `Jautājumi un mājsaimniecības kopējā nosliece (−2 = noteikti nē … +2 = noteikti jā), ${answers.length} atbildētāji:`,
       qLines, '',
@@ -81,7 +55,7 @@ Izvēlies recepti no saraksta, kas vislabāk atbilst kopējai noskaņai. Pamatoj
     const reason = String(parsed.reason ?? '').trim().slice(0, 240) || null;
 
     const { error: uErr } = await admin.from('taste_tests')
-      .update({ result_recipe_id: cands[idx].id, result_reason: reason, status: 'revealed', revealed_at: new Date().toISOString() })
+      .update({ result_recipe_id: cands[idx].r.id, result_reason: reason, status: 'revealed', revealed_at: new Date().toISOString() })
       .eq('id', test);
     if (uErr) { console.error('update taste_test', uErr); throw new HttpError(500, 'db_error'); }
 
