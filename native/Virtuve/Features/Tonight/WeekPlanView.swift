@@ -171,6 +171,7 @@ private struct WeekPlanDayRow: View {
     let isPlanning: Bool
     @Environment(AppModel.self) private var model
     @Environment(AppRouter.self) private var router
+    @State private var showActions = false
 
     private var iso: String { Day.iso(date) }
     private var entry: PlanEntry? { model.planEntry(iso) }
@@ -199,6 +200,18 @@ private struct WeekPlanDayRow: View {
         .padding(.horizontal, Space.md)
         .padding(.vertical, Space.sm)
         .frame(minHeight: 72)
+        .confirmationDialog(dayName, isPresented: $showActions, titleVisibility: .visible) {
+            if let rid = entry?.recipeId, entry?.hasRecipe == true {
+                Button("Skatīt recepti") { router.push(.recipe(id: rid)) }
+            }
+            Button("Ēdam ārpus mājas") { set(.eatingOut) }
+            Button("Negatavojam") { set(.notCooking) }
+            if isSet {
+                Button("Notīrīt", role: .destructive) { set(.clear) }
+            }
+            Button("Atcelt", role: .cancel) {}
+        }
+        .sensoryFeedback(.selection, trigger: entry?.status)
     }
 
     private var badge: some View {
@@ -268,20 +281,12 @@ private struct WeekPlanDayRow: View {
         .accessibilityIdentifier("plan.day.\(iso)")
     }
 
+    /// Day actions. A confirmationDialog instead of `Menu`: on iOS 26 a Menu inside these rows
+    /// sometimes closed without running the chosen action (seen in a real-device test).
     private func menu<L: View>(@ViewBuilder label: () -> L) -> some View {
-        Menu {
-            if let rid = entry?.recipeId, entry?.hasRecipe == true {
-                Button { router.push(.recipe(id: rid)) } label: { Label("Skatīt recepti", systemImage: "book") }
-            }
-            Button { set(.eatingOut) } label: { Label("Ēdam ārpus mājas", systemImage: "figure.walk") }
-            Button { set(.notCooking) } label: { Label("Negatavojam", systemImage: "nosign") }
-            if isSet {
-                Button(role: .destructive) { set(.clear) } label: { Label("Notīrīt", systemImage: "xmark") }
-            }
-        } label: {
-            label()
-        }
-        .sensoryFeedback(.selection, trigger: entry?.status)
+        Button { Haptics.selection(); showActions = true } label: { label() }
+            .buttonStyle(.plain)
+
     }
 
     private func set(_ patch: PlanPatch) {

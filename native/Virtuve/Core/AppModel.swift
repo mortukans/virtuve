@@ -68,6 +68,7 @@ final class AppModel {
     /// Device-local "Sākuma uzdevumi" flags (01d).
     var startTasksDone: Set<String> { didSet { UserDefaults.standard.set(Array(startTasksDone), forKey: "virtuve.startTasks") } }
 
+    private var stocking = false
     private var realtimeTask: Task<Void, Never>?
     private var reloadTasks: [ChangeKind: Task<Void, Never>] = [:]
 
@@ -526,6 +527,9 @@ final class AppModel {
     func stockBought() async {
         guard let hh = householdID else { return }
         let n = shopping.filter(\.isBought).count
+        guard n > 0, !stocking else { return }   // second tap while the first is in flight
+        stocking = true
+        defer { stocking = false }
         let ok = await perform { try await self.backend.stockBought(hh) }
         if ok { toast("\(n) \(Plural.lv(n, "produkts pārvietots", "produkti pārvietoti")) uz virtuvi") }
         await reload(.shopping); await reload(.inventory)
@@ -562,7 +566,7 @@ final class AppModel {
     /// Cook finish (05d): rating + feedback, optionally mark the used kitchen items.
     func finishCooking(_ recipe: Recipe, rating: MealRating, feedback: [String], notes: String?, markUsedItemIDs: [String]) async -> Bool {
         let ok = await perform {
-            try await self.backend.rateMeal(recipe.id, rating: rating, feedback: feedback, notes: notes)
+            try await self.backend.rateMeal(recipe.id, rating: rating, feedback: feedback, notes: notes, household: self.householdID)
             for id in markUsedItemIDs { try? await self.backend.markUsed(id, amount: "all") }
         }
         if ok { toast("Saglabāts") }
@@ -590,12 +594,28 @@ final class AppModel {
     /// "Gatavot šovakar" / vote / quiz result → tonight's dish.
     func setTonightDish(_ recipe: Recipe) async { await setPlan(Day.todayISO, .recipe(recipe.id)) }
 
+    /// AI plans `days` of the EMPTY days in today…+6. The ai-plan function fills consecutive days
+    /// from (server) today and overwrites, so: ask for enough days to cover the target empties,
+    /// then put back every day the household had already chosen ("Jau izvēlētās dienas nemainīsim").
     func planWeek(days: Int) async -> Int? {
         guard let hh = householdID else { return nil }
+        await reload(.plan)
+        let window = (0..<7).map { Day.isoPlus($0) }
+        func isChosen(_ e: PlanEntry?) -> Bool { e.map { $0.hasRecipe || $0.status == .eating_out || $0.status == .not_cooking } ?? false }
+        let before = Dictionary(uniqueKeysWithValues: window.map { ($0, planEntry($0)) })
+        let empties = window.filter { !isChosen(before[$0] ?? nil) }
+        let targets = Array(empties.prefix(days))
+        guard let last = targets.last, let lastIndex = window.firstIndex(of: last) else { return 0 }
         do {
-            let entries = try await backend.aiPlanWeek(hh, days: days)
+            // +1: the server's "today" is UTC and can be yesterday in Latvia after midnight.
+            _ = try await backend.aiPlanWeek(hh, days: min(7, lastIndex + 2))
+            for iso in window {
+                guard let old = before[iso] ?? nil, isChosen(old) else { continue }
+                let patch: PlanPatch = old.hasRecipe ? .recipe(old.recipeId!) : (old.status == .eating_out ? .eatingOut : .notCooking)
+                _ = try? await backend.setPlanEntry(hh, date: iso, patch: patch)
+            }
             await reload(.plan)
-            return entries.count
+            return targets.filter { iso in planEntry(iso)?.hasRecipe == true }.count
         } catch {
             failToast("Neizdevās saplānot. Pamēģini vēlreiz.") { Task { _ = await self.planWeek(days: days) } }
             return nil

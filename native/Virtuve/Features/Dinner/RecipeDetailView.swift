@@ -138,6 +138,7 @@ struct RecipeDetailView: View {
                     stepsTab(r)
                 }
                 nutritionCard(r)
+                DinnerAttribution(recipe: r)
             }
             .padding(.bottom, Space.lg)
         }
@@ -162,7 +163,7 @@ struct RecipeDetailView: View {
         }
         .frame(height: DinnerRecipeLayout.heroHeight)
         .overlay(alignment: .bottomTrailing) {
-            if r.imageIsAi {
+            if r.imageIsAi && r.imageURL != nil {
                 Label("AI priekšskatījums", systemImage: "sparkles")
                     .font(.vCaption)
                     .padding(.horizontal, 10)
@@ -514,6 +515,9 @@ private struct DinnerStepRow: View {
                     DinnerMetaPill(systemImage: "timer", text: "\(minutes) min", fill: Palette.saffronSoft)
                         .accessibilityLabel(Text("Taimeris \(minutes) min"))
                 }
+                if let url = step.imageURL {
+                    DinnerStepPhoto(url: url, height: 170)
+                }
             }
             Spacer(minLength: 0)
         }
@@ -606,6 +610,56 @@ private struct DinnerTransformSheet: View {
         case .vegetarian: Palette.mintSoft
         case .air_fryer: Palette.tomatoSoft
         case .more_portions: Palette.skySoft
+        }
+    }
+}
+
+
+// MARK: - Step photo + open-licence credit
+
+/// Rounded sticker photo of a step ("how it should look now").
+struct DinnerStepPhoto: View {
+    let url: URL
+    var height: CGFloat = 170
+    var body: some View {
+        AsyncImage(url: url) { phase in
+            switch phase {
+            case .success(let image): image.resizable().scaledToFill()
+            default: Palette.fill
+            }
+        }
+        .frame(maxWidth: .infinity)
+        .frame(height: height)
+        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(Palette.ink, lineWidth: Size.outline))
+        .accessibilityHidden(true)
+    }
+}
+
+/// "Pēc Wikibooks receptes (CC BY-SA 4.0), pielāgota" — required credit for open-licence recipes.
+struct DinnerAttribution: View {
+    let recipe: Recipe
+    var body: some View {
+        if let a = RecipeInfo.attribution(recipe) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Pēc Wikibooks receptes (\(a.license)), pielāgota latviski.")
+                    .font(.vCaption).foregroundStyle(Palette.label2)
+                if let url = a.url {
+                    Link("Oriģinālā recepte un autori", destination: url)
+                        .font(.vCaption).foregroundStyle(Palette.ink).underline()
+                }
+                if let p = RecipeInfo.photoCredit(recipe) {
+                    if let url = p.url {
+                        Link("Foto: \(p.text)", destination: url).font(.vCaption).foregroundStyle(Palette.label2)
+                    } else {
+                        Text("Foto: \(p.text)").font(.vCaption).foregroundStyle(Palette.label2)
+                    }
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, Space.lg)
+            .padding(.top, Space.md)
+            .accessibilityElement(children: .combine)
         }
     }
 }

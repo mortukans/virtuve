@@ -315,7 +315,7 @@ private struct DinnerIdeasView: View {
             let recipes = try await withThrowingTaskGroup(of: [Recipe].self, returning: [Recipe].self) { group in
                 group.addTask { try await m.generateIdeas(query) }
                 group.addTask {
-                    try await Task.sleep(nanoseconds: 30_000_000_000)
+                    try await Task.sleep(nanoseconds: 60_000_000_000)
                     throw DinnerIdeasError.timeout
                 }
                 do {
@@ -632,7 +632,7 @@ private struct DinnerIdeaCard: View {
             HeartButton(isSaved: savedBinding).padding(Space.xs)
         }
         .overlay(alignment: .bottomLeading) {
-            if recipe.imageIsAi {
+            if recipe.imageIsAi && recipe.imageURL != nil {
                 Label("AI priekšskatījums", systemImage: "sparkles")
                     .font(.vCaption)
                     .padding(.horizontal, 10)

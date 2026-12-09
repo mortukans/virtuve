@@ -146,7 +146,21 @@ enum RecipeInfo {
     }
     /// Visible tags (drops encoded cat:/p:/c:/f:).
     static func visibleTags(_ r: Recipe) -> [String] {
-        r.tags.filter { t in !["cat:", "p:", "c:", "f:"].contains { t.hasPrefix($0) } }
+        r.tags.filter { t in !["cat:", "p:", "c:", "f:", "src:", "lic:", "photo:", "photolic:"].contains { t.hasPrefix($0) } }
+    }
+
+    /// Open-licence credit encoded in tags: `src:<url>` + `lic:<licence>` (CC BY-SA requires it).
+    static func attribution(_ r: Recipe) -> (url: URL?, license: String)? {
+        guard let lic = r.tags.first(where: { $0.hasPrefix("lic:") }).map({ String($0.dropFirst(4)) }) else { return nil }
+        let url = r.tags.first(where: { $0.hasPrefix("src:") }).flatMap { URL(string: String($0.dropFirst(4))) }
+        return (url, lic)
+    }
+
+    /// Photo credit (Wikimedia Commons): `photo:<file page url>` + `photolic:<licence · author>`.
+    static func photoCredit(_ r: Recipe) -> (url: URL?, text: String)? {
+        guard let text = r.tags.first(where: { $0.hasPrefix("photolic:") }).map({ String($0.dropFirst(9)) }) else { return nil }
+        let url = r.tags.first(where: { $0.hasPrefix("photo:") }).flatMap { URL(string: String($0.dropFirst(6))) }
+        return (url, text)
     }
     /// Latvian chip label for a known tag, or nil to hide it.
     static func tagTitle(_ tag: String) -> String? {
@@ -294,8 +308,8 @@ enum ShoppingParse {
 
     /// Keyword categoriser (Latvian roots). Fallback `.other`.
     static func category(for name: String) -> FoodCategory {
-        let n = name.lowercased()
-        for (cat, words) in keywords where words.contains(where: { n.contains($0) }) { return cat }
+        let n = name.folded   // users often type without diacritics ("sals", "piens", "gala")
+        for (cat, words) in keywords where words.contains(where: { n.contains($0.folded) }) { return cat }
         return .other
     }
 }

@@ -180,9 +180,17 @@ final class LiveBackend: Backend, @unchecked Sendable {
     func getLibrary() async throws -> [Recipe] { try await selectLibrary(Self.libraryCols) }
     func getGameDeck() async throws -> [Recipe] { try await selectLibrary(Self.libraryCols + ",ingredients") }
     func saveRecipe(_ id: String, saved: Bool) async throws { try await call("save_recipe", ["p_recipe": .string(id), "p_saved": .bool(saved)]) }
-    func rateMeal(_ recipeID: String, rating: MealRating, feedback: [String], notes: String?) async throws {
-        try await call("rate_meal", ["p_recipe": .string(recipeID), "p_rating": .string(rating.rawValue),
-                                     "p_feedback": .array(feedback.map { .string($0) }), "p_notes": s(notes)])
+    func rateMeal(_ recipeID: String, rating: MealRating, feedback: [String], notes: String?, household: String?) async throws {
+        var params: [String: AnyJSON] = ["p_recipe": .string(recipeID), "p_rating": .string(rating.rawValue),
+                                         "p_feedback": .array(feedback.map { .string($0) }), "p_notes": s(notes)]
+        params["p_household"] = s(household)
+        do {
+            try await call("rate_meal", params)
+        } catch BackendError.server(let msg) where msg.contains("p_household") || msg.contains("Could not find the function") {
+            // Server without migration 20261209000000 yet: old 4-argument signature.
+            params.removeValue(forKey: "p_household")
+            try await call("rate_meal", params)
+        }
     }
     func getHistory(_ household: String) async throws -> [MealHistoryEntry] {
         try await rpc("get_history", ["p_household": .string(household)], as: Lossy<MealHistoryEntry>.self).values

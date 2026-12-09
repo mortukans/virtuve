@@ -79,7 +79,8 @@ protocol Backend: AnyObject, Sendable {
     /// Global library WITH ingredients (swipe deck filtering).
     func getGameDeck() async throws -> [Recipe]
     func saveRecipe(_ id: String, saved: Bool) async throws
-    func rateMeal(_ recipeID: String, rating: MealRating, feedback: [String], notes: String?) async throws
+    /// household: needed for library recipes (they have no household of their own).
+    func rateMeal(_ recipeID: String, rating: MealRating, feedback: [String], notes: String?, household: String?) async throws
     func getHistory(_ household: String) async throws -> [MealHistoryEntry]
 
     // vote

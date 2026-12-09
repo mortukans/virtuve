@@ -355,6 +355,9 @@ struct CookCover: View {
             .padding(Space.lg)
             .frame(maxWidth: .infinity, alignment: .leading)
             .sticker()
+            if let url = step.imageURL {
+                DinnerStepPhoto(url: url, height: 200)
+            }
             if let minutes = step.effectiveTimerMin {
                 timerArea(step: step, index: index, minutes: minutes)
             }
