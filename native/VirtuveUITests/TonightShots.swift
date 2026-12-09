@@ -52,6 +52,14 @@ final class TonightShots: ShotCase {
         shot(app, "01a-Sovakar", wait: 2.0)
     }
 
+    /// Scrolled: the greeting must slide under a solid status-bar strip, not over the clock.
+    func test01e_SovakarScrolled() {
+        let app = start()
+        XCTAssertTrue(waitFor(app, "tonight.ideas"))
+        app.swipeUp()
+        shot(app, "01e-Sovakar-scrolled", wait: 1.5)
+    }
+
     func test01b_SovakarLive() {
         let app = start("live")
         XCTAssertTrue(waitFor(app, "tonight.liveVote"))

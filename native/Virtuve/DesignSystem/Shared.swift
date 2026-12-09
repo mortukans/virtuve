@@ -350,14 +350,14 @@ extension View {
 struct StatusBarShield: View {
     var color: Color = Palette.bg
     var body: some View {
-        // The reader itself ignores the safe area, so its proxy reports the status-bar inset.
-        GeometryReader { g in
-            color
-                .frame(height: g.safeAreaInsets.top)
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-        }
-        .ignoresSafeArea()
-        .allowsHitTesting(false)
-        .accessibilityHidden(true)
+        // A zero-height strip at the top of the safe area whose ShapeStyle background extends
+        // up through the status-bar inset. (A GeometryReader that ignores the safe area reports
+        // a top inset of 0, which left the strip empty and let titles slide under the clock.)
+        Color.clear
+            .frame(maxWidth: .infinity)
+            .frame(height: 0)
+            .background(color, ignoresSafeAreaEdges: .top)
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
     }
 }

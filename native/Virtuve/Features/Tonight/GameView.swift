@@ -634,7 +634,7 @@ struct GamePicksView: View {
 
     private var bottomBar: some View {
         BottomActionBar {
-            Button { dismissOrPlay() } label: { VButtonLabel(title: "Spēlēt tālāk", systemImage: "heart.fill") }
+            Button { dismissOrPlay() } label: { VButtonLabel(title: "Šķirt tālāk", systemImage: "arrow.right") }
                 .buttonStyle(.vPrimary)
                 .accessibilityIdentifier("game.picks.continue")
             Button {
