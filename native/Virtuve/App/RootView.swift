@@ -58,11 +58,21 @@ struct RootView: View {
             router.cover = .onboarding
         }
         if !needs, router.cover == .onboarding {
-            router.cover = nil
-            // A fresh household always starts on Šovakar, whatever tab was open before.
-            router.tab = .tonight
-            for t in AppTab.allCases { router.popToRoot(t) }
+            // A sheet shown from the onboarding cover (Pievienoties) closes in the same instant
+            // onboarding ends; dismissing both at once makes UIKit drop one. Let the sheet go first.
+            Task { @MainActor in
+                try? await Task.sleep(nanoseconds: 450_000_000)
+                guard !model.needsOnboarding, router.cover == .onboarding else { return }
+                finishOnboardingCover()
+            }
         }
+    }
+
+    private func finishOnboardingCover() {
+        router.cover = nil
+        // A fresh household always starts on Šovakar, whatever tab was open before.
+        router.tab = .tonight
+        for t in AppTab.allCases { router.popToRoot(t) }
     }
 
     @ViewBuilder private var shell: some View {
