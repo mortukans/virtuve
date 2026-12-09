@@ -97,17 +97,23 @@ struct RootView: View {
         .overlay(alignment: .bottom) {
             // Only on tab roots: pushed screens own the bottom edge (Gatavot!, Iesniegt…).
             if (router.paths[router.tab]?.count ?? 0) == 0 {
-                GameTabBar(selection: Binding(get: { router.tab }, set: { router.select($0) }),
-                           badges: [.shopping: model.shoppingOpenCount])
-                    .background(alignment: .bottom) {
-                        // Soft cream fade so cards dissolve under the bar instead of being cut.
-                        LinearGradient(colors: [Palette.bg.opacity(0), Palette.bg.opacity(0.92), Palette.bg],
+                ZStack(alignment: .bottom) {
+                    // Soft cream fade from above the bar down through the home-indicator strip, so
+                    // cards dissolve under the bar instead of showing beneath it.
+                    VStack(spacing: 0) {
+                        LinearGradient(colors: [Palette.bg.opacity(0), Palette.bg.opacity(0.92)],
                                        startPoint: .top, endPoint: .bottom)
-                            .frame(height: GameTabBar.height + 40)
-                            .ignoresSafeArea(edges: .bottom)
-                            .allowsHitTesting(false)
+                            .frame(height: 40)
+                        // Touches the bottom safe-area edge, so its background can run into the strip.
+                        Color.clear.frame(height: GameTabBar.height / 2)
+                            .background(Palette.bg.ignoresSafeArea(edges: .bottom))
                     }
-                    .transition(.move(edge: .bottom).combined(with: .opacity))
+                    .frame(maxWidth: .infinity)
+                    .allowsHitTesting(false)
+                    GameTabBar(selection: Binding(get: { router.tab }, set: { router.select($0) }),
+                               badges: [.shopping: model.shoppingOpenCount])
+                }
+                .transition(.move(edge: .bottom).combined(with: .opacity))
             }
         }
         .animation(Motion.standard, value: router.paths[router.tab]?.count ?? 0)
