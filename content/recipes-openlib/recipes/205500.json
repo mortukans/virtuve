@@ -1,0 +1,88 @@
+{
+  "pageid": 205500,
+  "title": "Mikroviļņu krāsnī cepti āboli ar rozīnēm un kanēli",
+  "summary": "Āboli, pildīti ar rozīnēm, brūno cukuru un kanēli un dažās minūtēs izcepti mikroviļņu krāsnī; pasniedz ar karoti skābā krējuma.",
+  "category": "dessert",
+  "servings": 4,
+  "time_active_min": 10,
+  "time_total_min": 20,
+  "kcal": 205,
+  "protein_g": 1,
+  "carbs_g": 37,
+  "fat_g": 6,
+  "tags": [
+    "fast",
+    "healthy",
+    "cheap",
+    "vegetarian",
+    "gluten_free"
+  ],
+  "est_cost_eur": 2.5,
+  "ingredients": [
+    {
+      "name": "Āboli (nelieli, cepšanai)",
+      "qty": "4 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Rozīnes",
+      "qty": "40 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Brūnais cukurs",
+      "qty": "2 ēd.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Malts kanēlis",
+      "qty": "1 tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Skābais krējums 20%",
+      "qty": "120 g",
+      "category": "dairy"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Ābolus nomazgā un ar serdes izgriezēju vai nazi izņem serdi gandrīz līdz apakšai, bet ne cauri.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Sajauc rozīnes, brūno cukuru un kanēli un ar šo maisījumu piepilda ābolu dobumus.",
+      "timer_min": null
+    },
+    {
+      "n": 3,
+      "text": "Ābolus noliek mikroviļņu krāsnij piemērotā traukā, pārklāj ar pārtikas plēvi un plēvi vairākās vietās pārdur, lai izplūst tvaiks.",
+      "timer_min": null
+    },
+    {
+      "n": 4,
+      "text": "Karsē mikroviļņu krāsnī ar pilnu jaudu (viens ābols — 2–3 minūtes, četri kopā — ap 7 minūtēm), līdz irbulis viegli ieslīd mīkstumā. Ja nav mikroviļņu krāsns, cep cepeškrāsnī 180 °C apmēram 25 minūtes.",
+      "timer_min": 7
+    },
+    {
+      "n": 5,
+      "text": "Ļauj āboliem dažas minūtes nostāvēties — tie vēl nedaudz gatavosies.",
+      "timer_min": 5
+    },
+    {
+      "n": 6,
+      "text": "Pasniedz siltus vai atdzisušus ar karoti skābā krējuma.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "baked apple raisins cinnamon",
+  "source": {
+    "title": "Cookbook:Eve's Apple (Cinnamon Raisin-stuffed Apple)",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Eve's_Apple_(Cinnamon_Raisin-stuffed_Apple)",
+    "revid": 4516882,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, mērvienības metriskas; daudzumi palielināti no viena līdz četriem āboliem, pievienots gatavošanas laiks vairākiem āboliem un cepeškrāsns variants."
+}

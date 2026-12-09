@@ -1,0 +1,108 @@
+{
+  "pageid": 115287,
+  "title": "Etiķī cepta marinēta skumbrija",
+  "summary": "Senā Kornvolas recepte: veselas skumbrijas, ceptas etiķī ar lauru lapām, krustnagliņām un timiānu, pasniegtas aukstas.",
+  "category": "fish",
+  "servings": 4,
+  "time_active_min": 15,
+  "time_total_min": 120,
+  "kcal": 300,
+  "protein_g": 28,
+  "carbs_g": 3,
+  "fat_g": 20,
+  "tags": [
+    "make_ahead",
+    "high_protein",
+    "gluten_free",
+    "healthy",
+    "oven"
+  ],
+  "est_cost_eur": 9.0,
+  "ingredients": [
+    {
+      "name": "Svaigas skumbrijas",
+      "qty": "4 gab. (~1 kg)",
+      "category": "fish"
+    },
+    {
+      "name": "Lauru lapas",
+      "qty": "2 gab.",
+      "category": "condiments"
+    },
+    {
+      "name": "Krustnagliņas",
+      "qty": "6 gab.",
+      "category": "condiments"
+    },
+    {
+      "name": "Muskatrieksts",
+      "qty": "šķipsna",
+      "category": "condiments"
+    },
+    {
+      "name": "Svaigs timiāns",
+      "qty": "1 zariņš",
+      "category": "produce"
+    },
+    {
+      "name": "Sīpols",
+      "qty": "1 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Melno piparu graudi",
+      "qty": "10 gab.",
+      "category": "condiments"
+    },
+    {
+      "name": "Sāls",
+      "qty": "1 tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Ābolu etiķis 6%",
+      "qty": "400 ml",
+      "category": "condiments"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Uzkarsē cepeškrāsni līdz 180 °C. Skumbrijas iztīri, nogriez galvas un noskalo. Liec cepamā traukā, kurā ietilps arī šķidrums.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Sajauc sakapātas lauru lapas, krustnagliņas, muskatriekstu, timiānu, sakapātu sīpolu, piparu graudus un sāli; pārkaisi pāri zivīm.",
+      "timer_min": null
+    },
+    {
+      "n": 3,
+      "text": "Etiķi sajauc ar 200 ml ūdens un pārlej zivīm, lai tās labi apsegtas.",
+      "timer_min": null
+    },
+    {
+      "n": 4,
+      "text": "Cep 40–50 minūtes.",
+      "timer_min": 45
+    },
+    {
+      "n": 5,
+      "text": "Zivis uzmanīgi pārcel uz servēšanas trauka un pārlej ar izkāstu šķidrumu.",
+      "timer_min": null
+    },
+    {
+      "n": 6,
+      "text": "Ļauj atdzist un pasniedz aukstas, ar rupjmaizi vai vārītiem kartupeļiem.",
+      "timer_min": 60
+    }
+  ],
+  "photo_query": "soused mackerel",
+  "source": {
+    "title": "Cookbook:Marinated Mackerel",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Marinated_Mackerel",
+    "revid": 4508879,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski; iesala etiķis aizstāts ar ābolu etiķi, kas atšķaidīts ar ūdeni; muskatrieksta ziedu (mace) vietā muskatrieksts; norādīta cepeškrāsns temperatūra."
+}

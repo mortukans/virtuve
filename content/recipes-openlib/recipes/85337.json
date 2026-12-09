@@ -1,0 +1,126 @@
+{
+  "pageid": 85337,
+  "title": "Huevos rancheros – meksikāņu ceptas olas ar tomātu mērci",
+  "summary": "Ceptas olas uz apceptām tortiljām ar pikantu tomātu, sīpolu un čili mērci — meksikāņu lauku brokastis.",
+  "category": "breakfast",
+  "servings": 2,
+  "time_active_min": 25,
+  "time_total_min": 30,
+  "kcal": 485,
+  "protein_g": 17,
+  "carbs_g": 33,
+  "fat_g": 32,
+  "tags": [
+    "fast",
+    "vegetarian",
+    "spicy"
+  ],
+  "est_cost_eur": 6.0,
+  "ingredients": [
+    {
+      "name": "Saulespuķu eļļa",
+      "qty": "3 ēd.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Sīpols",
+      "qty": "1 vidējs",
+      "category": "produce"
+    },
+    {
+      "name": "Ķiploks",
+      "qty": "1 daiviņa",
+      "category": "produce"
+    },
+    {
+      "name": "Svaigs čili pipars",
+      "qty": "½–1 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Čili pulveris",
+      "qty": "šķipsna",
+      "category": "condiments"
+    },
+    {
+      "name": "Plūmju tomāti",
+      "qty": "4 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Kukurūzas tortiljas",
+      "qty": "4 gab.",
+      "category": "bakery"
+    },
+    {
+      "name": "Olas",
+      "qty": "4 gab.",
+      "category": "dairy"
+    },
+    {
+      "name": "Cukurs",
+      "qty": "½ tēj.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Koriandrs vai pētersīļi",
+      "qty": "1 ēd.k.",
+      "category": "produce"
+    },
+    {
+      "name": "Sāls",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    },
+    {
+      "name": "Melnie pipari",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Tomātus iegriež krustiski, uz minūti iemērc verdošā ūdenī, nomizo, izņem sēklas un sakapā. Sīpolu un čili sakapā, ķiploku sasmalcina.",
+      "timer_min": 1
+    },
+    {
+      "n": 2,
+      "text": "Pannā uz vidēji stipras uguns sakarsē 1 ēd.k. eļļas un sautē sīpolu ar ķiploku, līdz mīksti, bet neapbrūnējuši.",
+      "timer_min": 5
+    },
+    {
+      "n": 3,
+      "text": "Pievieno tomātus, čili, čili pulveri, cukuru, sāli un piparus. Samazina uguni un sautē, līdz mērce sāk biezēt.",
+      "timer_min": 10
+    },
+    {
+      "n": 4,
+      "text": "Iemaisa sakapātos zaļumus, izslēdz uguni un pārklāj pannu ar vāku, lai mērce paliek silta.",
+      "timer_min": null
+    },
+    {
+      "n": 5,
+      "text": "Otrā pannā 1 ēd.k. eļļas viegli apcep tortiljas no abām pusēm un noliek uz papīra dvieļa.",
+      "timer_min": 2
+    },
+    {
+      "n": 6,
+      "text": "Tajā pašā pannā, pēc vajadzības pielejot eļļu, izcep olas ar šķidru dzeltenumu.",
+      "timer_min": 3
+    },
+    {
+      "n": 7,
+      "text": "Katrā šķīvī liek divas tortiljas, uz tām olas un pārlej ar tomātu mērci. Pasniedz uzreiz.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "huevos rancheros",
+  "source": {
+    "title": "Cookbook:Huevos Rancheros",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Huevos_Rancheros",
+    "revid": 4511733,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, mērvienības metriskas; olu un tortiliju skaits dubultots pilnvērtīgākai porcijai, cukurs iekļauts gatavošanas soļos (oriģinālā bija tikai sastāvdaļās)."
+}

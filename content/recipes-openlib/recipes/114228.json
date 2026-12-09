@@ -1,0 +1,131 @@
+{
+  "pageid": 114228,
+  "title": "Redīsu pīrāgs ar kazas sieru un valriekstiem",
+  "summary": "Neparasts filo mīklas pīrāgs ar ceptiem redīsiem, krējuma pildījumu, kazas sieru un valriekstiem; visgaršīgākais atdzesēts.",
+  "category": "vegetarian",
+  "servings": 6,
+  "time_active_min": 35,
+  "time_total_min": 200,
+  "kcal": 500,
+  "protein_g": 11,
+  "carbs_g": 29,
+  "fat_g": 37,
+  "tags": [
+    "vegetarian",
+    "oven",
+    "make_ahead"
+  ],
+  "est_cost_eur": 15.0,
+  "ingredients": [
+    {
+      "name": "Redīsi",
+      "qty": "400 g (2 saišķi)",
+      "category": "produce"
+    },
+    {
+      "name": "Olīveļļa",
+      "qty": "1½ ēd.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Sviests",
+      "qty": "60 g",
+      "category": "dairy"
+    },
+    {
+      "name": "Filo mīkla",
+      "qty": "225 g",
+      "category": "frozen"
+    },
+    {
+      "name": "Sarkanais sīpols",
+      "qty": "1 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Sausais baltvīns",
+      "qty": "2 ēd.k.",
+      "category": "drinks"
+    },
+    {
+      "name": "Olas",
+      "qty": "3 gab.",
+      "category": "dairy"
+    },
+    {
+      "name": "Saldais krējums 35%",
+      "qty": "180 ml",
+      "category": "dairy"
+    },
+    {
+      "name": "Kazas siers (mīkstais)",
+      "qty": "115 g",
+      "category": "dairy"
+    },
+    {
+      "name": "Valrieksti",
+      "qty": "75 g",
+      "category": "snacks"
+    },
+    {
+      "name": "Pētersīļi",
+      "qty": "1 saišķis",
+      "category": "produce"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Uzkarsē cepeškrāsni līdz 175 °C. Redīsus nomazgā, nogriež lapas, ieliek nelielā cepamtraukā, apslaka ar olīveļļu un cep.",
+      "timer_min": 60
+    },
+    {
+      "n": 2,
+      "text": "Redīsus atdzesē un sagriež mazos kubiņos (tos var izcept arī dienu iepriekš).",
+      "timer_min": 15
+    },
+    {
+      "n": 3,
+      "text": "Ar pusi sviesta izziež 24 cm pīrāga formu un izklāj to ar filo mīklas loksnēm, malas ieloka uz iekšpusi.",
+      "timer_min": null
+    },
+    {
+      "n": 4,
+      "text": "Pannā izkausē atlikušo sviestu un apcep sakapātu sīpolu.",
+      "timer_min": 5
+    },
+    {
+      "n": 5,
+      "text": "Pielej vīnu, pievieno redīsu kubiņus, pakarsē vēl minūti un pārliek mīklas pamatnē.",
+      "timer_min": 1
+    },
+    {
+      "n": 6,
+      "text": "Bļodā sakuļ 2 olas, 1 olas dzeltenumu un krējumu, pārlej dārzeņiem un virsū sadrupina kazas sieru.",
+      "timer_min": null
+    },
+    {
+      "n": 7,
+      "text": "Cep 175 °C.",
+      "timer_min": 20
+    },
+    {
+      "n": 8,
+      "text": "Pārkaisa salauztus valriekstus un cep vēl, līdz pildījums sastingis un virsa zeltaina.",
+      "timer_min": 18
+    },
+    {
+      "n": 9,
+      "text": "Izņem no krāsns, pārkaisa sakapātus pētersīļus un ļauj pilnībā atdzist pirms pasniegšanas.",
+      "timer_min": 60
+    }
+  ],
+  "photo_query": "radish pie",
+  "source": {
+    "title": "Cookbook:Radish Pie",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Radish_Pie",
+    "revid": 4517282,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, pārrēķināta metriskajās mērvienībās un °C; šerija vietā sausais baltvīns, precizēts redīsu daudzums un formas izmērs, atlikušais olas baltums nav vajadzīgs."
+}

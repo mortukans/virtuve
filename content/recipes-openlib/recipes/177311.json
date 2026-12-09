@@ -1,0 +1,137 @@
+{
+  "pageid": 177311,
+  "title": "Cepts pildīts ķirbis ar rīsiem un mandelēm",
+  "summary": "Cepti Hokaido ķirbji, pildīti ar pikanti apceptiem mandeļu rīsiem un pārklāti ar izkausētu cieto sieru.",
+  "category": "vegetarian",
+  "servings": 4,
+  "time_active_min": 35,
+  "time_total_min": 60,
+  "kcal": 750,
+  "protein_g": 21,
+  "carbs_g": 96,
+  "fat_g": 31,
+  "tags": [
+    "vegetarian",
+    "oven",
+    "comfort",
+    "gluten_free"
+  ],
+  "est_cost_eur": 11.0,
+  "ingredients": [
+    {
+      "name": "Hokaido ķirbis",
+      "qty": "2 gab. (~1 kg katrs)",
+      "category": "produce"
+    },
+    {
+      "name": "Olīveļļa",
+      "qty": "4 ēd.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Garengraudu rīsi",
+      "qty": "280 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Mandeļu skaidiņas",
+      "qty": "60 g",
+      "category": "snacks"
+    },
+    {
+      "name": "Čili pārslas",
+      "qty": "šķipsna",
+      "category": "condiments"
+    },
+    {
+      "name": "Sāls",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    },
+    {
+      "name": "Melnie pipari (malti)",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    },
+    {
+      "name": "Sīpols",
+      "qty": "1 gab. (mazs)",
+      "category": "produce"
+    },
+    {
+      "name": "Sarkanā paprika",
+      "qty": "1 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Dārzeņu buljons",
+      "qty": "600 ml",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Ķiploki",
+      "qty": "3 daiviņas",
+      "category": "produce"
+    },
+    {
+      "name": "Gruyère vai cits ciets siers",
+      "qty": "100 g",
+      "category": "dairy"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Uzkarsē cepeškrāsni līdz 175 °C. Ķirbjiem nogriež virsu un izkasa sēklas un mīksto vidu.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Ķirbjus no iekšpuses un ārpuses plāni ieziež ar 1 ēd.k. olīveļļas, iekšpusi pārkaisa ar sāli un pipariem, un cep, līdz dakšiņa viegli iet cauri mīkstumam.",
+      "timer_min": 40
+    },
+    {
+      "n": 3,
+      "text": "Kamēr ķirbji cepas, lielā katlā uzkarsē 3 ēd.k. eļļas un apcep mandeles ar čili pārslām un sāli, līdz tās zeltainas un smaržīgas.",
+      "timer_min": 3
+    },
+    {
+      "n": 4,
+      "text": "Pievieno sakapātu sīpolu un cep, līdz tas caurspīdīgs, tad pievieno sasmalcinātus ķiplokus un sakapātu papriku un cep vēl 2 min.",
+      "timer_min": 7
+    },
+    {
+      "n": 5,
+      "text": "Pieber rīsus un maisot karsē, līdz tie ir karsti un viegli apgrauzdēti.",
+      "timer_min": 3
+    },
+    {
+      "n": 6,
+      "text": "Pielej buljonu, uzvāra, uzliek vāku un uz lēnas uguns vāra, līdz rīsi gatavi. Pievieno sāli un piparus pēc garšas.",
+      "timer_min": 18
+    },
+    {
+      "n": 7,
+      "text": "Rīsus sapilda ceptajos ķirbjos un virsū sarīvē sieru.",
+      "timer_min": null
+    },
+    {
+      "n": 8,
+      "text": "Cep zem cepeškrāsns grila (ap 230 °C), līdz siers burbuļo un brūnē.",
+      "timer_min": 5
+    },
+    {
+      "n": 9,
+      "text": "Ķirbjus pārgriež uz pusēm un pasniedz.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "stuffed squash",
+  "source": {
+    "title": "Cookbook:Stuffed Squash",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Stuffed_Squash",
+    "revid": 4514025,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, pārrēķināta metriskajās mērvienībās un °C; gatavais rīsu pilava maisījums aizstāts ar garengraudu rīsiem un dārzeņu buljonu (vārīšanas laiks pielāgots), mandeļu eļļa ar olīveļļu, ziemas ķirbji ar Hokaido ķirbjiem."
+}

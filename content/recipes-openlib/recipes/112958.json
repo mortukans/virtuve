@@ -1,0 +1,123 @@
+{
+  "pageid": 112958,
+  "title": "Divreiz cepti kartupeļi ar čedaru",
+  "summary": "Krāsnī cepti kartupeļi, kuru mīkstums sajaukts ar krējumu, sviestu un čedaru, iepildīts atpakaļ mizās un apbrūnināts zem grila.",
+  "category": "side",
+  "servings": 4,
+  "time_active_min": 25,
+  "time_total_min": 100,
+  "kcal": 480,
+  "protein_g": 14,
+  "carbs_g": 48,
+  "fat_g": 26,
+  "tags": [
+    "vegetarian",
+    "oven",
+    "comfort",
+    "kids",
+    "gluten_free"
+  ],
+  "est_cost_eur": 5.7,
+  "ingredients": [
+    {
+      "name": "Kartupeļi (lieli, miltainie)",
+      "qty": "4 gab. (~1 kg)",
+      "category": "produce"
+    },
+    {
+      "name": "Augu eļļa",
+      "qty": "1 ēd.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Sviests",
+      "qty": "30 g",
+      "category": "dairy"
+    },
+    {
+      "name": "Piens",
+      "qty": "120 ml (vai mazāk)",
+      "category": "dairy"
+    },
+    {
+      "name": "Skābais krējums 20%",
+      "qty": "120 g",
+      "category": "dairy"
+    },
+    {
+      "name": "Čedaras siers",
+      "qty": "115 g",
+      "category": "dairy"
+    },
+    {
+      "name": "Sāls",
+      "qty": "½ tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Melnie pipari (malti)",
+      "qty": "šķipsna",
+      "category": "condiments"
+    },
+    {
+      "name": "Paprika",
+      "qty": "1 gab. (pēc izvēles)",
+      "category": "produce"
+    },
+    {
+      "name": "Zaļie sīpolloki",
+      "qty": "½ saišķa (pēc izvēles)",
+      "category": "produce"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Uzkarsē cepeškrāsni līdz 200 °C.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Kartupeļus nomazgā, nosusina un mizas ieziež ar eļļu, lai tās kļūtu kraukšķīgas.",
+      "timer_min": null
+    },
+    {
+      "n": 3,
+      "text": "Cep, līdz kartupeļi ir pilnīgi mīksti.",
+      "timer_min": 60
+    },
+    {
+      "n": 4,
+      "text": "Uzmanīgi izņem un ļauj atdzist.",
+      "timer_min": 10
+    },
+    {
+      "n": 5,
+      "text": "Kartupeļus pārgriež gareniski uz pusēm un ar tējkaroti izkasa mīkstumu, atstājot tikai mizas 'laiviņas'.",
+      "timer_min": null
+    },
+    {
+      "n": 6,
+      "text": "Mīkstumu ar dakšiņu saspaida gludu un iemaisa sviestu, skābo krējumu, rīvētu čedaru, sāli, piparus un pakāpeniski pienu — masai jābūt drīzāk stingrai nekā šķidrai.",
+      "timer_min": null
+    },
+    {
+      "n": 7,
+      "text": "Masu ar karoti vai konditorejas maisiņu iepilda mizās; ja vēlas, pārkaisa sakapātu papriku un sīpollokus (gaļēdājiem arī ceptu bekonu).",
+      "timer_min": null
+    },
+    {
+      "n": 8,
+      "text": "Ieslēdz cepeškrāsns grilu un grilē, līdz virsa vietām brūna un kraukšķīga.",
+      "timer_min": 12
+    }
+  ],
+  "photo_query": "twice baked potatoes",
+  "source": {
+    "title": "Cookbook:Twice-Baked Potatoes I",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Twice-Baked_Potatoes_I",
+    "revid": 4525577,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, pārrēķināta metriskajās mērvienībās un °C; bekons atstāts kā neobligāta piedeva, lai ēdiens būtu veģetārs; russet kartupeļu vietā lieli miltainie kartupeļi."
+}

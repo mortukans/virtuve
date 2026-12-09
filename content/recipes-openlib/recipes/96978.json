@@ -1,0 +1,92 @@
+{
+  "pageid": 96978,
+  "title": "Skotu kartupeļu plācenīši (tattie scones)",
+  "summary": "Plāni, mīksti kartupeļu biezeņa un miltu plācenīši, ātri apcepti sviestā — skotu brokastu klasika kopā ar ceptām olām un bekonu.",
+  "category": "breakfast",
+  "servings": 6,
+  "time_active_min": 35,
+  "time_total_min": 90,
+  "kcal": 375,
+  "protein_g": 7,
+  "carbs_g": 57,
+  "fat_g": 13,
+  "tags": [
+    "cheap",
+    "vegetarian",
+    "comfort",
+    "make_ahead"
+  ],
+  "est_cost_eur": 2.5,
+  "ingredients": [
+    {
+      "name": "Miltaini kartupeļi",
+      "qty": "1 kg",
+      "category": "produce"
+    },
+    {
+      "name": "Sviests",
+      "qty": "90 g",
+      "category": "dairy"
+    },
+    {
+      "name": "Kviešu milti",
+      "qty": "225 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Sāls",
+      "qty": "1 tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Melnie pipari",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Kartupeļus nomizo, sagriež vienādos gabalos un vāra sālītā ūdenī, līdz mīksti.",
+      "timer_min": 20
+    },
+    {
+      "n": 2,
+      "text": "Kartupeļus rūpīgi nokāš un uz brīdi liek atpakaļ karstajā katlā, lai tie apžūst.",
+      "timer_min": 2
+    },
+    {
+      "n": 3,
+      "text": "Sastampā kartupeļus ar 50 g sviesta, sāli un pipariem — bez piena vai cita šķidruma. Ļauj biezenim pilnībā atdzist.",
+      "timer_min": 30
+    },
+    {
+      "n": 4,
+      "text": "Atdzisušajā biezenī iemaisa miltus un 20 g izkausēta sviesta, līdz izveidojas gluda mīkla.",
+      "timer_min": null
+    },
+    {
+      "n": 5,
+      "text": "Uz miltotas virsmas mīklu izrullē apmēram 5 mm biezumā, izgriež apļus un katru sagriež četros trīsstūros (apmēram 7–8 cm garos).",
+      "timer_min": null
+    },
+    {
+      "n": 6,
+      "text": "Pannu viegli ieziež ar sviestu un cep plācenīšus porcijās, līdz abas puses zeltainas.",
+      "timer_min": 4
+    },
+    {
+      "n": 7,
+      "text": "Pasniedz uzreiz ar aukstu sviestu vai kā daļu no brokastīm ar ceptām olām un bekonu. Atlikušos var glabāt ledusskapī vai sasaldēt un vēlāk uzsildīt pannā.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "tattie scones potato scones",
+  "source": {
+    "title": "Cookbook:Tattie Scones",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Tattie_Scones",
+    "revid": 4518310,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, mērvienības metriskas; oriģinālā nenorādītie sviesta un miltu daudzumi noteikti pēc tradicionālām proporcijām."
+}

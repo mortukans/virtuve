@@ -1,0 +1,87 @@
+{
+  "pageid": 141020,
+  "title": "Eton mess – zemenes ar bezē, putukrējumu un jogurtu",
+  "summary": "Angļu vasaras deserts no zemenēm, salauztām bezē un vaniļas putukrējuma ar grieķu jogurtu — gatavs desmit minūtēs bez cepšanas.",
+  "category": "dessert",
+  "servings": 4,
+  "time_active_min": 10,
+  "time_total_min": 10,
+  "kcal": 420,
+  "protein_g": 5,
+  "carbs_g": 40,
+  "fat_g": 27,
+  "tags": [
+    "fast",
+    "kids",
+    "vegetarian",
+    "gluten_free"
+  ],
+  "est_cost_eur": 8.5,
+  "ingredients": [
+    {
+      "name": "Zemenes",
+      "qty": "500 g",
+      "category": "produce"
+    },
+    {
+      "name": "Bezē",
+      "qty": "4 vidējas (~60 g)",
+      "category": "snacks"
+    },
+    {
+      "name": "Saldais krējums 33%",
+      "qty": "280 ml",
+      "category": "dairy"
+    },
+    {
+      "name": "Pūdercukurs",
+      "qty": "50 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Vaniļas ekstrakts",
+      "qty": "2 tēj.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Grieķu jogurts",
+      "qty": "150 g",
+      "category": "dairy"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Zemenes noskalo, noņem kātiņus un pārgriež uz pusēm.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Bezē salauž ne pārāk sīkos gabalos un ieber bļodā.",
+      "timer_min": null
+    },
+    {
+      "n": 3,
+      "text": "Saldo krējumu ar vaniļu un pūdercukuru saputo samērā stingrās putās.",
+      "timer_min": null
+    },
+    {
+      "n": 4,
+      "text": "Putukrējumā saudzīgi iecilā jogurtu, zemenes un bezē gabaliņus, cenšoties bezē nesasmalcināt.",
+      "timer_min": null
+    },
+    {
+      "n": 5,
+      "text": "Uzreiz sadala bļodiņās vai glāzēs un pasniedz.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "eton mess",
+  "source": {
+    "title": "Cookbook:Strawberry and Yogurt Eton Mess",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Strawberry_and_Yogurt_Eton_Mess",
+    "revid": 4587373,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski; britu dubultkrējuma vietā saldais krējums 33%, vaniļas daudzums nedaudz samazināts koncentrētākam ekstraktam."
+}

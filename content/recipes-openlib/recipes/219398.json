@@ -1,0 +1,150 @@
+{
+  "pageid": 219398,
+  "title": "Saldskābā cūkgaļa ķīniešu gaumē",
+  "summary": "Marinēti cūkgaļas gabaliņi olu-cietes apvalkā, ātri apcepti vokā un apvīti saldskābā kečupa mērcē, ar rīsiem.",
+  "category": "pork",
+  "servings": 4,
+  "time_active_min": 35,
+  "time_total_min": 160,
+  "kcal": 630,
+  "protein_g": 38,
+  "carbs_g": 68,
+  "fat_g": 23,
+  "tags": [
+    "high_protein",
+    "kids"
+  ],
+  "est_cost_eur": 9.5,
+  "ingredients": [
+    {
+      "name": "Cūkgaļas karbonāde bez kaula",
+      "qty": "600 g",
+      "category": "meat"
+    },
+    {
+      "name": "Sausais šerijs vai ķīniešu rīsu vīns",
+      "qty": "3 ēd.k.",
+      "category": "drinks"
+    },
+    {
+      "name": "Sojas mērce",
+      "qty": "3 ēd.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Kukurūzas ciete",
+      "qty": "4 tēj.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Kečups",
+      "qty": "60 ml",
+      "category": "condiments"
+    },
+    {
+      "name": "Rīsu vai ābolu etiķis",
+      "qty": "2 ēd.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Vusteršīras mērce",
+      "qty": "1 ēd.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Čili-ķiploku mērce",
+      "qty": "½ tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Cukurs",
+      "qty": "1 ēd.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Olas",
+      "qty": "1 gab.",
+      "category": "dairy"
+    },
+    {
+      "name": "Neitrāla eļļa",
+      "qty": "60 ml",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Svaigs ingvers",
+      "qty": "1 tēj.k. sasmalcināts",
+      "category": "produce"
+    },
+    {
+      "name": "Ķiploki",
+      "qty": "1 tēj.k. sasmalcināti",
+      "category": "produce"
+    },
+    {
+      "name": "Svaigs koriandrs (pēc vēlēšanās)",
+      "qty": "1 ēd.k.",
+      "category": "produce"
+    },
+    {
+      "name": "Rīsi",
+      "qty": "300 g",
+      "category": "pantry_dry"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Gaļu sagriez 2,5 cm kvadrātos un viegli izklapē plānāku.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Bļodā sajauc šeriju, 2 ēd.k. sojas mērces un 2 tēj.k. cietes, iemaisi gaļu un liec ledusskapī uz 2 stundām vai pa nakti.",
+      "timer_min": 120
+    },
+    {
+      "n": 3,
+      "text": "Rīsus vāri pēc iepakojuma norādēm. Atsevišķi sajauc mērcei kečupu, etiķi, 1 ēd.k. sojas mērces, Vusteršīras mērci, čili mērci un cukuru.",
+      "timer_min": 15
+    },
+    {
+      "n": 4,
+      "text": "Gaļu nolej no liekā šķidruma. Sakul olu ar atlikušajām 2 tēj.k. cietes un labi apvāļā gaļu.",
+      "timer_min": null
+    },
+    {
+      "n": 5,
+      "text": "Vokā uzkarsē 2 ēd.k. eļļas un cep pusi gaļas apmēram 2 minūtes, līdz tā iekšā vairs nav rozā. Izņem un tāpat apcep otru pusi atlikušajā eļļā.",
+      "timer_min": 4
+    },
+    {
+      "n": 6,
+      "text": "Gaļu noliec malā, pannas taukus izlej.",
+      "timer_min": null
+    },
+    {
+      "n": 7,
+      "text": "Vokā apcep ingveru un ķiplokus, maisot, līdz tie smaržo.",
+      "timer_min": 1
+    },
+    {
+      "n": 8,
+      "text": "Ieliec gaļu, pielej mērci (atkāpies — tvaiki ir asi) un maisi, līdz gaļa vienmērīgi pārklāta.",
+      "timer_min": 2
+    },
+    {
+      "n": 9,
+      "text": "Pārkaisi koriandru un pasniedz uzreiz ar rīsiem.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "sweet and sour pork",
+  "source": {
+    "title": "Cookbook:Sweet and Sour Chinese Pork",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Sweet_and_Sour_Chinese_Pork",
+    "revid": 4519023,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, mērvienības metriskās; 'viena karbonāde uz personu' aizstāta ar 600 g četriem; pievienoti rīsi pasniegšanai."
+}

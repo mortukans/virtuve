@@ -1,0 +1,127 @@
+{
+  "pageid": 77142,
+  "title": "Bløtkake – norvēģu ogu un putukrējuma torte",
+  "summary": "Gaisīgs biskvīts trīs kārtās ar aveņu ievārījumu, persikiem un vaniļas krēmu, pārklāts ar putukrējumu un ogām — Norvēģijas svētku un dzimšanas dienu torte.",
+  "category": "dessert",
+  "servings": 12,
+  "time_active_min": 45,
+  "time_total_min": 210,
+  "kcal": 330,
+  "protein_g": 5,
+  "carbs_g": 39,
+  "fat_g": 17,
+  "tags": [
+    "kids",
+    "vegetarian",
+    "make_ahead",
+    "oven"
+  ],
+  "est_cost_eur": 11.0,
+  "ingredients": [
+    {
+      "name": "Olas",
+      "qty": "4 gab.",
+      "category": "dairy"
+    },
+    {
+      "name": "Cukurs",
+      "qty": "130 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Kviešu milti",
+      "qty": "100 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Cepamais pulveris",
+      "qty": "1 tēj.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Aveņu ievārījums",
+      "qty": "150 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Persiki konservos (šķēlēs)",
+      "qty": "1 bundža (~410 g)",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Vaniļas pudiņa pulveris",
+      "qty": "1 paciņa",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Piens",
+      "qty": "400 ml",
+      "category": "dairy"
+    },
+    {
+      "name": "Saldais krējums 33%",
+      "qty": "500 ml",
+      "category": "dairy"
+    },
+    {
+      "name": "Ogas (mellenes, jāņogas, avenes)",
+      "qty": "200 g",
+      "category": "produce"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Uzsilda cepeškrāsni līdz 170 °C. Apmēram 22 cm apaļu formu ieziež un pamatni izklāj ar cepampapīru.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Olas ar 100 g cukura putojot sakuļ ļoti biezās, gaišās putās.",
+      "timer_min": 8
+    },
+    {
+      "n": 3,
+      "text": "Putās izsijā miltus kopā ar cepamo pulveri un saudzīgi iecilā.",
+      "timer_min": null
+    },
+    {
+      "n": 4,
+      "text": "Mīklu ielej formā un cep, līdz biskvīts zeltains un iesprausts irbulis iznāk sauss. Pirmās 25 minūtes krāsns durvis neatver.",
+      "timer_min": 35
+    },
+    {
+      "n": 5,
+      "text": "Biskvītu pilnībā atdzesē uz restītes un izņem no formas. Pa to laiku pagatavo vaniļas krēmu no pudiņa pulvera, 400 ml piena un 2 ēd.k. cukura pēc iepakojuma norādēm un atdzesē.",
+      "timer_min": 60
+    },
+    {
+      "n": 6,
+      "text": "Biskvītu horizontāli pārgriež trīs kārtās. Persikus nokāš, sulu saglabājot, un katru kārtu apslaka ar persiku sulu.",
+      "timer_min": null
+    },
+    {
+      "n": 7,
+      "text": "Divas kārtas pārziež ar ievārījumu, pārklāj ar persiku šķēlēm un vaniļas krēmu, saliek vienu uz otras un virsū liek trešo kārtu.",
+      "timer_min": null
+    },
+    {
+      "n": 8,
+      "text": "Saldo krējumu saputo ar atlikušo cukuru un pārklāj visu torti, arī sānus.",
+      "timer_min": null
+    },
+    {
+      "n": 9,
+      "text": "Rotā ar ogām un pirms pasniegšanas ļauj tortei ievilkties ledusskapī.",
+      "timer_min": 60
+    }
+  ],
+  "photo_query": "bløtkake",
+  "source": {
+    "title": "Cookbook:Bløtkake (Norwegian Berries and Cream Cake)",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Bløtkake_(Norwegian_Berries_and_Cream_Cake)",
+    "revid": 4587317,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski; nenorādītie pildījuma daudzumi noteikti, vaniļas krēms pagatavots no Latvijā pieejamā pudiņa pulvera, pievienota ievilkšanās ledusskapī."
+}

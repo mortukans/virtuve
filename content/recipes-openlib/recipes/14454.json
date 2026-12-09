@@ -1,0 +1,116 @@
+{
+  "pageid": 14454,
+  "title": "Mīdijas sviesta un šalotu mērcē (moules marinière)",
+  "summary": "Franču klasika: mīdijas, tvaicētas baltvīnā ar sviestā ceptām šalotēm un ķiploku, pārkaisītas ar pētersīļiem.",
+  "category": "fish",
+  "servings": 4,
+  "time_active_min": 30,
+  "time_total_min": 30,
+  "kcal": 540,
+  "protein_g": 29,
+  "carbs_g": 49,
+  "fat_g": 25,
+  "tags": [
+    "fast",
+    "one_pan",
+    "high_protein"
+  ],
+  "est_cost_eur": 21.5,
+  "ingredients": [
+    {
+      "name": "Mīdijas",
+      "qty": "2 kg",
+      "category": "fish"
+    },
+    {
+      "name": "Šalotes",
+      "qty": "6 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Ķiploki",
+      "qty": "1 daiviņa",
+      "category": "produce"
+    },
+    {
+      "name": "Sviests",
+      "qty": "60 g",
+      "category": "dairy"
+    },
+    {
+      "name": "Sausais baltvīns",
+      "qty": "150 ml",
+      "category": "drinks"
+    },
+    {
+      "name": "Lauru lapa",
+      "qty": "½ gab.",
+      "category": "condiments"
+    },
+    {
+      "name": "Pētersīļi",
+      "qty": "1 saujiņa (~15 g)",
+      "category": "produce"
+    },
+    {
+      "name": "Sāls",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    },
+    {
+      "name": "Melnie pipari",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    },
+    {
+      "name": "Bagete",
+      "qty": "1 gab.",
+      "category": "bakery"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Mīdijas noskalo aukstā ūdenī un noņem 'bārdiņas'. Izmet tās, kurām saplīsis čaulas vāks vai kuras pēc piesitiena neaizveras.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Lielā katlā sviestā cep sakapātās šalotes un ķiploku, līdz tie zeltaini.",
+      "timer_min": 5
+    },
+    {
+      "n": 3,
+      "text": "Pielej vīnu un pievieno lauru lapu.",
+      "timer_min": null
+    },
+    {
+      "n": 4,
+      "text": "Ber katlā mīdijas, pievieno sāli un daudz piparu, uzliec vāku.",
+      "timer_min": null
+    },
+    {
+      "n": 5,
+      "text": "Karsē uz vidēji stipras uguns 6–8 minūtes, laiku pa laikam sakratot katlu, līdz čaulas atvērušās.",
+      "timer_min": 7
+    },
+    {
+      "n": 6,
+      "text": "Mīdijas, kas nav atvērušās, izmet.",
+      "timer_min": null
+    },
+    {
+      "n": 7,
+      "text": "Lej mīdijas ar mērci sasildītās bļodās, pārkaisi sakapātus pētersīļus un pasniedz ar bageti.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "moules marinières",
+  "source": {
+    "title": "Cookbook:Mussels in Onion and Butter Sauce (Moules Mariniere)",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Mussels_in_Onion_and_Butter_Sauce_(Moules_Mariniere)",
+    "revid": 4630365,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, mērvienības metriskās; avotā nekonsekventi minētā šerija vietā sausais baltvīns (kā klasiskajā receptē); viss gatavots vienā katlā; pievienota bagete."
+}

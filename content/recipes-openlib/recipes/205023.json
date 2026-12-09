@@ -1,0 +1,40 @@
+{
+  "pageid": 205023,
+  "title": "Zivs fileja parmezāna kārtiņā",
+  "summary": "Baltās zivs filejas kraukšķīgā ķiploku grauzdiņu un parmezāna apvalkā, ceptas cepeškrāsnī tikai 12 minūtes.",
+  "category": "fish",
+  "servings": 4,
+  "time_active_min": 10,
+  "time_total_min": 25,
+  "kcal": 345,
+  "protein_g": 33,
+  "carbs_g": 9,
+  "fat_g": 20,
+  "tags": ["fast", "high_protein", "oven", "kids"],
+  "est_cost_eur": 11,
+  "ingredients": [
+    {"name": "Baltās zivs fileja (tilapija, heks vai menca)", "qty": "4 gab. (~600 g)", "category": "fish"},
+    {"name": "Grauzdiņi ar ķiploku", "qty": "50 g", "category": "snacks"},
+    {"name": "Parmezāns", "qty": "30 g", "category": "dairy"},
+    {"name": "Sviests", "qty": "30 g", "category": "dairy"},
+    {"name": "Olīveļļa", "qty": "2 ēd.k.", "category": "condiments"},
+    {"name": "Sāls", "qty": "1/2 tēj.k.", "category": "condiments"},
+    {"name": "Melnie pipari", "qty": "1/2 tēj.k.", "category": "condiments"},
+    {"name": "Kajēnas pipari", "qty": "1/4 tēj.k.", "category": "condiments"},
+    {"name": "Citrons", "qty": "1 gab.", "category": "produce"}
+  ],
+  "steps": [
+    {"n": 1, "text": "Uzsildi cepeškrāsni līdz 200 °C un plakanu cepamo pannu viegli ieeļļo ar olīveļļu.", "timer_min": null},
+    {"n": 2, "text": "Grauzdiņus smalki sasmalcini (maisiņā ar mīklas rulli vai blenderī) un sajauc ar rīvētu parmezānu, sāli, melnajiem un kajēnas pipariem.", "timer_min": null},
+    {"n": 3, "text": "Izkausē sviestu. Zivs filejas nosusini ar papīra dvieli un no abām pusēm apziedi ar sviestu.", "timer_min": null},
+    {"n": 4, "text": "Filejas abās pusēs apviļā siera maisījumā, viegli piespiežot, un ļauj nostāvēt, lai apvalks pielīp.", "timer_min": 2},
+    {"n": 5, "text": "Sakārto filejas pannā un apslaki ar atlikušo olīveļļu.", "timer_min": null},
+    {"n": 6, "text": "Cep, līdz zivs kļūst necaurspīdīga un viegli šķeļas ar dakšiņu.", "timer_min": 12},
+    {"n": 7, "text": "Pasniedz siltu ar citrona daiviņām.", "timer_min": null}
+  ],
+  "photo_query": "parmesan crusted fish fillet",
+  "source": {"title": "Cookbook:Parmesan Encrusted Tilapia",
+             "url": "https://en.wikibooks.org/wiki/Cookbook:Parmesan_Encrusted_Tilapia",
+             "revid": 4533590, "license": "CC BY-SA 4.0"},
+  "changes": "Tulkota latviski, °C; nesamērīgi lielie sāls, piparu un kajēnas daudzumi (pa ēdamkarotei) samazināti; filejas netiek iemērktas eļļā, bet apslacītas, lai apvalks nenokrīt; tilapijas vietā der jebkura baltā zivs; pievienots citrons."
+}

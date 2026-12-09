@@ -1,0 +1,131 @@
+{
+  "pageid": 21716,
+  "title": "Liellopa gaļas tako",
+  "summary": "Ar kumīnu un čili pagatavota maltā gaļa siltās tortiljās ar sieru un svaigām piedevām — katrs saliek savu.",
+  "category": "beef",
+  "servings": 4,
+  "time_active_min": 25,
+  "time_total_min": 25,
+  "kcal": 630,
+  "protein_g": 33,
+  "carbs_g": 30,
+  "fat_g": 42,
+  "tags": [
+    "fast",
+    "kids",
+    "high_protein"
+  ],
+  "est_cost_eur": 17.5,
+  "ingredients": [
+    {
+      "name": "Liellopa maltā gaļa",
+      "qty": "500 g",
+      "category": "meat"
+    },
+    {
+      "name": "Mazās kukurūzas tortiljas vai tako čaulas",
+      "qty": "8–12 gab.",
+      "category": "bakery"
+    },
+    {
+      "name": "Malts kumīns",
+      "qty": "2 tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Čili pulveris",
+      "qty": "1 tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Sāls",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    },
+    {
+      "name": "Sīpols",
+      "qty": "1 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Svaigs koriandrs",
+      "qty": "1 saišķis",
+      "category": "produce"
+    },
+    {
+      "name": "Laims",
+      "qty": "1 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Čedaras siers",
+      "qty": "100 g",
+      "category": "dairy"
+    },
+    {
+      "name": "Tomāti",
+      "qty": "2 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Aisberga salāti vai Ķīnas kāposti",
+      "qty": "¼ galviņas",
+      "category": "produce"
+    },
+    {
+      "name": "Skābais krējums",
+      "qty": "150 g",
+      "category": "dairy"
+    },
+    {
+      "name": "Salsa vai asā mērce",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Sagatavo piedevas: sakapā tomātus, salātus, sīpolu un koriandru, sarīvē sieru, laimu sagriez daiviņās. Saliec visu atsevišķās bļodiņās.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Plašā pannā uz lielas uguns cep malto gaļu, to sadrupinot, līdz brūna. Ja tauku daudz, tos nolej.",
+      "timer_min": 8
+    },
+    {
+      "n": 3,
+      "text": "Pievieno kumīnu, čili pulveri, sāli un sauju sakapāta sīpola, cep vēl 3 minūtes.",
+      "timer_min": 3
+    },
+    {
+      "n": 4,
+      "text": "Tortiljas sildi sausā pannā vai mikroviļņu krāsnī pa 15 sekundēm, apgriežot, un turi apsegtas; tako čaulas sildi pēc iepakojuma norādēm.",
+      "timer_min": null
+    },
+    {
+      "n": 5,
+      "text": "Karsto gaļu liec tortiljās; mīkstās kukurūzas tortiljas der likt divkārt.",
+      "timer_min": null
+    },
+    {
+      "n": 6,
+      "text": "Pārkaisi sieru — karstā gaļa to nedaudz izkausēs.",
+      "timer_min": null
+    },
+    {
+      "n": 7,
+      "text": "Pasniedz ar piedevām, salsu, krējumu un laima daiviņām, lai katrs papildina savu tako pēc garšas.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "tacos",
+  "source": {
+    "title": "Cookbook:Tacos",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Tacos",
+    "revid": 4518778,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski; nenoteiktie daudzumi aizstāti ar konkrētiem 4 porcijām; melnās olīvas, spināti un sēnes izlaisti, piedevas pielāgotas Latvijā pieejamām."
+}

@@ -1,0 +1,136 @@
+{
+  "pageid": 193240,
+  "title": "Aknas ar sīpoliem un kartupeļu biezeni",
+  "summary": "Ātri ceptas aknas miltos ar mīkstiem sīpoliem, pannas mērci un sviestainu kartupeļu biezeni.",
+  "category": "beef",
+  "servings": 4,
+  "time_active_min": 40,
+  "time_total_min": 45,
+  "kcal": 600,
+  "protein_g": 36,
+  "carbs_g": 66,
+  "fat_g": 21,
+  "tags": [
+    "cheap",
+    "high_protein",
+    "comfort"
+  ],
+  "est_cost_eur": 7.5,
+  "ingredients": [
+    {
+      "name": "Kartupeļi",
+      "qty": "1 kg",
+      "category": "produce"
+    },
+    {
+      "name": "Sīpols",
+      "qty": "2 lieli",
+      "category": "produce"
+    },
+    {
+      "name": "Saulespuķu eļļa",
+      "qty": "3 ēd.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Zaļie zirnīši, saldēti",
+      "qty": "400 g",
+      "category": "frozen"
+    },
+    {
+      "name": "Kviešu milti",
+      "qty": "3 ēd.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Sāls",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    },
+    {
+      "name": "Melnie pipari",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    },
+    {
+      "name": "Sviests",
+      "qty": "30 g",
+      "category": "dairy"
+    },
+    {
+      "name": "Piens",
+      "qty": "100 ml",
+      "category": "dairy"
+    },
+    {
+      "name": "Liellopa aknas",
+      "qty": "500 g",
+      "category": "meat"
+    },
+    {
+      "name": "Vusteršīras mērce (pēc vēlēšanās)",
+      "qty": "1 ēd.k.",
+      "category": "condiments"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Kartupeļus nomazgā, nomizo un vāri sālītā ūdenī, līdz mīksti.",
+      "timer_min": 20
+    },
+    {
+      "n": 2,
+      "text": "Tikmēr lielā pannā eļļā uz lēnas uguns cep plānās pusripās sagrieztos sīpolus, līdz tie mīksti un zeltaini.",
+      "timer_min": 15
+    },
+    {
+      "n": 3,
+      "text": "Zirnīšus novāri 3–4 minūtes, šķīvī sajauc miltus ar sāli un pipariem aknu apviļāšanai.",
+      "timer_min": 4
+    },
+    {
+      "n": 4,
+      "text": "Kartupeļus nokāš un saspaid biezenī ar sviestu un pienu. Uzliec vāku, lai paliek silti.",
+      "timer_min": null
+    },
+    {
+      "n": 5,
+      "text": "Sīpolus ar caurduri izņem no pannas, eļļu atstāj pannā. Pannu sakarsē līdz maksimumam, vajadzības gadījumā pielej vēl eļļu.",
+      "timer_min": null
+    },
+    {
+      "n": 6,
+      "text": "Aknu šķēles apviļā miltos un nekavējoties liec karstajā pannā; nepārpildi to — cep divās partijās.",
+      "timer_min": null
+    },
+    {
+      "n": 7,
+      "text": "Cep apmēram 1 minūti katrā pusē, lai aknas iekšā vēl viegli rozā; piecepumus pannā nenokasi.",
+      "timer_min": 2
+    },
+    {
+      "n": 8,
+      "text": "Aknas liec uz siltiem šķīvjiem kopā ar biezeni un zirnīšiem.",
+      "timer_min": null
+    },
+    {
+      "n": 9,
+      "text": "Pannā atpakaļ liec sīpolus, pievieno Vusteršīras mērci un, enerģiski maisot, pielej ap 200 ml karsta ūdens (der dārzeņu novārījums), lai izšķīdinātu piecepumus un mērce sabiezētu.",
+      "timer_min": 3
+    },
+    {
+      "n": 10,
+      "text": "Karsto sīpolu mērci lej pāri aknām un pasniedz uzreiz.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "liver and onions",
+  "source": {
+    "title": "Cookbook:Liver and Onions",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Liver_and_Onions",
+    "revid": 4524000,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, mērvienības metriskās; precizēti daudzumi; 'Henderson's relish' vietā Vusteršīras mērce, zaļie dārzeņi — saldēti zirnīši."
+}

@@ -1,0 +1,98 @@
+{
+  "pageid": 18904,
+  "title": "Portobello sēnes ar olu pildījumu",
+  "summary": "Lielas portobello sēņu cepurītes, pildītas ar saputotām olām un parmezānu un ceptas cepeškrāsnī — vieglas brokastis bez miltiem.",
+  "category": "breakfast",
+  "servings": 2,
+  "time_active_min": 10,
+  "time_total_min": 30,
+  "kcal": 305,
+  "protein_g": 23,
+  "carbs_g": 6,
+  "fat_g": 21,
+  "tags": [
+    "vegetarian",
+    "gluten_free",
+    "high_protein",
+    "oven",
+    "light"
+  ],
+  "est_cost_eur": 5.5,
+  "ingredients": [
+    {
+      "name": "Portobello sēnes",
+      "qty": "4 lielas",
+      "category": "produce"
+    },
+    {
+      "name": "Olas",
+      "qty": "4 gab.",
+      "category": "dairy"
+    },
+    {
+      "name": "Olīveļļa",
+      "qty": "1 ēd.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Parmezāns",
+      "qty": "30 g",
+      "category": "dairy"
+    },
+    {
+      "name": "Sāls",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    },
+    {
+      "name": "Melnie pipari",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Uzsilda cepeškrāsni līdz 180 °C.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Sēnes noslauka ar mitru drāniņu, izgriež un izmet kātiņus. Cepurīšu ārpusi apsmērē ar olīveļļu.",
+      "timer_min": null
+    },
+    {
+      "n": 3,
+      "text": "Sēnes ar lāpstiņām uz augšu izkārto uz cepamās plāts un iepriekš apcep, lai tās nedaudz atlaiž sulu.",
+      "timer_min": 8
+    },
+    {
+      "n": 4,
+      "text": "Pa to laiku olas saputo ar sāli un pipariem.",
+      "timer_min": null
+    },
+    {
+      "n": 5,
+      "text": "Izlej no sēnēm sakrājušos šķidrumu un piepilda cepurītes ar olu masu.",
+      "timer_min": null
+    },
+    {
+      "n": 6,
+      "text": "Pārkaisa ar rīvētu parmezānu un cep, līdz olas pilnībā sarecējušas.",
+      "timer_min": 12
+    },
+    {
+      "n": 7,
+      "text": "Pasniedz uzreiz, pēc vēlēšanās ar zaļumiem un grauzdiņiem.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "portobello mushroom baked egg",
+  "source": {
+    "title": "Cookbook:Portobello Eggs",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Portobello_Eggs",
+    "revid": 4610398,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, temperatūra pārrēķināta °C; pievienota sēņu iepriekšēja apcepšana, lai tās izceptos vienlaikus ar olām, un olu daudzums palielināts divām pilnām porcijām."
+}

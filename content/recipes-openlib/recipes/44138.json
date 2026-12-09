@@ -1,0 +1,107 @@
+{
+  "pageid": 44138,
+  "title": "Krāsnī ceptas cūkgaļas karbonādes ar āboliem un ķimenēm",
+  "summary": "Plānas karbonādes ar Dižonas sinepēm, ceptas zem vāka uz ābolu un sīpolu ar medu un ķimenēm — vienkārši un sulīgi.",
+  "category": "pork",
+  "servings": 4,
+  "time_active_min": 10,
+  "time_total_min": 75,
+  "kcal": 350,
+  "protein_g": 30,
+  "carbs_g": 12,
+  "fat_g": 20,
+  "tags": [
+    "oven",
+    "cheap",
+    "gluten_free",
+    "high_protein"
+  ],
+  "est_cost_eur": 7.0,
+  "ingredients": [
+    {
+      "name": "Cūkgaļas karbonādes ar kaulu (6 mm biezas)",
+      "qty": "4 gab. (~800 g)",
+      "category": "meat"
+    },
+    {
+      "name": "Ābols",
+      "qty": "1 vidējs",
+      "category": "produce"
+    },
+    {
+      "name": "Sīpols",
+      "qty": "1 vidējs",
+      "category": "produce"
+    },
+    {
+      "name": "Medus",
+      "qty": "1 ēd.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Ķimenes",
+      "qty": "1 ēd.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Sāls",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    },
+    {
+      "name": "Ķiploku pulveris",
+      "qty": "½ tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Melnie pipari",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    },
+    {
+      "name": "Dižonas sinepes",
+      "qty": "2 ēd.k.",
+      "category": "condiments"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Uzkarsē cepeškrāsni līdz 180 °C.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Ābolam izgriez serdi, ābolu un sīpolu sagriez plānās šķēlēs un izkārto cepamā traukā ar vāku. Pārlej ar medu un pārkaisi pusi ķimeņu.",
+      "timer_min": null
+    },
+    {
+      "n": 3,
+      "text": "Karbonādes apkaisi ar sāli, ķiploku pulveri un pipariem, virspusi apziež ar Dižonas sinepēm.",
+      "timer_min": null
+    },
+    {
+      "n": 4,
+      "text": "Karbonādes liec uz ābolu un sīpolu kārtas un pārkaisi atlikušās ķimenes.",
+      "timer_min": null
+    },
+    {
+      "n": 5,
+      "text": "Uzliec vāku (vai cieši pārklāj ar foliju) un cep 60 minūtes.",
+      "timer_min": 60
+    },
+    {
+      "n": 6,
+      "text": "Pasniedz karbonādes ar ābolu un sīpolu mērci no trauka; labi der vārīti kartupeļi.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "baked pork chops apple",
+  "source": {
+    "title": "Cookbook:Baked Pork Chops",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Baked_Pork_Chops",
+    "revid": 4509174,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, mērvienības metriskās; ķiploku sāls aizstāts ar sāli un ķiploku pulveri; daudzumi 'pēc garšas' precizēti."
+}

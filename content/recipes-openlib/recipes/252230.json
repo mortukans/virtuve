@@ -1,0 +1,117 @@
+{
+  "pageid": 252230,
+  "title": "Gaileņu fritata",
+  "summary": "Cepeškrāsnī cepta olu fritata ar sviestā apceptām gailenēm un čedaras sieru — rudens brokastis ar Latvijas meža sēnēm.",
+  "category": "breakfast",
+  "servings": 3,
+  "time_active_min": 15,
+  "time_total_min": 35,
+  "kcal": 275,
+  "protein_g": 19,
+  "carbs_g": 6,
+  "fat_g": 19,
+  "tags": [
+    "vegetarian",
+    "gluten_free",
+    "high_protein",
+    "oven"
+  ],
+  "est_cost_eur": 6.0,
+  "ingredients": [
+    {
+      "name": "Gailenes",
+      "qty": "200 g",
+      "category": "produce"
+    },
+    {
+      "name": "Sīpols",
+      "qty": "½ gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Sviests",
+      "qty": "10 g",
+      "category": "dairy"
+    },
+    {
+      "name": "Olas",
+      "qty": "6 gab.",
+      "category": "dairy"
+    },
+    {
+      "name": "Piens",
+      "qty": "120 ml",
+      "category": "dairy"
+    },
+    {
+      "name": "Čedaras siers",
+      "qty": "50 g",
+      "category": "dairy"
+    },
+    {
+      "name": "Citronu sula",
+      "qty": "1 tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Sāls",
+      "qty": "½ tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Melnie pipari",
+      "qty": "½ tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Eļļa formas ieziešanai",
+      "qty": "1 tēj.k.",
+      "category": "pantry_dry"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Uzsilda cepeškrāsni līdz 175 °C. Apmēram 20 cm cepamo formu vai mafinu formu ieziež ar eļļu.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Gailenes notīra un rupji sakapā, sīpolu smalki sakapā.",
+      "timer_min": null
+    },
+    {
+      "n": 3,
+      "text": "Pannā izkausē sviestu un apcep gailenes ar sīpolu, līdz šķidrums iztvaikojis un sēnes viegli apbrūnējušas.",
+      "timer_min": 7
+    },
+    {
+      "n": 4,
+      "text": "Bļodā saputo olas ar pienu, citronu sulu, sāli un pipariem, līdz masa viegli putaina — jo ilgāk putos, jo gaisīgāka būs fritata.",
+      "timer_min": null
+    },
+    {
+      "n": 5,
+      "text": "Olu masu ielej formā, vienmērīgi izkārto gailenes un pārkaisa ar rīvētu sieru.",
+      "timer_min": null
+    },
+    {
+      "n": 6,
+      "text": "Cep, līdz vidus sarecējis — pārbauda ar nazi vai dakšiņu.",
+      "timer_min": 18
+    },
+    {
+      "n": 7,
+      "text": "Ļauj mazliet atdzist, sagriež gabalos un pasniedz siltu.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "chanterelle frittata",
+  "source": {
+    "title": "Cookbook:Fall Chanterelle Mushroom Frittata",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Fall_Chanterelle_Mushroom_Frittata",
+    "revid": 4522463,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, mērvienības metriskas; olu baltumu un dzeltenumu vietā veselas olas, palielināts gaileņu daudzums, pievienots sēņu apcepšanas solis un sāls, kas oriģināla sastāvdaļās trūka."
+}

@@ -1,0 +1,132 @@
+{
+  "pageid": 23261,
+  "title": "Vistas parmidžāna ar mocarellu",
+  "summary": "Panētas vistas krūtiņas, ceptas tomātu mērcē zem parmezāna un kūstošas mocarellas — bērnu iecienīts ēdiens ar spageti.",
+  "category": "chicken",
+  "servings": 6,
+  "time_active_min": 30,
+  "time_total_min": 75,
+  "kcal": 890,
+  "protein_g": 70,
+  "carbs_g": 93,
+  "fat_g": 26,
+  "tags": [
+    "kids",
+    "oven",
+    "high_protein",
+    "comfort"
+  ],
+  "est_cost_eur": 19.0,
+  "ingredients": [
+    {
+      "name": "Vistas krūtiņas fileja",
+      "qty": "6 gab. (~1,2 kg)",
+      "category": "meat"
+    },
+    {
+      "name": "Kviešu milti",
+      "qty": "60 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Olas",
+      "qty": "2 gab.",
+      "category": "dairy"
+    },
+    {
+      "name": "Rīvmaize",
+      "qty": "150 g",
+      "category": "bakery"
+    },
+    {
+      "name": "Itāļu garšaugu maisījums",
+      "qty": "1 tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Parmezāns (rīvēts)",
+      "qty": "50 g",
+      "category": "dairy"
+    },
+    {
+      "name": "Sāls",
+      "qty": "½ tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Melnie pipari",
+      "qty": "½ tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Olīveļļa",
+      "qty": "4 ēd.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Tomātu mērce makaroniem",
+      "qty": "500 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Mocarella",
+      "qty": "200 g",
+      "category": "dairy"
+    },
+    {
+      "name": "Spageti",
+      "qty": "500 g",
+      "category": "pantry_dry"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Uzkarsē cepeškrāsni līdz 175 °C. Vistas filejas starp divām pārtikas plēves loksnēm izklapē līdz apmēram 1,5 cm biezumam.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Bļodā sajauc rīvmaizi, garšaugus, sāli, piparus un pusi parmezāna; atsevišķā bļodiņā sakul olas, miltus ieber šķīvī.",
+      "timer_min": null
+    },
+    {
+      "n": 3,
+      "text": "Katru fileju apviļā miltos, tad olā un rīvmaizes maisījumā, labi piespiežot.",
+      "timer_min": null
+    },
+    {
+      "n": 4,
+      "text": "Lielā pannā uz vidēji stipras uguns uzkarsē eļļu un apcep filejas no abām pusēm līdz zeltaini brūnām — cauri tās vēl nav jāizcep.",
+      "timer_min": 6
+    },
+    {
+      "n": 5,
+      "text": "Cepamtraukā ielej pusi mērces, saliec vistu un pārlej ar atlikušo mērci; pārkaisa ar atlikušo parmezānu.",
+      "timer_min": null
+    },
+    {
+      "n": 6,
+      "text": "Cep cepeškrāsnī.",
+      "timer_min": 30
+    },
+    {
+      "n": 7,
+      "text": "Uz katras filejas uzliec mocarellas šķēli un cep vēl, līdz siers izkusis.",
+      "timer_min": 10
+    },
+    {
+      "n": 8,
+      "text": "Pa to laiku spageti vāri sālītā ūdenī pēc iepakojuma norādēm, nokāš un pasniedz kopā ar vistu.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "chicken parmigiana",
+  "source": {
+    "title": "Cookbook:Chicken Parmesan",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Chicken_Parmesan",
+    "revid": 4605274,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, °F pārrēķināti °C, metriskas mērvienības; itāļu garšvielu rīvmaize aizstāta ar parasto rīvmaizi un itāļu garšaugiem, sastāvdaļās iekļauti pasniegšanai paredzētie spageti."
+}

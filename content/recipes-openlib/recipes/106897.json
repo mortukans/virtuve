@@ -1,0 +1,140 @@
+{
+  "pageid": 106897,
+  "title": "Liellopa gaļas fahitas",
+  "summary": "Laima, sojas un kumīna marinādē marinēts liellopa steiks, strauji apcepts un plāni sagriezts, ar paprikām, sīpoliem un tortiljām.",
+  "category": "beef",
+  "servings": 6,
+  "time_active_min": 30,
+  "time_total_min": 100,
+  "kcal": 730,
+  "protein_g": 44,
+  "carbs_g": 61,
+  "fat_g": 34,
+  "tags": [
+    "high_protein",
+    "make_ahead"
+  ],
+  "est_cost_eur": 31.0,
+  "ingredients": [
+    {
+      "name": "Olīveļļa",
+      "qty": "120 ml",
+      "category": "condiments"
+    },
+    {
+      "name": "Sojas mērce",
+      "qty": "80 ml",
+      "category": "condiments"
+    },
+    {
+      "name": "Laimi",
+      "qty": "3 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Čili pārslas",
+      "qty": "1 tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Malts kumīns",
+      "qty": "½ tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Zaļie sīpoli",
+      "qty": "4 stiebri",
+      "category": "produce"
+    },
+    {
+      "name": "Tumšais brūnais cukurs",
+      "qty": "3 ēd.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Liellopa steika gaļa (diafragmas vai sānu gabals)",
+      "qty": "1 kg",
+      "category": "meat"
+    },
+    {
+      "name": "Rapšu eļļa",
+      "qty": "1 ēd.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Sīpoli",
+      "qty": "4 mazi",
+      "category": "produce"
+    },
+    {
+      "name": "Paprikas (sarkanā un zaļā)",
+      "qty": "2 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Kviešu tortiljas",
+      "qty": "12 gab.",
+      "category": "bakery"
+    },
+    {
+      "name": "Tomāti",
+      "qty": "3 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Avokado",
+      "qty": "2 gab.",
+      "category": "produce"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Blenderī gludi sablendē olīveļļu, sojas mērci, divu laimu sulu, čili pārslas, kumīnu, zaļos sīpolus un brūno cukuru.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Gaļu sagriez 3 gabalos, liec aizveramā maisiņā ar marinādi, izspied gaisu un marinē ledusskapī vismaz stundu (vislabāk 24 h).",
+      "timer_min": 60
+    },
+    {
+      "n": 3,
+      "text": "Ļoti stipri uzkarsē čuguna pannu vai grilu. Gaļu izņem no marinādes, nosusina un cep, līdz no vienas puses labi apbrūnējusi, tad apgriez un cep, līdz biezākajā vietā ir vismaz 63 °C.",
+      "timer_min": 8
+    },
+    {
+      "n": 4,
+      "text": "Gaļu noliec uz dēļa, pārklāj ar foliju un ļauj atpūsties.",
+      "timer_min": 5
+    },
+    {
+      "n": 5,
+      "text": "Tajā pašā pannā uzkarsē eļļu, pievieno sīpolu daiviņas un paprikas strēmeles un uz stipras uguns cep, līdz tās mīkstas un vietām apbrūnējušas.",
+      "timer_min": 5
+    },
+    {
+      "n": 6,
+      "text": "Gaļu sagriez pēc iespējas plānās šķēlēs pāri šķiedrām.",
+      "timer_min": null
+    },
+    {
+      "n": 7,
+      "text": "Tortiljas uzsildi sausā pannā vai cepeškrāsnī; tomātus sagriez kubiņos, avokado — šķēlēs, trešo laimu — daiviņās.",
+      "timer_min": 3
+    },
+    {
+      "n": 8,
+      "text": "Pasniedz gaļu un dārzeņus atsevišķos traukos ar tortiljām, tomātiem, avokado un laima daiviņām — katrs pats ietin savu fahitu.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "beef fajitas",
+  "source": {
+    "title": "Cookbook:Beef Fajitas",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Beef_Fajitas",
+    "revid": 4513962,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, °F pārrēķināti °C, tases pārrēķinātas mililitros; kokogļu grila vietā čuguna panna (grils joprojām der), atsevišķo salsas un gvakamoles recepšu vietā svaigi tomāti un avokado."
+}

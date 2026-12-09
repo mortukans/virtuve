@@ -1,0 +1,39 @@
+{
+  "pageid": 4034,
+  "title": "Pasta ar svaigiem tomātiem un baziliku",
+  "summary": "Gatavākie tomāti, ķiploks, baziliks un parmezāns — vienkāršākā itāļu pasta, gatava 25 minūtēs.",
+  "category": "pasta",
+  "servings": 3,
+  "time_active_min": 15,
+  "time_total_min": 25,
+  "kcal": 515,
+  "protein_g": 16,
+  "carbs_g": 82,
+  "fat_g": 14,
+  "tags": ["vegetarian", "fast", "cheap", "kids"],
+  "est_cost_eur": 6.5,
+  "ingredients": [
+    {"name": "Pasta (lielās spirāles, fusilli)", "qty": "300 g", "category": "pantry_dry"},
+    {"name": "Olīveļļa (extra virgin)", "qty": "2 ēd.k.", "category": "condiments"},
+    {"name": "Ķiploki", "qty": "2 lielas daivas", "category": "produce"},
+    {"name": "Tomāti (gatavi)", "qty": "4 lieli (~800 g)", "category": "produce"},
+    {"name": "Baziliks", "qty": "1 sauja", "category": "produce"},
+    {"name": "Parmezāns", "qty": "20 g (4 ēd.k. rīvēta)", "category": "dairy"},
+    {"name": "Sāls", "qty": "pēc garšas", "category": "condiments"},
+    {"name": "Melnie pipari", "qty": "pēc garšas", "category": "condiments"}
+  ],
+  "steps": [
+    {"n": 1, "text": "Lielā katlā uzvāri sālītu ūdeni un vāri pastu al dente — pēc iepakojuma norādēm vai nogaršojot. Mērci gatavo, kamēr pasta vārās.", "timer_min": 11},
+    {"n": 2, "text": "Tomātus sīki sakapā kopā ar mizu un sēklām (vai bez tām, ja vēlies), ķiplokus saspied un sakapā.", "timer_min": null},
+    {"n": 3, "text": "Lielā pannā viegli uzkarsē olīveļļu un cep ķiplokus, līdz tie tik tikko iekrāsojas — nepārcep.", "timer_min": 1},
+    {"n": 4, "text": "Pievieno tomātus un sautē, maisot. Ja izdalās daudz sulas, palielini uguni un nedaudz iztvaicē.", "timer_min": 5},
+    {"n": 5, "text": "Iemaisi saplēstu baziliku un samazini uguni.", "timer_min": null},
+    {"n": 6, "text": "Ar putu karoti pārliec pastu mērcē — nedaudz vārīšanas ūdens nāks par labu. Pievieno sāli un piparus un samaisi.", "timer_min": null},
+    {"n": 7, "text": "Pārliec lielā bļodā un pārkaisi ar rīvētu parmezānu, daļu atstājot galdam.", "timer_min": null}
+  ],
+  "photo_query": "pasta with fresh tomato and basil",
+  "source": {"title": "Cookbook:Tomato Pasta",
+             "url": "https://en.wikibooks.org/wiki/Cookbook:Tomato_Pasta",
+             "revid": 4516489, "license": "CC BY-SA 4.0"},
+  "changes": "Tulkota latviski; tomātu daudzums norādīts gramos; kaloriju vērtība pārrēķināta porcijai (oriģinālā norādītā 700 kcal neatbilst sastāvdaļām)."
+}

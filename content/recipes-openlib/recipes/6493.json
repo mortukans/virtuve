@@ -1,0 +1,103 @@
+{
+  "pageid": 6493,
+  "title": "Kovaim — ungāru biezpiena klimpas",
+  "summary": "Plānas olu mīklas trīsstūra klimpas ar sāļu biezpiena pildījumu, vārītas un pasniegtas ar kausētu sviestu un krējumu.",
+  "category": "vegetarian",
+  "servings": 4,
+  "time_active_min": 45,
+  "time_total_min": 80,
+  "kcal": 535,
+  "protein_g": 29,
+  "carbs_g": 58,
+  "fat_g": 20,
+  "tags": [
+    "vegetarian",
+    "high_protein",
+    "cheap",
+    "comfort",
+    "kids"
+  ],
+  "est_cost_eur": 5.0,
+  "ingredients": [
+    {
+      "name": "Kviešu milti",
+      "qty": "300 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Olas",
+      "qty": "3 gab. (lielas)",
+      "category": "dairy"
+    },
+    {
+      "name": "Ūdens",
+      "qty": "50 ml (pēc vajadzības)",
+      "category": "other"
+    },
+    {
+      "name": "Sāls",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    },
+    {
+      "name": "Biezpiens (sauss)",
+      "qty": "400 g",
+      "category": "dairy"
+    },
+    {
+      "name": "Sviests",
+      "qty": "30 g",
+      "category": "dairy"
+    },
+    {
+      "name": "Skābais krējums 20%",
+      "qty": "pasniegšanai",
+      "category": "dairy"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Sajauc miltus, sāli, olas un tik daudz ūdens, lai izveidotos stingra mīkla. Mīca, līdz tā ir pavisam gluda.",
+      "timer_min": 8
+    },
+    {
+      "n": 2,
+      "text": "Mīklu pārklāj vai ieliek bļodā zem vāka un ļauj atpūsties.",
+      "timer_min": 30
+    },
+    {
+      "n": 3,
+      "text": "Pildījumam biezpienu sastampā ar sāli, līdz tas ir viendabīgs.",
+      "timer_min": null
+    },
+    {
+      "n": 4,
+      "text": "Mīklu izrullē pēc iespējas plānu (2–3 mm) un sagriež ap 7 cm kvadrātos.",
+      "timer_min": null
+    },
+    {
+      "n": 5,
+      "text": "Uz katra kvadrāta liek tējkaroti pildījuma, pārloka pa diagonāli trīsstūrī un malas cieši saspiež.",
+      "timer_min": null
+    },
+    {
+      "n": 6,
+      "text": "Klimpas vāra sālītā ūdenī, līdz tās uzpeld un mīkla ir gatava.",
+      "timer_min": 5
+    },
+    {
+      "n": 7,
+      "text": "Izceļ ar putu karoti, apslaka ar kausētu sviestu un pasniedz karstas ar skābo krējumu (oriģinālā — ar čedaras sieru un kečupu).",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "curd cheese dumplings",
+  "source": {
+    "title": "Cookbook:Kovaim (Hungarian Cheese Dumplings)",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Kovaim_(Hungarian_Cheese_Dumplings)",
+    "revid": 4514673,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, pārrēķināta metriskajās mērvienībās un °C; sausās rikotas vietā biezpiens, ūdens daudzums mīklā samazināts (oriģinālā ½ glāzes kopā ar 3 olām dod pārāk šķidru mīklu), pievienots pasniegšanas ieteikums ar sviestu un krējumu."
+}

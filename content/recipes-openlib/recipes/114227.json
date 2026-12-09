@@ -1,0 +1,136 @@
+{
+  "pageid": 114227,
+  "title": "Cukini pīrāgs ar mocarellu",
+  "summary": "Itāļu stila sāļais pīrāgs ar kraukšķīgu sviesta mīklu un sulīgu cukini, sīpolu, garšaugu un mocarellas pildījumu.",
+  "category": "vegetarian",
+  "servings": 6,
+  "time_active_min": 30,
+  "time_total_min": 75,
+  "kcal": 420,
+  "protein_g": 14,
+  "carbs_g": 27,
+  "fat_g": 28,
+  "tags": [
+    "vegetarian",
+    "oven",
+    "comfort"
+  ],
+  "est_cost_eur": 9.0,
+  "ingredients": [
+    {
+      "name": "Kviešu milti",
+      "qty": "170 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Sāls",
+      "qty": "1 tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Sviests",
+      "qty": "140 g",
+      "category": "dairy"
+    },
+    {
+      "name": "Ūdens (auksts)",
+      "qty": "3–4 ēd.k.",
+      "category": "other"
+    },
+    {
+      "name": "Cukini",
+      "qty": "500 g (3 mazi)",
+      "category": "produce"
+    },
+    {
+      "name": "Sīpols",
+      "qty": "1 gab. (mazs)",
+      "category": "produce"
+    },
+    {
+      "name": "Pētersīļi",
+      "qty": "1 mazs saišķis",
+      "category": "produce"
+    },
+    {
+      "name": "Baziliks (kaltēts)",
+      "qty": "½ tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Melnie pipari (malti)",
+      "qty": "¼ tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Ķiploku pulveris",
+      "qty": "¼ tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Oregano (kaltēts)",
+      "qty": "šķipsna",
+      "category": "condiments"
+    },
+    {
+      "name": "Olas",
+      "qty": "2 gab.",
+      "category": "dairy"
+    },
+    {
+      "name": "Mocarella (rīvēta)",
+      "qty": "225 g",
+      "category": "dairy"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Uzkarsē cepeškrāsni līdz 190 °C.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Bļodā izsijā miltus ar ½ tēj.k. sāls. Iegriež 100 g auksta sviesta, līdz masa atgādina rupjas drupatas, tad pa karotei pievieno aukstu ūdeni un samīca elastīgu mīklu.",
+      "timer_min": null
+    },
+    {
+      "n": 3,
+      "text": "Mīklu izrullē aplī, ieklāj 23–24 cm pīrāga formā, sadursta ar dakšiņu un cep.",
+      "timer_min": 15
+    },
+    {
+      "n": 4,
+      "text": "Lielā katlā izkausē atlikušos 40 g sviesta, pievieno plānās ripiņās grieztus cukini un sakapātu sīpolu un uz vidējas uguns, pa laikam apmaisot, sautē, līdz sīpols ir caurspīdīgs.",
+      "timer_min": 10
+    },
+    {
+      "n": 5,
+      "text": "Iemaisa sakapātus pētersīļus, atlikušo sāli, bazilu, piparus, ķiploku pulveri un oregano, noliek nedaudz atdzist.",
+      "timer_min": null
+    },
+    {
+      "n": 6,
+      "text": "Bļodā sajauc sakultas olas ar rīvētu mocarellu un iemaisa dārzeņos.",
+      "timer_min": null
+    },
+    {
+      "n": 7,
+      "text": "Pildījumu pārlej pamatnē un cep, līdz vidus ir sastindzis.",
+      "timer_min": 20
+    },
+    {
+      "n": 8,
+      "text": "Pasniedz karstu.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "zucchini pie",
+  "source": {
+    "title": "Cookbook:Zucchini Pie",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Zucchini_Pie",
+    "revid": 4605243,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, pārrēķināta metriskajās mērvienībās un °C; augu cepamo tauku (shortening) vietā mīklā izmantots auksts sviests, holandiešu katla vietā parasts katls."
+}

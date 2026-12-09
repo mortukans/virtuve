@@ -1,0 +1,1161 @@
+{
+ "selected": [
+  {
+   "pageid": 42657,
+   "title": "Cookbook:Chicken Tikka Masala",
+   "category": "chicken",
+   "soup": false,
+   "why": "Featured British-Indian favourite, creamy tomato curry"
+  },
+  {
+   "pageid": 74259,
+   "title": "Cookbook:Chicken Paprikash",
+   "category": "chicken",
+   "soup": false,
+   "why": "Hungarian classic with sour cream and dumplings"
+  },
+  {
+   "pageid": 85651,
+   "title": "Cookbook:Chicken Cacciatore",
+   "category": "chicken",
+   "soup": false,
+   "why": "Italian tomato-mushroom braise, simple weeknight dinner"
+  },
+  {
+   "pageid": 110447,
+   "title": "Cookbook:Chicken Tagine with Lemon and Olives",
+   "category": "chicken",
+   "soup": false,
+   "why": "Light Moroccan tagine with lemon and olives"
+  },
+  {
+   "pageid": 42294,
+   "title": "Cookbook:Thai Green Curry with Chicken",
+   "category": "chicken",
+   "soup": false,
+   "why": "Popular Thai curry with coconut milk, quick"
+  },
+  {
+   "pageid": 29911,
+   "title": "Cookbook:Kung Pao Chicken",
+   "category": "chicken",
+   "soup": false,
+   "why": "Well-known Chinese chicken stir-fry with peanuts"
+  },
+  {
+   "pageid": 23261,
+   "title": "Cookbook:Chicken Parmesan",
+   "category": "chicken",
+   "soup": false,
+   "why": "Kid-friendly breaded chicken with tomato and mozzarella"
+  },
+  {
+   "pageid": 32188,
+   "title": "Cookbook:Arroz con Pollo (Rice and Chicken)",
+   "category": "chicken",
+   "soup": false,
+   "why": "One-pot Latin American chicken and rice"
+  },
+  {
+   "pageid": 151999,
+   "title": "Cookbook:Coconut Chicken",
+   "category": "chicken",
+   "soup": false,
+   "why": "Oven-baked coconut-lime chicken with rice"
+  },
+  {
+   "pageid": 203422,
+   "title": "Cookbook:Greek-Style Grilled Chicken",
+   "category": "chicken",
+   "soup": false,
+   "why": "Herby Greek chicken pieces, oven or grill"
+  },
+  {
+   "pageid": 6070,
+   "title": "Cookbook:Rosół (Polish Meat Soup)",
+   "category": "chicken",
+   "soup": true,
+   "why": "Classic Polish chicken broth, familiar in Latvia"
+  },
+  {
+   "pageid": 110202,
+   "title": "Cookbook:Potato and Chicken Stew (Ajiaco)",
+   "category": "chicken",
+   "soup": true,
+   "why": "Hearty Colombian chicken and potato soup"
+  },
+  {
+   "pageid": 205936,
+   "title": "Cookbook:Chicken Soup with Cream and Lemon",
+   "category": "chicken",
+   "soup": true,
+   "why": "Quick creamy lemon chicken soup with vegetables"
+  },
+  {
+   "pageid": 112261,
+   "title": "Cookbook:Mediterranean Green Chicken",
+   "category": "chicken",
+   "soup": false,
+   "why": "Parsley-mustard marinated chicken, easy oven bake"
+  },
+  {
+   "pageid": 214394,
+   "title": "Cookbook:Chicken and Black-eyed Pea Stew",
+   "category": "chicken",
+   "soup": false,
+   "why": "Budget chicken, black-eyed pea and rice stew"
+  },
+  {
+   "pageid": 110964,
+   "title": "Cookbook:Chicken with Orange, Spinach and Cherry Tomatoes",
+   "category": "chicken",
+   "soup": false,
+   "why": "Light sheet-pan chicken with spinach and tomatoes"
+  },
+  {
+   "pageid": 168496,
+   "title": "Cookbook:Bouchée à la Reine",
+   "category": "chicken",
+   "soup": false,
+   "why": "Chicken-mushroom cream ragout in puff pastry shells"
+  },
+  {
+   "pageid": 203924,
+   "title": "Cookbook:Oven-Fried Chicken Breasts",
+   "category": "chicken",
+   "soup": false,
+   "why": "Crispy oven chicken without deep frying, kids"
+  },
+  {
+   "pageid": 205352,
+   "title": "Cookbook:Italian Chicken Rolls",
+   "category": "chicken",
+   "soup": false,
+   "why": "Cheese-stuffed chicken rolls baked in tomato sauce"
+  },
+  {
+   "pageid": 28943,
+   "title": "Cookbook:Pineapple Teriyaki",
+   "category": "chicken",
+   "soup": false,
+   "why": "Sweet-sour pineapple teriyaki chicken with rice"
+  },
+  {
+   "pageid": 25417,
+   "title": "Cookbook:Goulash Soup",
+   "category": "beef",
+   "soup": true,
+   "why": "Hungarian-Austrian goulash soup, a Baltic favourite"
+  },
+  {
+   "pageid": 18241,
+   "title": "Cookbook:Bulgarian Meatball Soup (Supa Topcheta)",
+   "category": "beef",
+   "soup": true,
+   "why": "Meatball and rice soup, like frikadeļu zupa"
+  },
+  {
+   "pageid": 107768,
+   "title": "Cookbook:Hearty Beef Vegetable Soup",
+   "category": "beef",
+   "soup": true,
+   "why": "Chunky beef, vegetable and noodle soup"
+  },
+  {
+   "pageid": 13296,
+   "title": "Cookbook:Swedish Meatballs I",
+   "category": "beef",
+   "soup": false,
+   "why": "Swedish meatballs in cream gravy, family staple"
+  },
+  {
+   "pageid": 63892,
+   "title": "Cookbook:Picadillo (Beef with Potatoes and Tomatoes)",
+   "category": "beef",
+   "soup": false,
+   "why": "Cheap mince, potato and tomato skillet"
+  },
+  {
+   "pageid": 106897,
+   "title": "Cookbook:Beef Fajitas",
+   "category": "beef",
+   "soup": false,
+   "why": "Popular sizzling beef fajitas with tortillas"
+  },
+  {
+   "pageid": 33522,
+   "title": "Cookbook:Table Point Boiled Beef and Vegetables (Tafelspitz)",
+   "category": "beef",
+   "soup": false,
+   "why": "Austrian boiled beef with apple-horseradish sauce"
+  },
+  {
+   "pageid": 178934,
+   "title": "Cookbook:Austrian Meatloaf (Faschierter Braten)",
+   "category": "beef",
+   "soup": false,
+   "why": "Austrian meatloaf with mash, weekday classic"
+  },
+  {
+   "pageid": 178938,
+   "title": "Cookbook:Zwiebelrostbraten with Red Wine Onion Gravy",
+   "category": "beef",
+   "soup": false,
+   "why": "Austrian onion-topped steak with rich gravy"
+  },
+  {
+   "pageid": 107493,
+   "title": "Cookbook:Beef Curry",
+   "category": "beef",
+   "soup": false,
+   "why": "Budget minced beef curry with rice"
+  },
+  {
+   "pageid": 95892,
+   "title": "Cookbook:Greek Moussaka",
+   "category": "beef",
+   "soup": false,
+   "why": "Greek moussaka, a weekend oven bake"
+  },
+  {
+   "pageid": 22970,
+   "title": "Cookbook:Lancashire Hotpot",
+   "category": "beef",
+   "soup": false,
+   "why": "Lamb and potato hotpot, simple oven dish"
+  },
+  {
+   "pageid": 207546,
+   "title": "Cookbook:Meat and Rice-Stuffed Bell Peppers",
+   "category": "beef",
+   "soup": false,
+   "why": "Meat-and-rice stuffed peppers, familiar home food"
+  },
+  {
+   "pageid": 193240,
+   "title": "Cookbook:Liver and Onions",
+   "category": "beef",
+   "soup": false,
+   "why": "Traditional liver and onions with mashed potatoes"
+  },
+  {
+   "pageid": 21716,
+   "title": "Cookbook:Tacos",
+   "category": "beef",
+   "soup": false,
+   "why": "Family taco night with spiced beef filling"
+  },
+  {
+   "pageid": 202361,
+   "title": "Cookbook:Gyudon (Japanese Beef and Rice Bowl)",
+   "category": "beef",
+   "soup": false,
+   "why": "Japanese beef and onion rice bowl, fast"
+  },
+  {
+   "pageid": 178943,
+   "title": "Cookbook:Roasted Pork with Potatoes and Onions (Schweinsbraten)",
+   "category": "pork",
+   "soup": false,
+   "why": "German roast pork with potatoes and caraway"
+  },
+  {
+   "pageid": 180182,
+   "title": "Cookbook:Szegedin Goulash",
+   "category": "pork",
+   "soup": false,
+   "why": "Pork goulash with sauerkraut and sour cream"
+  },
+  {
+   "pageid": 219398,
+   "title": "Cookbook:Sweet and Sour Chinese Pork",
+   "category": "pork",
+   "soup": false,
+   "why": "Takeaway-style sweet and sour pork, pan-fried"
+  },
+  {
+   "pageid": 120785,
+   "title": "Cookbook:Char Siu (Chinese BBQ pork)",
+   "category": "pork",
+   "soup": false,
+   "why": "Oven-roasted Chinese BBQ pork, sticky glaze"
+  },
+  {
+   "pageid": 44138,
+   "title": "Cookbook:Baked Pork Chops",
+   "category": "pork",
+   "soup": false,
+   "why": "Pork chops baked with apple and caraway"
+  },
+  {
+   "pageid": 110617,
+   "title": "Cookbook:Lemon Rosemary Pork Tenderloin",
+   "category": "pork",
+   "soup": false,
+   "why": "Herb-roasted pork tenderloin, quick and lean"
+  },
+  {
+   "pageid": 32880,
+   "title": "Cookbook:Roasted Pork Shoulder (Pernil Asado)",
+   "category": "pork",
+   "soup": false,
+   "why": "Garlic-oregano slow-roast pork shoulder for weekends"
+  },
+  {
+   "pageid": 16581,
+   "title": "Cookbook:Pork Gyoza",
+   "category": "pork",
+   "soup": false,
+   "why": "Featured pan-fried pork dumplings, fun to make"
+  },
+  {
+   "pageid": 111779,
+   "title": "Cookbook:Pork Braised with Garlic and Onions of Indonesia (Babi Kecap)",
+   "category": "pork",
+   "soup": false,
+   "why": "Indonesian soy-braised pork with few ingredients"
+  },
+  {
+   "pageid": 107824,
+   "title": "Cookbook:Erwtensoep (Split Pea Soup)",
+   "category": "pork",
+   "soup": true,
+   "why": "Dutch split pea soup with smoked sausage"
+  },
+  {
+   "pageid": 111605,
+   "title": "Cookbook:Sausage and Tortellini Soup",
+   "category": "pork",
+   "soup": true,
+   "why": "Sausage, spinach and tortellini soup, quick"
+  },
+  {
+   "pageid": 23143,
+   "title": "Cookbook:Hot and Sour Soup",
+   "category": "pork",
+   "soup": true,
+   "why": "Chinese hot and sour soup with pork"
+  },
+  {
+   "pageid": 97769,
+   "title": "Cookbook:Kugelis (Lithuanian Baked Potato Pudding)",
+   "category": "pork",
+   "soup": false,
+   "why": "Lithuanian grated potato bake with bacon"
+  },
+  {
+   "pageid": 140748,
+   "title": "Cookbook:Pork Chops Cacciatore",
+   "category": "pork",
+   "soup": false,
+   "why": "Pork chops in tomato sauce with polenta"
+  },
+  {
+   "pageid": 207550,
+   "title": "Cookbook:Teriyaki Salmon",
+   "category": "fish",
+   "soup": false,
+   "why": "Teriyaki-glazed salmon, quick and popular"
+  },
+  {
+   "pageid": 112277,
+   "title": "Cookbook:Honey-Peppered Salmon",
+   "category": "fish",
+   "soup": false,
+   "why": "Honey-mustard peppered salmon fillets, easy oven"
+  },
+  {
+   "pageid": 161226,
+   "title": "Cookbook:Cullen Skink (Haddock and Potato Soup)",
+   "category": "fish",
+   "soup": true,
+   "why": "Scottish smoked fish and potato milk soup"
+  },
+  {
+   "pageid": 136770,
+   "title": "Cookbook:Hake in Herby Breadcrumbs",
+   "category": "fish",
+   "soup": false,
+   "why": "Hake with herby breadcrumb crust, light weeknight"
+  },
+  {
+   "pageid": 115287,
+   "title": "Cookbook:Marinated Mackerel",
+   "category": "fish",
+   "soup": false,
+   "why": "Soused mackerel, like Baltic pickled fish"
+  },
+  {
+   "pageid": 14454,
+   "title": "Cookbook:Mussels in Onion and Butter Sauce (Moules Mariniere)",
+   "category": "fish",
+   "soup": false,
+   "why": "Classic French mussels in shallot butter sauce"
+  },
+  {
+   "pageid": 102282,
+   "title": "Cookbook:Chraime (Sephardic Fish and Vegetable Casserole)",
+   "category": "fish",
+   "soup": false,
+   "why": "Spicy tomato-pepper fish and potato bake"
+  },
+  {
+   "pageid": 95893,
+   "title": "Cookbook:Rosemary Garlic Fish",
+   "category": "fish",
+   "soup": false,
+   "why": "Pan-fried white fish with garlic and rosemary"
+  },
+  {
+   "pageid": 252231,
+   "title": "Cookbook:Coconut Crusted Baked Cod",
+   "category": "fish",
+   "soup": false,
+   "why": "Coconut-ginger baked cod, simple and light"
+  },
+  {
+   "pageid": 207405,
+   "title": "Cookbook:Thai Shrimp",
+   "category": "fish",
+   "soup": false,
+   "why": "Thai chili shrimp stir-fry with peppers"
+  },
+  {
+   "pageid": 254772,
+   "title": "Cookbook:Tuna Curry",
+   "category": "fish",
+   "soup": false,
+   "why": "Cheap canned-tuna curry, pantry dinner"
+  },
+  {
+   "pageid": 256191,
+   "title": "Cookbook:Tuna Melt Fishcakes",
+   "category": "fish",
+   "soup": false,
+   "why": "Tuna and ricotta fishcakes, quick and kid-friendly"
+  },
+  {
+   "pageid": 139284,
+   "title": "Cookbook:Niçoise Salad",
+   "category": "fish",
+   "soup": false,
+   "why": "French tuna, egg and vegetable salad"
+  },
+  {
+   "pageid": 186091,
+   "title": "Cookbook:Sweet and Sour Fish Casserole",
+   "category": "fish",
+   "soup": false,
+   "why": "Baked white fish with peppers and tomato"
+  },
+  {
+   "pageid": 202182,
+   "title": "Cookbook:Pouch-Roasted Snapper",
+   "category": "fish",
+   "soup": false,
+   "why": "Whole fish baked in parchment with couscous"
+  },
+  {
+   "pageid": 205023,
+   "title": "Cookbook:Parmesan Encrusted Tilapia",
+   "category": "fish",
+   "soup": false,
+   "why": "Parmesan-crusted white fish, quick oven dinner"
+  },
+  {
+   "pageid": 69125,
+   "title": "Cookbook:Spaghetti and Meatballs",
+   "category": "pasta",
+   "soup": false,
+   "why": "Featured spaghetti and meatballs, family favourite"
+  },
+  {
+   "pageid": 125631,
+   "title": "Cookbook:Spaghetti with Clams",
+   "category": "pasta",
+   "soup": false,
+   "why": "Featured Italian spaghetti with clams and tomato"
+  },
+  {
+   "pageid": 246128,
+   "title": "Cookbook:Spinach and Ricotta Lasagna",
+   "category": "pasta",
+   "soup": false,
+   "why": "Vegetarian spinach and ricotta lasagne bake"
+  },
+  {
+   "pageid": 111200,
+   "title": "Cookbook:Lemon Chicken Pasta",
+   "category": "pasta",
+   "soup": false,
+   "why": "Lemon chicken linguine with spinach and cream"
+  },
+  {
+   "pageid": 3588,
+   "title": "Cookbook:Pesto I",
+   "category": "pasta",
+   "soup": false,
+   "why": "Featured classic basil pesto for pasta"
+  },
+  {
+   "pageid": 126575,
+   "title": "Cookbook:Pasta in Gorgonzola Cheese Sauce (Pasta Alla Gorgonzola)",
+   "category": "pasta",
+   "soup": false,
+   "why": "Creamy gorgonzola penne, ready fast"
+  },
+  {
+   "pageid": 107709,
+   "title": "Cookbook:Simple Italian Sausage Spaghetti Dinner",
+   "category": "pasta",
+   "soup": false,
+   "why": "Italian sausage tomato spaghetti for weeknights"
+  },
+  {
+   "pageid": 200780,
+   "title": "Cookbook:Black-Peppered Chicken Spaghetti",
+   "category": "pasta",
+   "soup": false,
+   "why": "Black pepper chicken spaghetti with peppers"
+  },
+  {
+   "pageid": 254532,
+   "title": "Cookbook:Tagliatelle Bake",
+   "category": "pasta",
+   "soup": false,
+   "why": "Baked tagliatelle with beef ragu and mozzarella"
+  },
+  {
+   "pageid": 4034,
+   "title": "Cookbook:Tomato Pasta",
+   "category": "pasta",
+   "soup": false,
+   "why": "Fresh tomato basil pasta in 20 minutes"
+  },
+  {
+   "pageid": 17921,
+   "title": "Cookbook:Pad Thai",
+   "category": "pasta",
+   "soup": false,
+   "why": "Pad Thai noodles, popular world dish"
+  },
+  {
+   "pageid": 168211,
+   "title": "Cookbook:Ravioli",
+   "category": "pasta",
+   "soup": false,
+   "why": "Homemade ravioli with a choice of fillings"
+  },
+  {
+   "pageid": 138390,
+   "title": "Cookbook:Tortellini in Sweet Potato Sauce",
+   "category": "pasta",
+   "soup": false,
+   "why": "Tortellini in sweet potato cream sauce"
+  },
+  {
+   "pageid": 26551,
+   "title": "Cookbook:Pork Tenderloin with Asparagus and Prosciutto",
+   "category": "pasta",
+   "soup": false,
+   "why": "Linguine with pork, asparagus and prosciutto"
+  },
+  {
+   "pageid": 23288,
+   "title": "Cookbook:Spanakopita",
+   "category": "vegetarian",
+   "soup": false,
+   "why": "Greek spinach and feta filo pie"
+  },
+  {
+   "pageid": 4936,
+   "title": "Cookbook:Ratatouille I",
+   "category": "vegetarian",
+   "soup": false,
+   "why": "French ratatouille summer vegetable stew"
+  },
+  {
+   "pageid": 20333,
+   "title": "Cookbook:Eggplant Parmesan (Melanzane alla Parmigiana) I",
+   "category": "vegetarian",
+   "soup": false,
+   "why": "Baked eggplant parmigiana with mozzarella"
+  },
+  {
+   "pageid": 6652,
+   "title": "Cookbook:Potato-Chickpea Curry",
+   "category": "vegetarian",
+   "soup": false,
+   "why": "Easy potato and chickpea coconut curry"
+  },
+  {
+   "pageid": 3484,
+   "title": "Cookbook:Eggplant and Chickpea Skillet",
+   "category": "vegetarian",
+   "soup": false,
+   "why": "One-pan eggplant, chickpea and broccoli skillet"
+  },
+  {
+   "pageid": 184058,
+   "title": "Cookbook:Tandoori Tofu",
+   "category": "vegetarian",
+   "soup": false,
+   "why": "Oven tandoori tofu with yogurt marinade"
+  },
+  {
+   "pageid": 180338,
+   "title": "Cookbook:Kasnocken (Austrian Cheese Dumplings)",
+   "category": "vegetarian",
+   "soup": false,
+   "why": "Austrian cheese spätzle with fried onions"
+  },
+  {
+   "pageid": 99627,
+   "title": "Cookbook:Gözleme (Turkish Flatbread)",
+   "category": "vegetarian",
+   "soup": false,
+   "why": "Turkish stuffed flatbread cooked in a pan"
+  },
+  {
+   "pageid": 87409,
+   "title": "Cookbook:Stuffed Zucchini",
+   "category": "vegetarian",
+   "soup": false,
+   "why": "Zucchini stuffed with spinach and mushrooms"
+  },
+  {
+   "pageid": 8658,
+   "title": "Cookbook:Rice and Lentils (Mejadra)",
+   "category": "vegetarian",
+   "soup": false,
+   "why": "Featured lentils and rice with fried onions"
+  },
+  {
+   "pageid": 173253,
+   "title": "Cookbook:Thick-Crust Pizza",
+   "category": "vegetarian",
+   "soup": false,
+   "why": "Homemade thick-crust pizza for family night"
+  },
+  {
+   "pageid": 18242,
+   "title": "Cookbook:Sirene po Shopski (Bulgarian Cheese and Tomatoes)",
+   "category": "vegetarian",
+   "soup": false,
+   "why": "Bulgarian baked cheese with peppers and egg"
+  },
+  {
+   "pageid": 108065,
+   "title": "Cookbook:Risotto alla Milanese",
+   "category": "vegetarian",
+   "soup": false,
+   "why": "Saffron risotto alla Milanese with parmesan"
+  },
+  {
+   "pageid": 114228,
+   "title": "Cookbook:Radish Pie",
+   "category": "vegetarian",
+   "soup": false,
+   "why": "Featured radish and goat cheese filo tart"
+  },
+  {
+   "pageid": 480538,
+   "title": "Cookbook:Kuku Sabzi with Potato Slices",
+   "category": "vegetarian",
+   "soup": false,
+   "why": "Persian herb frittata with potato slices"
+  },
+  {
+   "pageid": 114227,
+   "title": "Cookbook:Zucchini Pie",
+   "category": "vegetarian",
+   "soup": false,
+   "why": "Savory zucchini and mozzarella pie"
+  },
+  {
+   "pageid": 9012,
+   "title": "Cookbook:Stuffed Portabella Mushrooms",
+   "category": "vegetarian",
+   "soup": false,
+   "why": "Cheese-stuffed portobello mushrooms, quick oven"
+  },
+  {
+   "pageid": 6493,
+   "title": "Cookbook:Kovaim (Hungarian Cheese Dumplings)",
+   "category": "vegetarian",
+   "soup": false,
+   "why": "Curd-cheese filled dumplings, like vareniki"
+  },
+  {
+   "pageid": 177311,
+   "title": "Cookbook:Stuffed Squash",
+   "category": "vegetarian",
+   "soup": false,
+   "why": "Roasted pumpkin stuffed with rice pilaf"
+  },
+  {
+   "pageid": 178937,
+   "title": "Cookbook:Cheese Dumplings",
+   "category": "vegetarian",
+   "soup": false,
+   "why": "Austrian bread and cheese dumplings"
+  },
+  {
+   "pageid": 147803,
+   "title": "Cookbook:Pasta and Bean Soup",
+   "category": "vegetarian",
+   "soup": true,
+   "why": "Italian pasta and borlotti bean soup"
+  },
+  {
+   "pageid": 456926,
+   "title": "Cookbook:Egyptian Lentil Soup",
+   "category": "vegetarian",
+   "soup": true,
+   "why": "Spiced red lentil soup, cheap and filling"
+  },
+  {
+   "pageid": 75523,
+   "title": "Cookbook:Potage Parmentier",
+   "category": "vegetarian",
+   "soup": true,
+   "why": "French potato and leek soup"
+  },
+  {
+   "pageid": 222678,
+   "title": "Cookbook:French Onion Soup",
+   "category": "vegetarian",
+   "soup": true,
+   "why": "French onion soup with cheese toast"
+  },
+  {
+   "pageid": 259473,
+   "title": "Cookbook:Butternut Squash Soup",
+   "category": "vegetarian",
+   "soup": true,
+   "why": "Creamy roasted butternut squash soup"
+  },
+  {
+   "pageid": 218519,
+   "title": "Cookbook:Carrot and Coriander Soup",
+   "category": "vegetarian",
+   "soup": true,
+   "why": "Carrot and coriander soup, British classic"
+  },
+  {
+   "pageid": 96691,
+   "title": "Cookbook:Mushroom Barley Bean Soup",
+   "category": "vegetarian",
+   "soup": true,
+   "why": "Mushroom, barley and bean soup"
+  },
+  {
+   "pageid": 12749,
+   "title": "Cookbook:Gazpacho",
+   "category": "vegetarian",
+   "soup": true,
+   "why": "Cold Spanish tomato soup for summer"
+  },
+  {
+   "pageid": 236559,
+   "title": "Cookbook:Apple Parsnip Soup",
+   "category": "vegetarian",
+   "soup": true,
+   "why": "Apple and parsnip soup from local produce"
+  },
+  {
+   "pageid": 34623,
+   "title": "Cookbook:Asparagus Soup",
+   "category": "vegetarian",
+   "soup": true,
+   "why": "Creamy spring asparagus soup, light and seasonal"
+  },
+  {
+   "pageid": 104947,
+   "title": "Cookbook:German Potato Salad",
+   "category": "side",
+   "soup": false,
+   "why": "Warm German potato salad with bacon dressing"
+  },
+  {
+   "pageid": 299146,
+   "title": "Cookbook:Russian Salad",
+   "category": "side",
+   "soup": false,
+   "why": "Russian Olivier-style salad, a Latvian favourite"
+  },
+  {
+   "pageid": 10049,
+   "title": "Cookbook:Carrot and Raisin Salad",
+   "category": "side",
+   "soup": false,
+   "why": "Grated carrot and raisin salad with citrus"
+  },
+  {
+   "pageid": 205037,
+   "title": "Cookbook:Coleslaw II",
+   "category": "side",
+   "soup": false,
+   "why": "Crunchy red and white cabbage coleslaw"
+  },
+  {
+   "pageid": 250380,
+   "title": "Cookbook:Fattoush",
+   "category": "side",
+   "soup": false,
+   "why": "Lebanese fattoush salad with crisp bread"
+  },
+  {
+   "pageid": 17007,
+   "title": "Cookbook:Latkes",
+   "category": "side",
+   "soup": false,
+   "why": "Potato pancakes, classic with sour cream"
+  },
+  {
+   "pageid": 112958,
+   "title": "Cookbook:Twice-Baked Potatoes I",
+   "category": "side",
+   "soup": false,
+   "why": "Cheesy twice-baked potatoes, filling family side"
+  },
+  {
+   "pageid": 204235,
+   "title": "Cookbook:Crispy Roast Potatoes",
+   "category": "side",
+   "soup": false,
+   "why": "Crispy herb roast potatoes for any roast"
+  },
+  {
+   "pageid": 449876,
+   "title": "Cookbook:Śląsko Modro Kapusta (Red Cabbage with Onion and Bacon)",
+   "category": "side",
+   "soup": false,
+   "why": "Silesian braised red cabbage with bacon"
+  },
+  {
+   "pageid": 222569,
+   "title": "Cookbook:Champ (Irish Mashed Potato with Scallion)",
+   "category": "side",
+   "soup": false,
+   "why": "Irish mashed potatoes with spring onion"
+  },
+  {
+   "pageid": 19073,
+   "title": "Cookbook:Rice Pilaf",
+   "category": "side",
+   "soup": false,
+   "why": "Rice pilaf with vermicelli and carrots"
+  },
+  {
+   "pageid": 144311,
+   "title": "Cookbook:Creamed Spinach",
+   "category": "side",
+   "soup": false,
+   "why": "Nordic-style creamed spinach side dish"
+  },
+  {
+   "pageid": 451100,
+   "title": "Cookbook:Shakshuka",
+   "category": "breakfast",
+   "soup": false,
+   "why": "Shakshuka, eggs poached in pepper-tomato sauce"
+  },
+  {
+   "pageid": 43028,
+   "title": "Cookbook:Cottage Cheese Pancakes",
+   "category": "breakfast",
+   "soup": false,
+   "why": "Cottage cheese pancakes, similar to sirniki"
+  },
+  {
+   "pageid": 169581,
+   "title": "Cookbook:Racuszki (Polish Pancakes)",
+   "category": "breakfast",
+   "soup": false,
+   "why": "Polish kefir pancakes with apples"
+  },
+  {
+   "pageid": 484816,
+   "title": "Cookbook:Scottish Porridge",
+   "category": "breakfast",
+   "soup": false,
+   "why": "Classic oat porridge for everyday breakfast"
+  },
+  {
+   "pageid": 252230,
+   "title": "Cookbook:Fall Chanterelle Mushroom Frittata",
+   "category": "breakfast",
+   "soup": false,
+   "why": "Chanterelle frittata with Latvian forest mushrooms"
+  },
+  {
+   "pageid": 85337,
+   "title": "Cookbook:Huevos Rancheros",
+   "category": "breakfast",
+   "soup": false,
+   "why": "Mexican fried eggs on tortillas with salsa"
+  },
+  {
+   "pageid": 17270,
+   "title": "Cookbook:Banana Bread I",
+   "category": "breakfast",
+   "soup": false,
+   "why": "Simple banana bread for overripe bananas"
+  },
+  {
+   "pageid": 21780,
+   "title": "Cookbook:Raisin Oatmeal Muffins",
+   "category": "breakfast",
+   "soup": false,
+   "why": "Featured oat and raisin wholewheat muffins"
+  },
+  {
+   "pageid": 96978,
+   "title": "Cookbook:Tattie Scones",
+   "category": "breakfast",
+   "soup": false,
+   "why": "Scottish potato scones cooked in a pan"
+  },
+  {
+   "pageid": 48705,
+   "title": "Cookbook:Shirred Egg",
+   "category": "breakfast",
+   "soup": false,
+   "why": "Oven-baked eggs in cream, easy"
+  },
+  {
+   "pageid": 29046,
+   "title": "Cookbook:Breakfast Burrito",
+   "category": "breakfast",
+   "soup": false,
+   "why": "Egg, bacon and potato breakfast burrito"
+  },
+  {
+   "pageid": 13260,
+   "title": "Cookbook:Basic Scrambled Eggs",
+   "category": "breakfast",
+   "soup": false,
+   "why": "Creamy scrambled eggs, basic technique done right"
+  },
+  {
+   "pageid": 164154,
+   "title": "Cookbook:Whole Wheat Irish Soda Bread",
+   "category": "breakfast",
+   "soup": false,
+   "why": "No-yeast wholewheat soda bread, quick bake"
+  },
+  {
+   "pageid": 18904,
+   "title": "Cookbook:Portobello Eggs",
+   "category": "breakfast",
+   "soup": false,
+   "why": "Eggs baked in portobello mushroom caps"
+  },
+  {
+   "pageid": 159964,
+   "title": "Cookbook:Kaiserschmarrn (Austrian Shredded Pancake)",
+   "category": "dessert",
+   "soup": false,
+   "why": "Austrian shredded pancake with raisins"
+  },
+  {
+   "pageid": 11572,
+   "title": "Cookbook:Oatmeal Raisin Cookies",
+   "category": "dessert",
+   "soup": false,
+   "why": "Chewy oatmeal raisin cookies with walnuts"
+  },
+  {
+   "pageid": 4241,
+   "title": "Cookbook:Fairy Cakes",
+   "category": "dessert",
+   "soup": false,
+   "why": "Kids fairy cakes with jam and cream"
+  },
+  {
+   "pageid": 425069,
+   "title": "Cookbook:Lemon Drizzle Cake",
+   "category": "dessert",
+   "soup": false,
+   "why": "British lemon drizzle loaf cake"
+  },
+  {
+   "pageid": 97975,
+   "title": "Cookbook:Chokladboll (Swedish Chocolate Balls)",
+   "category": "dessert",
+   "soup": false,
+   "why": "Featured no-bake Swedish chocolate oat balls"
+  },
+  {
+   "pageid": 22472,
+   "title": "Cookbook:Crispy Gingerbread Cookies",
+   "category": "dessert",
+   "soup": false,
+   "why": "Featured crispy gingerbread cookies, like piparkūkas"
+  },
+  {
+   "pageid": 414032,
+   "title": "Cookbook:Semolina Pudding",
+   "category": "dessert",
+   "soup": false,
+   "why": "Semolina pudding, like Latvian mannā putra"
+  },
+  {
+   "pageid": 82415,
+   "title": "Cookbook:Panna Cotta with Red Fruit Sauce",
+   "category": "dessert",
+   "soup": false,
+   "why": "Panna cotta with red berry sauce"
+  },
+  {
+   "pageid": 28941,
+   "title": "Cookbook:New York Cheesecake",
+   "category": "dessert",
+   "soup": false,
+   "why": "Baked New York cheesecake on biscuit base"
+  },
+  {
+   "pageid": 38748,
+   "title": "Cookbook:Fudge Brownies",
+   "category": "dessert",
+   "soup": false,
+   "why": "Fudgy cocoa brownies, easy one-bowl bake"
+  },
+  {
+   "pageid": 205500,
+   "title": "Cookbook:Eve's Apple (Cinnamon Raisin-stuffed Apple)",
+   "category": "dessert",
+   "soup": false,
+   "why": "Baked apples with raisins and cinnamon"
+  },
+  {
+   "pageid": 141020,
+   "title": "Cookbook:Strawberry and Yogurt Eton Mess",
+   "category": "dessert",
+   "soup": false,
+   "why": "Strawberry yogurt Eton mess, no baking"
+  },
+  {
+   "pageid": 144398,
+   "title": "Cookbook:Rhubarb Fool",
+   "category": "dessert",
+   "soup": false,
+   "why": "Swedish rhubarb kissel served with milk"
+  },
+  {
+   "pageid": 77142,
+   "title": "Cookbook:Bløtkake (Norwegian Berries and Cream Cake)",
+   "category": "dessert",
+   "soup": false,
+   "why": "Norwegian berry and cream celebration cake"
+  }
+ ],
+ "reserves": [
+  {
+   "pageid": 32973,
+   "title": "Cookbook:Chicken Biryani",
+   "category": "chicken",
+   "soup": false,
+   "why": "Spiced chicken biryani, one-pot rice dish"
+  },
+  {
+   "pageid": 299316,
+   "title": "Cookbook:Chicken Soup with Pasta",
+   "category": "chicken",
+   "soup": true,
+   "why": "Chicken noodle soup with vegetables and herbs"
+  },
+  {
+   "pageid": 18099,
+   "title": "Cookbook:Shepherd's Pie I",
+   "category": "beef",
+   "soup": false,
+   "why": "Shepherd's pie with mince and mash topping"
+  },
+  {
+   "pageid": 204561,
+   "title": "Cookbook:Beef Stir-Fry",
+   "category": "beef",
+   "soup": false,
+   "why": "Honey-soy beef stir-fry with carrots"
+  },
+  {
+   "pageid": 40944,
+   "title": "Cookbook:Garlic Pork Chops with Black Mushrooms",
+   "category": "pork",
+   "soup": false,
+   "why": "Soy-honey pork chops with dried mushrooms"
+  },
+  {
+   "pageid": 207576,
+   "title": "Cookbook:Salmon Cakes",
+   "category": "fish",
+   "soup": false,
+   "why": "Crispy salmon cakes, baked then pan-fried"
+  },
+  {
+   "pageid": 201888,
+   "title": "Cookbook:Shrimp Curry",
+   "category": "fish",
+   "soup": false,
+   "why": "Quick shrimp curry served with rice"
+  },
+  {
+   "pageid": 95957,
+   "title": "Cookbook:Sweet Italian Sausage Skillet",
+   "category": "pasta",
+   "soup": false,
+   "why": "Sausage, green bean and rotini skillet"
+  },
+  {
+   "pageid": 119935,
+   "title": "Cookbook:Asparagus Frittata",
+   "category": "vegetarian",
+   "soup": false,
+   "why": "Asparagus and parmesan oven frittata"
+  },
+  {
+   "pageid": 166836,
+   "title": "Cookbook:Lentil, Barley, and Tomato Soup",
+   "category": "vegetarian",
+   "soup": true,
+   "why": "Lentil, barley and tomato soup"
+  },
+  {
+   "pageid": 293424,
+   "title": "Cookbook:Spinach Pie (Pascualina)",
+   "category": "vegetarian",
+   "soup": false,
+   "why": "Spinach and cheese puff pastry pie"
+  },
+  {
+   "pageid": 7272,
+   "title": "Cookbook:Spaetzle",
+   "category": "side",
+   "soup": false,
+   "why": "German spätzle egg noodles, simple side"
+  },
+  {
+   "pageid": 8324,
+   "title": "Cookbook:French Toast",
+   "category": "breakfast",
+   "soup": false,
+   "why": "Featured French toast, a kid favourite"
+  },
+  {
+   "pageid": 100004,
+   "title": "Cookbook:Svelekake (Norwegian Yogurt Pancakes)",
+   "category": "breakfast",
+   "soup": false,
+   "why": "Norwegian kefir pancakes for weekend breakfast"
+  },
+  {
+   "pageid": 78576,
+   "title": "Cookbook:Banoffee Pie",
+   "category": "dessert",
+   "soup": false,
+   "why": "Banoffee pie with caramel and banana"
+  }
+ ]
+}

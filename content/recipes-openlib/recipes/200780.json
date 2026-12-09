@@ -1,0 +1,42 @@
+{
+  "pageid": 200780,
+  "title": "Spageti ar vistu melno piparu krējuma mērcē",
+  "summary": "Vistas gabaliņi ar paprikām, sīpolu un ķiplokiem krēmīgā mērcē ar daudz svaigi maltu melno piparu.",
+  "category": "pasta",
+  "servings": 4,
+  "time_active_min": 25,
+  "time_total_min": 30,
+  "kcal": 715,
+  "protein_g": 43,
+  "carbs_g": 78,
+  "fat_g": 25,
+  "tags": ["fast", "high_protein", "comfort"],
+  "est_cost_eur": 10.5,
+  "ingredients": [
+    {"name": "Spageti", "qty": "400 g", "category": "pantry_dry"},
+    {"name": "Vistas fileja", "qty": "500 g", "category": "meat"},
+    {"name": "Augu eļļa", "qty": "3 ēd.k.", "category": "condiments"},
+    {"name": "Ķiploki", "qty": "6 daivas", "category": "produce"},
+    {"name": "Zaļā paprika", "qty": "1 gab.", "category": "produce"},
+    {"name": "Sarkanā paprika", "qty": "1 gab.", "category": "produce"},
+    {"name": "Sīpols", "qty": "1 liels", "category": "produce"},
+    {"name": "Saldais krējums 30%", "qty": "150 ml", "category": "dairy"},
+    {"name": "Melnie pipari (rupji malti)", "qty": "2 tēj.k.", "category": "condiments"},
+    {"name": "Sāls", "qty": "1 tēj.k. + pastas ūdenim", "category": "condiments"},
+    {"name": "Pētersīļi", "qty": "2 ēd.k. sakapāti", "category": "produce"}
+  ],
+  "steps": [
+    {"n": 1, "text": "Lielā katlā uzvāri vismaz 3 l sālīta ūdens un vāri spageti. Nokāš, paturot ~150 ml vārīšanas ūdens.", "timer_min": 10},
+    {"n": 2, "text": "Vistu sagriez 2 cm gabaliņos un viegli apsāli. Papriku sagriez gabalos, sīpolu un ķiplokus smalki sakapā.", "timer_min": null},
+    {"n": 3, "text": "Lielā pannā uzkarsē 2 ēd.k. eļļas un apcep vistu, līdz tā balta un izcepusies cauri. Izņem uz šķīvja.", "timer_min": 6},
+    {"n": 4, "text": "Pannā pielej atlikušo eļļu un cep ķiplokus, papriku un sīpolu, līdz tie mīksti.", "timer_min": 5},
+    {"n": 5, "text": "Atliec vistu, pielej krējumu, pieber melnos piparus, atlikušo sāli un pētersīļus, samaisi un uzvāri.", "timer_min": 2},
+    {"n": 6, "text": "Pievieno spageti un maisi, līdz tie vienmērīgi pārklāti ar mērci. Ja par sausu, pielej mazliet vārīšanas ūdens.", "timer_min": 1},
+    {"n": 7, "text": "Pasniedz karstu ar vēl svaigi maltiem pipariem.", "timer_min": null}
+  ],
+  "photo_query": "chicken pasta cream sauce black pepper",
+  "source": {"title": "Cookbook:Black-Peppered Chicken Spaghetti",
+             "url": "https://en.wikibooks.org/wiki/Cookbook:Black-Peppered_Chicken_Spaghetti",
+             "revid": 4523916, "license": "CC BY-SA 4.0"},
+  "changes": "Tulkota latviski; izlabotas nesamērīgas devas (800 g spageti 1 l ūdenī, 25 g piparu, 2 ēd.k. sāls) — tagad 400 g spageti četrām porcijām, 2 tēj.k. piparu, 1 tēj.k. sāls; vista apcepta pannā, nevis novārīta; krējuma daudzums palielināts, lai mērce pārklātu pastu."
+}

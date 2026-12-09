@@ -1,0 +1,103 @@
+{
+  "pageid": 299146,
+  "title": "Krievu salāti armēņu gaumē",
+  "summary": "Vienkāršs Olivjē radinieks bez gaļas: kartupeļi, burkāni, zirnīši, kukurūza un skābēti gurķi majonēzē.",
+  "category": "side",
+  "servings": 4,
+  "time_active_min": 15,
+  "time_total_min": 50,
+  "kcal": 330,
+  "protein_g": 5,
+  "carbs_g": 26,
+  "fat_g": 23,
+  "tags": [
+    "vegetarian",
+    "salad",
+    "kids",
+    "cheap",
+    "make_ahead"
+  ],
+  "est_cost_eur": 3.6,
+  "ingredients": [
+    {
+      "name": "Kartupeļi",
+      "qty": "200 g",
+      "category": "produce"
+    },
+    {
+      "name": "Burkāni",
+      "qty": "150 g",
+      "category": "produce"
+    },
+    {
+      "name": "Saldēta kukurūza",
+      "qty": "150 g",
+      "category": "frozen"
+    },
+    {
+      "name": "Saldēti zaļie zirnīši",
+      "qty": "150 g",
+      "category": "frozen"
+    },
+    {
+      "name": "Skābēti vai marinēti gurķi",
+      "qty": "100 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Majonēze",
+      "qty": "120 g",
+      "category": "condiments"
+    },
+    {
+      "name": "Sāls",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Kartupeļus un burkānus nomizo un sagriež ap 1 cm kubiņos.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Vāra sālītā ūdenī, līdz gandrīz mīksti.",
+      "timer_min": 8
+    },
+    {
+      "n": 3,
+      "text": "Pievieno kukurūzu un zirnīšus un vāra vēl.",
+      "timer_min": 3
+    },
+    {
+      "n": 4,
+      "text": "Dārzeņus nokāš un pārber bļodā.",
+      "timer_min": null
+    },
+    {
+      "n": 5,
+      "text": "Pievieno kubiņos grieztus gurķus un ļauj atdzist līdz istabas temperatūrai.",
+      "timer_min": 30
+    },
+    {
+      "n": 6,
+      "text": "Pievieno majonēzi un samaisa, līdz viss vienmērīgi pārklāts.",
+      "timer_min": null
+    },
+    {
+      "n": 7,
+      "text": "Pēc garšas pievieno sāli un pasniedz vai atdzesē.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "russian salad",
+  "source": {
+    "title": "Cookbook:Russian Salad",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Russian_Salad",
+    "revid": 4518159,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, pārrēķināta metriskajās mērvienībās un °C; majonēzes daudzums samazināts līdz receptes ievadā norādītajai proporcijai (sarakstā minētās 2 glāzes ir acīmredzama kļūda), saldētu burkānu kubiņu vietā svaigi burkāni, norādīta vārīšanas secība."
+}

@@ -1,0 +1,113 @@
+{
+  "pageid": 21780,
+  "title": "Auzu pārslu mafini ar rozīnēm",
+  "summary": "Pilngraudu miltu un auzu pārslu mafini ar rozīnēm — vienkāršas, sātīgas ģimenes brokastis ar glāzi piena.",
+  "category": "breakfast",
+  "servings": 6,
+  "time_active_min": 15,
+  "time_total_min": 35,
+  "kcal": 370,
+  "protein_g": 8,
+  "carbs_g": 54,
+  "fat_g": 14,
+  "tags": [
+    "oven",
+    "kids",
+    "cheap",
+    "vegetarian",
+    "make_ahead"
+  ],
+  "est_cost_eur": 2.5,
+  "ingredients": [
+    {
+      "name": "Pilngraudu kviešu milti",
+      "qty": "140 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Auzu pārslas",
+      "qty": "120 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Cukurs",
+      "qty": "75 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Cepamais pulveris",
+      "qty": "2 tēj.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Olas",
+      "qty": "1 gab.",
+      "category": "dairy"
+    },
+    {
+      "name": "Piens",
+      "qty": "180 ml",
+      "category": "dairy"
+    },
+    {
+      "name": "Saulespuķu eļļa",
+      "qty": "60 ml",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Rozīnes",
+      "qty": "80 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Sviests formas ieziešanai",
+      "qty": "10 g",
+      "category": "dairy"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Uzsilda cepeškrāsni līdz 190 °C. Mafinu formu (12 iedobes) ieziež ar sviestu.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Vienā bļodā sajauc miltus, auzu pārslas, cukuru, cepamo pulveri un rozīnes.",
+      "timer_min": null
+    },
+    {
+      "n": 3,
+      "text": "Otrā bļodā saputo olu ar pienu un eļļu.",
+      "timer_min": null
+    },
+    {
+      "n": 4,
+      "text": "Šķidro masu ielej sausajās sastāvdaļās un samaisa tikai līdz viendabīgai mīklai.",
+      "timer_min": null
+    },
+    {
+      "n": 5,
+      "text": "Ar karoti sadala mīklu formas iedobēs.",
+      "timer_min": null
+    },
+    {
+      "n": 6,
+      "text": "Cep, līdz mafini brūni ar kraukšķīgām malām.",
+      "timer_min": 20
+    },
+    {
+      "n": 7,
+      "text": "Uzreiz ar nazi apgriež mafinus otrādi tajā pašā karstajā formā, lai virsma neaizsvīst, un pasniedz siltus.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "oatmeal raisin muffins",
+  "source": {
+    "title": "Cookbook:Raisin Oatmeal Muffins",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Raisin_Oatmeal_Muffins",
+    "revid": 4515911,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski; izmantoti oriģināla piezīmēs dotie precīzie svari (tasīšu pārrēķins bija kļūdains), rozīņu daudzums noteikts 80 g."
+}

@@ -1,0 +1,97 @@
+{
+  "pageid": 484816,
+  "title": "Skotu auzu biezputra (porridge)",
+  "summary": "Tradicionāla skotu putra no pa nakti mērcētiem auzu putraimiem, ūdens un sāls — krēmīga, ar patīkamu košļājamu tekstūru; pasniedz ar ogām, riekstiem un jogurtu.",
+  "category": "breakfast",
+  "servings": 2,
+  "time_active_min": 10,
+  "time_total_min": 505,
+  "kcal": 460,
+  "protein_g": 18,
+  "carbs_g": 61,
+  "fat_g": 16,
+  "tags": [
+    "healthy",
+    "cheap",
+    "vegetarian",
+    "make_ahead"
+  ],
+  "est_cost_eur": 2.5,
+  "ingredients": [
+    {
+      "name": "Auzu putraimi (grieztie)",
+      "qty": "160 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Griķu milti",
+      "qty": "2 tēj.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Citronu sula vai ābolu etiķis",
+      "qty": "2 tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Sāls",
+      "qty": "¼ tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Ogas (svaigas vai saldētas)",
+      "qty": "100 g",
+      "category": "produce"
+    },
+    {
+      "name": "Valrieksti",
+      "qty": "30 g",
+      "category": "snacks"
+    },
+    {
+      "name": "Grieķu jogurts",
+      "qty": "100 g",
+      "category": "dairy"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Bļodā sajauc auzu putraimus ar griķu miltiem.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Pielej 750 ml silta (ne verdoša) ūdens un citronu sulu, apmaisa, pārklāj ar pārtikas plēvi un atstāj mērcēties istabas temperatūrā pa nakti.",
+      "timer_min": 480
+    },
+    {
+      "n": 3,
+      "text": "Putraimus kopā ar mērcēšanas ūdeni pārlej mazā katliņā, pievieno sāli un lēnām uzvāra, laiku pa laikam maisot, līdz putra sāk biezēt.",
+      "timer_min": 5
+    },
+    {
+      "n": 4,
+      "text": "Samazina uguni līdz mazai un vāra, pa laikam apmaisot, līdz auzas mīkstas un putra vēlamā biezumā.",
+      "timer_min": 18
+    },
+    {
+      "n": 5,
+      "text": "Noņem no uguns un ļauj putrai nostāvēties.",
+      "timer_min": 2
+    },
+    {
+      "n": 6,
+      "text": "Pasniedz seklos šķīvjos ar ogām, sakapātiem valriekstiem un karoti grieķu jogurta.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "scottish porridge oats",
+  "source": {
+    "title": "Cookbook:Scottish Porridge",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Scottish_Porridge",
+    "revid": 4679847,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, mērvienības metriskas, daudzumi divām porcijām; skotu grieztās auzas aizstātas ar auzu putraimiem, piedevas izvēlētas no oriģināla ieteikumiem."
+}

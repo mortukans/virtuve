@@ -1,0 +1,117 @@
+{
+  "pageid": 9012,
+  "title": "Pildītas portobello sēnes ar sieru",
+  "summary": "Lielas portobello sēnes, marinētas balzamiko etiķī ar ķiplokiem un ceptas ar biezpiena un mocarellas pildījumu.",
+  "category": "vegetarian",
+  "servings": 4,
+  "time_active_min": 15,
+  "time_total_min": 80,
+  "kcal": 200,
+  "protein_g": 14,
+  "carbs_g": 14,
+  "fat_g": 9,
+  "tags": [
+    "vegetarian",
+    "oven",
+    "light",
+    "healthy"
+  ],
+  "est_cost_eur": 8.5,
+  "ingredients": [
+    {
+      "name": "Portobello sēnes",
+      "qty": "4 gab. (lielas)",
+      "category": "produce"
+    },
+    {
+      "name": "Balzamiko etiķis",
+      "qty": "3 ēd.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Ķiploki",
+      "qty": "2 daiviņas",
+      "category": "produce"
+    },
+    {
+      "name": "Olas",
+      "qty": "1 gab.",
+      "category": "dairy"
+    },
+    {
+      "name": "Graudainais biezpiens",
+      "qty": "120 g",
+      "category": "dairy"
+    },
+    {
+      "name": "Mocarella",
+      "qty": "115 g",
+      "category": "dairy"
+    },
+    {
+      "name": "Rīvmaize",
+      "qty": "40 g",
+      "category": "bakery"
+    },
+    {
+      "name": "Sāls",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    },
+    {
+      "name": "Melnie pipari (malti)",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    },
+    {
+      "name": "Timiāns (kaltēts)",
+      "qty": "½ tēj.k.",
+      "category": "condiments"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Sēnes notīra, izgriež kātiņus un saliek cepamtraukā ar lapiņām uz augšu.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Bagātīgi apslaka ar balzamiko etiķi, virsū izkaisa sasmalcinātus ķiplokus un atstāj marinēties.",
+      "timer_min": 30
+    },
+    {
+      "n": 3,
+      "text": "Uzkarsē cepeškrāsni līdz 180 °C.",
+      "timer_min": null
+    },
+    {
+      "n": 4,
+      "text": "Bļodā sajauc olu, biezpienu, kubiņos grieztu vai rīvētu mocarellu, rīvmaizi, sāli, piparus un timiānu.",
+      "timer_min": null
+    },
+    {
+      "n": 5,
+      "text": "Pildījumu ar karoti sadala uz sēnēm.",
+      "timer_min": null
+    },
+    {
+      "n": 6,
+      "text": "Cep, līdz sēnes ir mīkstas un pildījums zeltains.",
+      "timer_min": 35
+    },
+    {
+      "n": 7,
+      "text": "Pasniedz karstas, piemēram, ar zaļajiem salātiem.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "stuffed portobello mushrooms",
+  "source": {
+    "title": "Cookbook:Stuffed Portabella Mushrooms",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Stuffed_Portabella_Mushrooms",
+    "revid": 4610457,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, pārrēķināta metriskajās mērvienībās un °C; sālīto krekeru vietā rīvmaize, mājas siera vietā graudainais biezpiens, 'citas garšvielas' konkretizētas kā timiāns, cepšanas laiks nedaudz saīsināts (180 °C, 35 min)."
+}

@@ -1,0 +1,90 @@
+{
+  "pageid": 82415,
+  "title": "Panna cotta ar ogu mērci",
+  "summary": "Maigs itāļu saldā krējuma un piena deserts, sastingts ar želatīnu un pasniegts ar svaigu zemeņu, aveņu vai melleņu mērci.",
+  "category": "dessert",
+  "servings": 8,
+  "time_active_min": 20,
+  "time_total_min": 200,
+  "kcal": 345,
+  "protein_g": 5,
+  "carbs_g": 32,
+  "fat_g": 22,
+  "tags": [
+    "make_ahead",
+    "gluten_free"
+  ],
+  "est_cost_eur": 7.0,
+  "ingredients": [
+    {
+      "name": "Želatīns",
+      "qty": "15 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Saldais krējums 33%",
+      "qty": "500 ml",
+      "category": "dairy"
+    },
+    {
+      "name": "Piens",
+      "qty": "500 ml",
+      "category": "dairy"
+    },
+    {
+      "name": "Cukurs",
+      "qty": "200 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Ogas (zemenes, avenes vai mellenes)",
+      "qty": "250 g",
+      "category": "produce"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Želatīnu iemaisa 60 ml auksta ūdens un ļauj uzbriest.",
+      "timer_min": 5
+    },
+    {
+      "n": 2,
+      "text": "Katlā liek saldo krējumu, pienu, 150 g cukura un uzbriedušo želatīnu.",
+      "timer_min": null
+    },
+    {
+      "n": 3,
+      "text": "Uz vidējas uguns, regulāri maisot, uzkarsē līdz vieglai vārīšanās sākšanai, lai želatīns pilnībā izšķīst, un uzreiz noņem no uguns.",
+      "timer_min": 5
+    },
+    {
+      "n": 4,
+      "text": "Masu sadala astoņās nelielās formiņās vai glāzēs un atdzesē ledusskapī, līdz sastingusi.",
+      "timer_min": 180
+    },
+    {
+      "n": 5,
+      "text": "Pa to laiku ogas sablendē ar atlikušajiem 50 g cukura gludā mērcē.",
+      "timer_min": null
+    },
+    {
+      "n": 6,
+      "text": "Pirms pasniegšanas formiņas uz dažām sekundēm iemērc karstā ūdenī un apgāž panna cotta uz šķīvja.",
+      "timer_min": null
+    },
+    {
+      "n": 7,
+      "text": "Pārlej ar ogu mērci un pasniedz.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "panna cotta berry sauce",
+  "source": {
+    "title": "Cookbook:Panna Cotta with Red Fruit Sauce",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Panna_Cotta_with_Red_Fruit_Sauce",
+    "revid": 4587321,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski; želatīna uzbriedināšanas ūdens samazināts no 500 ml līdz 60 ml (citādi deserts kļūst ūdeņains), cukurs krēmā samazināts, ogu daudzums mērcē palielināts un cukurs tajā samazināts."
+}

@@ -1,0 +1,112 @@
+{
+  "pageid": 17270,
+  "title": "Banānu maize",
+  "summary": "Vienkārša, mitra banānu maize no pārgatavojušiem banāniem ar sviestu un kefīru — brokastīm vai kafijai.",
+  "category": "breakfast",
+  "servings": 10,
+  "time_active_min": 15,
+  "time_total_min": 85,
+  "kcal": 305,
+  "protein_g": 5,
+  "carbs_g": 47,
+  "fat_g": 11,
+  "tags": [
+    "oven",
+    "kids",
+    "vegetarian",
+    "make_ahead"
+  ],
+  "est_cost_eur": 4.5,
+  "ingredients": [
+    {
+      "name": "Banāni (ļoti gatavi)",
+      "qty": "3 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Sviests",
+      "qty": "115 g",
+      "category": "dairy"
+    },
+    {
+      "name": "Cukurs",
+      "qty": "200 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Olas",
+      "qty": "2 gab.",
+      "category": "dairy"
+    },
+    {
+      "name": "Kefīrs",
+      "qty": "80 ml",
+      "category": "dairy"
+    },
+    {
+      "name": "Vaniļas ekstrakts",
+      "qty": "1 tēj.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Kviešu milti",
+      "qty": "250 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Dzeramā soda",
+      "qty": "½ tēj.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Sāls",
+      "qty": "¼ tēj.k.",
+      "category": "condiments"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Uzsilda cepeškrāsni līdz 175 °C. Apmēram 20 × 10 cm maizes formu viegli ieziež ar sviestu.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Banānus bļodā sastampā ar dakšiņu gandrīz gludā biezenī.",
+      "timer_min": null
+    },
+    {
+      "n": 3,
+      "text": "Citā bļodā putojot sajauc mīkstu sviestu ar cukuru, tad iemaisa olas, banānu biezeni, kefīru un vaniļu.",
+      "timer_min": null
+    },
+    {
+      "n": 4,
+      "text": "Pieber miltus, sodu un sāli un samaisa tikai līdz viendabīgai mīklai.",
+      "timer_min": null
+    },
+    {
+      "n": 5,
+      "text": "Mīklu pārlej formā un izlīdzina virsu.",
+      "timer_min": null
+    },
+    {
+      "n": 6,
+      "text": "Cep cepeškrāsns vidusdaļā, līdz maizes vidū iesprausts koka irbulis iznāk sauss.",
+      "timer_min": 60
+    },
+    {
+      "n": 7,
+      "text": "Ļauj maizei formā nedaudz atdzist, tad izņem un atdzesē uz restītes pirms griešanas.",
+      "timer_min": 10
+    }
+  ],
+  "photo_query": "banana bread",
+  "source": {
+    "title": "Cookbook:Banana Bread I",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Banana_Bread_I",
+    "revid": 4658357,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, mērvienības metriskas; paniņu/skābpiena vietā kefīrs, mīklas jaukšana sadalīta secīgos soļos vienmērīgākam rezultātam."
+}

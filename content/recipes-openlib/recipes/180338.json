@@ -1,0 +1,42 @@
+{
+  "pageid": 180338,
+  "title": "Kasnocken — austriešu siera klimpiņas ar ceptiem sīpoliem",
+  "summary": "Paštaisītas mīkstas klimpiņas, samaisītas ar izkusušu sieru un sviestu, ar zeltainiem sīpolu gredzeniem un maurlokiem — Alpu kalnu būdu klasika.",
+  "category": "vegetarian",
+  "servings": 4,
+  "time_active_min": 30,
+  "time_total_min": 35,
+  "kcal": 675,
+  "protein_g": 27,
+  "carbs_g": 64,
+  "fat_g": 33,
+  "tags": ["vegetarian", "comfort", "kids"],
+  "est_cost_eur": 6.5,
+  "ingredients": [
+    {"name": "Kviešu milti", "qty": "300 g", "category": "pantry_dry"},
+    {"name": "Olas", "qty": "2 gab.", "category": "dairy"},
+    {"name": "Ūdens", "qty": "150–200 ml", "category": "other"},
+    {"name": "Sviests", "qty": "70 g", "category": "dairy"},
+    {"name": "Ementāles vai kalnu siers", "qty": "125 g", "category": "dairy"},
+    {"name": "Tilzītes siers", "qty": "125 g", "category": "dairy"},
+    {"name": "Sīpols", "qty": "1 liels", "category": "produce"},
+    {"name": "Maurloki", "qty": "1 saišķis", "category": "produce"},
+    {"name": "Sāls", "qty": "pēc garšas", "category": "condiments"},
+    {"name": "Melnie pipari", "qty": "pēc garšas", "category": "condiments"}
+  ],
+  "steps": [
+    {"n": 1, "text": "Bļodā sajauc miltus, olas un 1 tēj.k. sāls, pamazām pielejot ūdeni, un kul, līdz mīkla ir bieza, lipīga un lēni tek no karotes — ne par cietu, ne par šķidru. Sieru sarīvē, sīpolu sagriez gredzenos.", "timer_min": null},
+    {"n": 2, "text": "Lielā katlā uzvāri sālītu ūdeni.", "timer_min": null},
+    {"n": 3, "text": "Mīklu porcijās spied verdošajā ūdenī caur klimpiņu presi (vai caurduri ar lieliem caurumiem).", "timer_min": null},
+    {"n": 4, "text": "Vāri klimpiņas, līdz tās uzpeld, tad nokāš un noskalo aukstā ūdenī.", "timer_min": 3},
+    {"n": 5, "text": "Lielā pannā izkausē pusi sviesta, pievieno klimpiņas un uzsildi, apkaisot ar sāli un pipariem.", "timer_min": 3},
+    {"n": 6, "text": "Pamazām pievieno rīvēto sieru, enerģiski maisot, līdz viss siers izkusis.", "timer_min": 3},
+    {"n": 7, "text": "Otrā pannā atlikušajā sviestā cep sīpolu gredzenus, līdz tie zeltaini brūni.", "timer_min": 8},
+    {"n": 8, "text": "Klimpiņām virsū liec sīpolus, pārkaisi ar smalki sagrieztiem maurlokiem un pasniedz ar zaļajiem salātiem.", "timer_min": null}
+  ],
+  "photo_query": "kasnocken",
+  "source": {"title": "Cookbook:Kasnocken (Austrian Cheese Dumplings)",
+             "url": "https://en.wikibooks.org/wiki/Cookbook:Kasnocken_(Austrian_Cheese_Dumplings)",
+             "revid": 4511373, "license": "CC BY-SA 4.0"},
+  "changes": "Tulkota latviski; Pincgavas alus siera vietā Latvijā pieejamais Ementāles un Tilzītes siers; ūdens daudzums samazināts un pievienots pakāpeniski, lai mīkla būtu pareizā biezumā; ja nav klimpiņu preses, der caurdurs."
+}

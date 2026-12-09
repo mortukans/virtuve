@@ -1,0 +1,132 @@
+{
+  "pageid": 85651,
+  "title": "Vistas kačatore ar sēnēm un tomātiem",
+  "summary": "Itāļu mednieku gaumē sautēta vista tomātu, sēņu un baltvīna mērcē ar oregano un baziliku.",
+  "category": "chicken",
+  "servings": 4,
+  "time_active_min": 20,
+  "time_total_min": 75,
+  "kcal": 510,
+  "protein_g": 50,
+  "carbs_g": 22,
+  "fat_g": 25,
+  "tags": [
+    "high_protein",
+    "healthy",
+    "gluten_free",
+    "one_pan"
+  ],
+  "est_cost_eur": 11.0,
+  "ingredients": [
+    {
+      "name": "Vistas stilbiņi un šķiņķīši bez ādas",
+      "qty": "1,35 kg",
+      "category": "meat"
+    },
+    {
+      "name": "Sīpoli",
+      "qty": "2 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Šampinjoni",
+      "qty": "280 g",
+      "category": "produce"
+    },
+    {
+      "name": "Tomāti savā sulā (konservēti)",
+      "qty": "400 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Tomātu pasta",
+      "qty": "150 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Baltvīns (vai vistas buljons)",
+      "qty": "60 ml",
+      "category": "drinks"
+    },
+    {
+      "name": "Ķiploki",
+      "qty": "2 daiviņas",
+      "category": "produce"
+    },
+    {
+      "name": "Lauru lapa",
+      "qty": "1 gab.",
+      "category": "condiments"
+    },
+    {
+      "name": "Žāvēts oregano",
+      "qty": "1 tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Žāvēts baziliks",
+      "qty": "½ tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Cukurs",
+      "qty": "1 tēj.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Sāls",
+      "qty": "1 tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Melnie pipari",
+      "qty": "¼ tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Olīveļļa",
+      "qty": "1 ēd.k.",
+      "category": "condiments"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Sīpolus sakapā, šampinjonus sagriez ceturtdaļās, ķiplokus sasmalcini.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Platā sautēšanas katlā uzkarsē eļļu un apbrūnini vistas gabalus no visām pusēm.",
+      "timer_min": 8
+    },
+    {
+      "n": 3,
+      "text": "Bļodā sajauc tomātus ar sulu, tomātu pastu, vīnu, ķiplokus, lauru lapu, oregano, baziliku, cukuru, sāli un piparus.",
+      "timer_min": null
+    },
+    {
+      "n": 4,
+      "text": "Katlā pie vistas pievieno sīpolus un šampinjonus un pārlej ar tomātu maisījumu, lai vista ir pārklāta.",
+      "timer_min": null
+    },
+    {
+      "n": 5,
+      "text": "Uzvāri, uzliec vāku un sautē lēnā uguni, ik pa laikam apmaisot, līdz gaļa viegli atdalās no kaula. Lēnajā katlā: 6–8 h uz zemās vai 3–4 h uz augstās jaudas.",
+      "timer_min": 50
+    },
+    {
+      "n": 6,
+      "text": "Izņem lauru lapu, nogaršo un pasniedz ar makaroniem, polentu vai vārītiem kartupeļiem.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "chicken cacciatore",
+  "source": {
+    "title": "Cookbook:Chicken Cacciatore",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Chicken_Cacciatore",
+    "revid": 4540895,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, pārrēķināta metriskajās mērvienībās; lēnā katla vietā galvenais variants ir sautēšana uz plīts (lēnā katla laiki saglabāti), konservētās sēnes aizstātas ar svaigiem šampinjoniem, ķiploku pulveris ar svaigu ķiploku, mērces krāsvielas vietā vista tiek apbrūnināta."
+}

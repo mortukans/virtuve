@@ -1,0 +1,125 @@
+{
+  "pageid": 178938,
+  "title": "Austriešu sīpolu steiks ar sarkanvīna mērci (Zwiebelrostbraten)",
+  "summary": "Austriešu klasika — ar sinepēm ierīvēts antrekots, pannā apcepts un pārklāts ar sīpolu gredzeniem un biezu sarkanvīna-sīpolu mērci.",
+  "category": "beef",
+  "servings": 2,
+  "time_active_min": 25,
+  "time_total_min": 45,
+  "kcal": 715,
+  "protein_g": 41,
+  "carbs_g": 10,
+  "fat_g": 57,
+  "tags": [
+    "high_protein",
+    "comfort"
+  ],
+  "est_cost_eur": 15.5,
+  "ingredients": [
+    {
+      "name": "Sīpoli",
+      "qty": "1½ gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Ķiploki",
+      "qty": "2 daiviņas",
+      "category": "produce"
+    },
+    {
+      "name": "Rapšu eļļa",
+      "qty": "2 ēd.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Tomātu pasta",
+      "qty": "2 tēj.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Brūnais cukurs",
+      "qty": "1 tēj.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Saldā paprika (malta)",
+      "qty": "1 tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Sarkanvīns",
+      "qty": "125 ml",
+      "category": "drinks"
+    },
+    {
+      "name": "Liellopa buljons",
+      "qty": "500 ml",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Liellopa antrekots",
+      "qty": "2 šķēles (à 200 g)",
+      "category": "meat"
+    },
+    {
+      "name": "Dižonas sinepes",
+      "qty": "1 ēd.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Sāls",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    },
+    {
+      "name": "Melnie pipari",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Katliņā uzkarsē nedaudz eļļas un sautē smalki sakapātu sīpolu (1 gab.) un sasmalcinātu ķiploku, līdz mīksti.",
+      "timer_min": 4
+    },
+    {
+      "n": 2,
+      "text": "Pievieno tomātu pastu, cukuru un papriku, brīdi pacep, tad deglazē ar sarkanvīnu.",
+      "timer_min": 1
+    },
+    {
+      "n": 3,
+      "text": "Pielej buljonu un vāri uz vidējas uguns, laiku pa laikam apmaisot, līdz mērce iztvaikojusi līdz vēlamajam biezumam.",
+      "timer_min": 25
+    },
+    {
+      "n": 4,
+      "text": "Kamēr mērce vārās, gaļu viegli izklapē ar gaļas āmuru, ierīvē ar sinepēm un apber ar sāli un pipariem.",
+      "timer_min": null
+    },
+    {
+      "n": 5,
+      "text": "Pannā stipri uzkarsē eļļu, apcep gaļu no abām pusēm, tad samazini uguni līdz vidējai un cep vēl.",
+      "timer_min": 5
+    },
+    {
+      "n": 6,
+      "text": "Gaļu izņem un apsedz ar foliju. Tajā pašā pannā gaļas sulā cep plānos sīpola (½ gab.) gredzenus, ja vajag, pielejot nedaudz eļļas vai ūdens, līdz tie mīksti un zeltaini.",
+      "timer_min": 5
+    },
+    {
+      "n": 7,
+      "text": "Gaļu pārklāj ar sīpolu gredzeniem, pārlej ar mērci un pasniedz ar ceptiem kartupeļiem vai kartupeļu biezeni.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "zwiebelrostbraten",
+  "source": {
+    "title": "Cookbook:Zwiebelrostbraten with Red Wine Onion Gravy",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Zwiebelrostbraten_with_Red_Wine_Onion_Gravy",
+    "revid": 4613397,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski; Austrijas Rostbraten gabals aizstāts ar Latvijā pieejamo liellopa antrekotu, precizēti cepšanas laiki."
+}

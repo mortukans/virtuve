@@ -1,0 +1,133 @@
+{
+  "pageid": 456926,
+  "title": "Ēģiptiešu sarkano lēcu zupa",
+  "summary": "Samtaina sarkano lēcu krēmzupa ar ķimeni, koriandru un kurkumu, pabeigta ar citronu sulu — lēta, sātīga un vegāniska.",
+  "category": "vegetarian",
+  "servings": 4,
+  "time_active_min": 15,
+  "time_total_min": 40,
+  "kcal": 265,
+  "protein_g": 13,
+  "carbs_g": 33,
+  "fat_g": 9,
+  "tags": [
+    "vegetarian",
+    "vegan",
+    "soup",
+    "cheap",
+    "healthy"
+  ],
+  "est_cost_eur": 4.0,
+  "ingredients": [
+    {
+      "name": "Sarkanās lēcas",
+      "qty": "200 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Sīpols",
+      "qty": "1 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Ķiploki",
+      "qty": "2 daiviņas",
+      "category": "produce"
+    },
+    {
+      "name": "Olīveļļa",
+      "qty": "2 ēd.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Kumīns (malts)",
+      "qty": "1 tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Koriandrs (malts)",
+      "qty": "½ tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Paprika (malta)",
+      "qty": "½ tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Kurkuma",
+      "qty": "¼ tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Dārzeņu buljons",
+      "qty": "1 l",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Citrons",
+      "qty": "½ gab. (1 ēd.k. sulas)",
+      "category": "produce"
+    },
+    {
+      "name": "Sāls",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    },
+    {
+      "name": "Melnie pipari (malti)",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    },
+    {
+      "name": "Pētersīļi vai svaigs koriandrs",
+      "qty": "dažas vārpstiņas",
+      "category": "produce"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Lielā katlā uz vidējas uguns uzkarsē olīveļļu un apcep smalki sakapātu sīpolu, līdz tas caurspīdīgs un viegli zeltains.",
+      "timer_min": 6
+    },
+    {
+      "n": 2,
+      "text": "Pievieno sasmalcinātus ķiplokus un cep, līdz tie smaržo.",
+      "timer_min": 1
+    },
+    {
+      "n": 3,
+      "text": "Pieber noskalotās lēcas un visas garšvielas un samaisa, lai lēcas pārklājas ar sīpoliem un garšvielām.",
+      "timer_min": 1
+    },
+    {
+      "n": 4,
+      "text": "Pielej buljonu, uzvāra, samazina uguni, uzliek vāku un vāra, līdz lēcas ir pilnīgi mīkstas.",
+      "timer_min": 22
+    },
+    {
+      "n": 5,
+      "text": "Zupu sablendē gludu (ja izmanto krūzes blenderi, ļauj tai nedaudz atdzist).",
+      "timer_min": null
+    },
+    {
+      "n": 6,
+      "text": "Atliek uz lēnas uguns, iemaisa citronu sulu, pievieno sāli un piparus un uzsilda.",
+      "timer_min": 3
+    },
+    {
+      "n": 7,
+      "text": "Lej bļodās, pārkaisa sakapātus zaļumus un pasniedz karstu ar maizi.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "egyptian lentil soup",
+  "source": {
+    "title": "Cookbook:Egyptian Lentil Soup",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Egyptian_Lentil_Soup",
+    "revid": 4518400,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, pārrēķināta metriskajās mērvienībās un °C; ūdens vai buljona variantā izvēlēts dārzeņu buljons."
+}

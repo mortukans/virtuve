@@ -1,0 +1,131 @@
+{
+  "pageid": 63892,
+  "title": "Pikadiljo — maltā gaļa ar kartupeļiem un tomātiem",
+  "summary": "Teksasas-Meksikas pannas ēdiens ar malto liellopa gaļu, kartupeļiem, papriku un tomātiem, garšots ar kumīnu un čili.",
+  "category": "beef",
+  "servings": 6,
+  "time_active_min": 20,
+  "time_total_min": 50,
+  "kcal": 535,
+  "protein_g": 26,
+  "carbs_g": 51,
+  "fat_g": 25,
+  "tags": [
+    "cheap",
+    "one_pan",
+    "comfort"
+  ],
+  "est_cost_eur": 12.5,
+  "ingredients": [
+    {
+      "name": "Maltā liellopa gaļa",
+      "qty": "600 g",
+      "category": "meat"
+    },
+    {
+      "name": "Sīpols",
+      "qty": "1 liels",
+      "category": "produce"
+    },
+    {
+      "name": "Ķiploki",
+      "qty": "4 daiviņas",
+      "category": "produce"
+    },
+    {
+      "name": "Liellopa buljons",
+      "qty": "500 ml",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Zaļā paprika",
+      "qty": "1 liela",
+      "category": "produce"
+    },
+    {
+      "name": "Kartupeļi",
+      "qty": "3 lieli (~750 g)",
+      "category": "produce"
+    },
+    {
+      "name": "Tomāti kubiņos (konservēti)",
+      "qty": "400 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Rapšu eļļa",
+      "qty": "2 ēd.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Sāls",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    },
+    {
+      "name": "Čili pulveris",
+      "qty": "½–1 tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Malts kumīns",
+      "qty": "2 tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Žāvēts oregano",
+      "qty": "2 tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Melnie pipari",
+      "qty": "1 tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Ķiploku pulveris",
+      "qty": "1 tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Kviešu tortiljas",
+      "qty": "6 gab.",
+      "category": "bakery"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Lielā, smagā pannā uz vidēji stipras uguns uzkarsē eļļu, pievieno sakapātu sīpolu, ķiploku, papriku un visas garšvielas.",
+      "timer_min": 3
+    },
+    {
+      "n": 2,
+      "text": "Kad paprika sāk mainīt krāsu, pievieno malto gaļu un, irdinot lielos gabalus, vienmērīgi apbrūnini.",
+      "timer_min": 7
+    },
+    {
+      "n": 3,
+      "text": "Pievieno kumosa lieluma kartupeļu kubiņus, buljonu un tomātus ar sulu un uzvāri.",
+      "timer_min": null
+    },
+    {
+      "n": 4,
+      "text": "Samazini uguni un sautē, laiku pa laikam apmaisot, līdz kartupeļi mīksti un pikadiljo sabiezējis.",
+      "timer_min": 25
+    },
+    {
+      "n": 5,
+      "text": "Nogaršo sāli un pasniedz karstu ar rīsiem un uzsildītām tortiljām.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "picadillo",
+  "source": {
+    "title": "Cookbook:Picadillo (Beef with Potatoes and Tomatoes)",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Picadillo_(Beef_with_Potatoes_and_Tomatoes)",
+    "revid": 4514075,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, pārrēķināta metriskajās mērvienībās; buljona daudzums samazināts (850 ml → 500 ml), lai ēdiens sabiezētu, garšvielu kopdaudzums sadalīts pa veidiem, norādīts sautēšanas laiks."
+}

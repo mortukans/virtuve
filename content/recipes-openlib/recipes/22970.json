@@ -1,0 +1,121 @@
+{
+  "pageid": 22970,
+  "title": "Lankašīras jēra sautējums ar kartupeļiem (hotpot)",
+  "summary": "Angļu krāsns sautējums: jēra gaļa, sīpoli un kartupeļi kārtām, lēni cepti buljonā līdz mīkstumam.",
+  "category": "beef",
+  "servings": 4,
+  "time_active_min": 25,
+  "time_total_min": 145,
+  "kcal": 700,
+  "protein_g": 35,
+  "carbs_g": 45,
+  "fat_g": 42,
+  "tags": [
+    "oven",
+    "comfort",
+    "gluten_free"
+  ],
+  "est_cost_eur": 17.0,
+  "ingredients": [
+    {
+      "name": "Jēra kakla gaļa (vai plecs)",
+      "qty": "900 g",
+      "category": "meat"
+    },
+    {
+      "name": "Kartupeļi",
+      "qty": "1 kg",
+      "category": "produce"
+    },
+    {
+      "name": "Sīpols",
+      "qty": "2 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Burkāni",
+      "qty": "2 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Kaltēts timiāns",
+      "qty": "1 tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Kaltēts rozmarīns",
+      "qty": "½ tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Buljona kubiņš (bezglutēna)",
+      "qty": "1 gab.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Sviests",
+      "qty": "20 g",
+      "category": "dairy"
+    },
+    {
+      "name": "Sāls",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    },
+    {
+      "name": "Melnie pipari",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Uzkarsē cepeškrāsni līdz 170 °C. Jēra gaļu sagriez kubiņos, viegli pasāli un popiparo.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Kartupeļus nomizo un sagriez plānās ripās, sīpolus un burkānus — kubiņos. Buljona kubiņu izšķīdini 500 ml verdoša ūdens.",
+      "timer_min": null
+    },
+    {
+      "n": 3,
+      "text": "Cepamā traukā ar vāku izklāj kartupeļu kārtu, pārkaisi sauju sīpolu un burkānu, virsū liec gaļu un pārkaisi garšaugus.",
+      "timer_min": null
+    },
+    {
+      "n": 4,
+      "text": "Atkārto kārtas, līdz trauks pilns; virsējai kārtai izmanto kartupeļus, kārtotus kā zvīņas.",
+      "timer_min": null
+    },
+    {
+      "n": 5,
+      "text": "Pārlej ar karsto buljonu, lai tas gandrīz nosedz saturu. Virsējos kartupeļus apziež ar izkausētu sviestu.",
+      "timer_min": null
+    },
+    {
+      "n": 6,
+      "text": "Uzliec vāku un cep 90 minūtes; aitas gaļai vajag ilgāk.",
+      "timer_min": 90
+    },
+    {
+      "n": 7,
+      "text": "Noņem vāku un cep vēl 30 minūtes, līdz kartupeļi virspusē zeltaini un gaļa pavisam mīksta.",
+      "timer_min": 30
+    },
+    {
+      "n": 8,
+      "text": "Ļauj 5 minūtes nostāvēties un pasniedz tieši no trauka.",
+      "timer_min": 5
+    }
+  ],
+  "photo_query": "lancashire hotpot",
+  "source": {
+    "title": "Cookbook:Lancashire Hotpot",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Lancashire_Hotpot",
+    "revid": 4497923,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, mērvienības metriskās; kartupeļu daudzums palielināts līdz 1 kg, pievienoti burkāni (no avota variācijām) un buljona kubiņš ūdens vietā; precizēts cepšanas laiks ar vāku un bez tā."
+}

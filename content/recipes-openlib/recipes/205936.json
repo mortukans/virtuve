@@ -1,0 +1,131 @@
+{
+  "pageid": 205936,
+  "title": "Krēmīga vistas zupa ar citronu",
+  "summary": "Viegla vistas zupa ar seleriju, burkānu, svaigiem garšaugiem, krējumu un citronu — labs veids, kā izmantot vārītu vai ceptu vistu.",
+  "category": "chicken",
+  "servings": 4,
+  "time_active_min": 15,
+  "time_total_min": 50,
+  "kcal": 305,
+  "protein_g": 22,
+  "carbs_g": 7,
+  "fat_g": 21,
+  "tags": [
+    "soup",
+    "light",
+    "comfort"
+  ],
+  "est_cost_eur": 9.5,
+  "ingredients": [
+    {
+      "name": "Vārīta vai cepta vistas gaļa",
+      "qty": "300 g",
+      "category": "meat"
+    },
+    {
+      "name": "Vistas buljons",
+      "qty": "1 l",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Citrons",
+      "qty": "1 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Ķiploki",
+      "qty": "3 daiviņas",
+      "category": "produce"
+    },
+    {
+      "name": "Sīpols",
+      "qty": "1 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Kātu selerija",
+      "qty": "4 kāti",
+      "category": "produce"
+    },
+    {
+      "name": "Burkāns",
+      "qty": "1 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Saldais krējums 30%",
+      "qty": "120 ml",
+      "category": "dairy"
+    },
+    {
+      "name": "Svaigs timiāns",
+      "qty": "12 zariņi",
+      "category": "produce"
+    },
+    {
+      "name": "Svaigs rozmarīns",
+      "qty": "3 zariņi",
+      "category": "produce"
+    },
+    {
+      "name": "Lauru lapas",
+      "qty": "2 gab.",
+      "category": "condiments"
+    },
+    {
+      "name": "Olīveļļa",
+      "qty": "2 ēd.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Sāls",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    },
+    {
+      "name": "Melnie pipari",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Lielā katlā uz vidēji lēnas uguns uzkarsē eļļu, pievieno sasmalcinātu ķiploku, sīpolu, seleriju, burkānu un šķipsnu sāls un sautē, līdz sīpols kļūst caurspīdīgs; gaišākai zupai neļauj dārzeņiem brūnēt.",
+      "timer_min": 8
+    },
+    {
+      "n": 2,
+      "text": "Pievieno buljonu, saplucinātu vistu, timiānu, rozmarīnu un lauru lapas un uz vidēji stipras uguns uzvāri.",
+      "timer_min": null
+    },
+    {
+      "n": 3,
+      "text": "Samazini uguni, uzliec vāku un vāri lēnām.",
+      "timer_min": 25
+    },
+    {
+      "n": 4,
+      "text": "Izņem garšaugu zariņus un lauru lapas.",
+      "timer_min": null
+    },
+    {
+      "n": 5,
+      "text": "Iemaisi krējumu, 3 ēd.k. citrona sulas un 1 ēd.k. smalki rīvētas citrona miziņas un pakarsē, nevārot, lai krējums nesarecē.",
+      "timer_min": 3
+    },
+    {
+      "n": 6,
+      "text": "Pēc garšas pievieno sāli un svaigi maltus piparus un pasniedz; asākai garšai var piebērt kajēnas piparus vai čili pārslas.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "creamy lemon chicken soup",
+  "source": {
+    "title": "Cookbook:Chicken Soup with Cream and Lemon",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Chicken_Soup_with_Cream_and_Lemon",
+    "revid": 4518370,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, pārrēķināta metriskajās mērvienībās; buljona daudzums palielināts līdz 1 l (4 porcijām), krējums un citrona sula tiek pievienoti beigās, lai krējums nesarecētu, samazināts citrona miziņas, rozmarīna un lauru lapu daudzums."
+}

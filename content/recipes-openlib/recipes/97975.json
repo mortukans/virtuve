@@ -1,0 +1,101 @@
+{
+  "pageid": 97975,
+  "title": "Šokolādes bumbiņas (zviedru chokladbollar)",
+  "summary": "Necepamas zviedru fika bumbiņas no auzu pārslām, kakao, sviesta un kafijas, apviļātas kokosriekstu skaidiņās — gatavas bez cepeškrāsns.",
+  "category": "dessert",
+  "servings": 24,
+  "time_active_min": 20,
+  "time_total_min": 80,
+  "kcal": 207,
+  "protein_g": 2,
+  "carbs_g": 26,
+  "fat_g": 10,
+  "tags": [
+    "kids",
+    "vegetarian",
+    "make_ahead"
+  ],
+  "est_cost_eur": 5.5,
+  "ingredients": [
+    {
+      "name": "Auzu pārslas (smalkās)",
+      "qty": "500 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Cukurs",
+      "qty": "275 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Kakao pulveris",
+      "qty": "75 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Vaniļas cukurs",
+      "qty": "1 ēd.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Sviests",
+      "qty": "160 g",
+      "category": "dairy"
+    },
+    {
+      "name": "Auksta kafija",
+      "qty": "90 ml",
+      "category": "drinks"
+    },
+    {
+      "name": "Kokosriekstu skaidiņas",
+      "qty": "60 g",
+      "category": "pantry_dry"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Lielā bļodā sajauc auzu pārslas, cukuru, vaniļas cukuru un kakao.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Pievieno mīkstu sviestu un ar rokām vai kartupeļu stampu iestrādā to sausajās sastāvdaļās, līdz masa viendabīga.",
+      "timer_min": null
+    },
+    {
+      "n": 3,
+      "text": "Pielej auksto kafiju un samaisa, līdz tā iesūkusies.",
+      "timer_min": null
+    },
+    {
+      "n": 4,
+      "text": "Kokosriekstu skaidiņas ieber nelielā bļodiņā.",
+      "timer_min": null
+    },
+    {
+      "n": 5,
+      "text": "Ar rokām veido apmēram 3 cm diametra bumbiņas.",
+      "timer_min": null
+    },
+    {
+      "n": 6,
+      "text": "Katru bumbiņu apviļā kokosriekstu skaidiņās un noliek uz paplātes.",
+      "timer_min": null
+    },
+    {
+      "n": 7,
+      "text": "Atdzesē ledusskapī vismaz stundu pirms pasniegšanas.",
+      "timer_min": 60
+    }
+  ],
+  "photo_query": "chokladboll",
+  "source": {
+    "title": "Cookbook:Chokladboll (Swedish Chocolate Balls)",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Chokladboll_(Swedish_Chocolate_Balls)",
+    "revid": 4618912,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, mērvienības metriskas; no pārklājuma variantiem izvēlētas kokosriekstu skaidiņas (pērļu cukura vietā), uzturvērtība no oriģināla."
+}

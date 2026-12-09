@@ -1,0 +1,127 @@
+{
+  "pageid": 178937,
+  "title": "Kaspressknödel — Austrijas siera plācenīši",
+  "summary": "Kalnu būdu klasika: baltmaizes un stipra siera klimpas, saplacinātas un apceptas sviestā līdz zeltainai garoziņai.",
+  "category": "vegetarian",
+  "servings": 4,
+  "time_active_min": 35,
+  "time_total_min": 45,
+  "kcal": 680,
+  "protein_g": 29,
+  "carbs_g": 42,
+  "fat_g": 44,
+  "tags": [
+    "vegetarian",
+    "comfort",
+    "high_protein",
+    "kids"
+  ],
+  "est_cost_eur": 8.0,
+  "ingredients": [
+    {
+      "name": "Baltmaize (bez garozas)",
+      "qty": "250 g",
+      "category": "bakery"
+    },
+    {
+      "name": "Piens",
+      "qty": "250 ml",
+      "category": "dairy"
+    },
+    {
+      "name": "Olas",
+      "qty": "3 gab.",
+      "category": "dairy"
+    },
+    {
+      "name": "Ciets siers ar spēcīgu garšu",
+      "qty": "250 g",
+      "category": "dairy"
+    },
+    {
+      "name": "Sviests",
+      "qty": "50 g",
+      "category": "dairy"
+    },
+    {
+      "name": "Sīpols",
+      "qty": "1 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Sāls",
+      "qty": "šķipsna",
+      "category": "condiments"
+    },
+    {
+      "name": "Melnie pipari (malti)",
+      "qty": "šķipsna",
+      "category": "condiments"
+    },
+    {
+      "name": "Pētersīļi",
+      "qty": "šķipsna (sakapāti)",
+      "category": "produce"
+    },
+    {
+      "name": "Ķimenes",
+      "qty": "šķipsna",
+      "category": "condiments"
+    },
+    {
+      "name": "Kviešu milti",
+      "qty": "2–3 ēd.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Augu eļļa",
+      "qty": "2 ēd.k.",
+      "category": "condiments"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Baltmaizi sagriež sīkos kubiņos. Olas sakuļ ar pienu, pārlej maizei, samīca un ļauj ievilkties.",
+      "timer_min": 15
+    },
+    {
+      "n": 2,
+      "text": "Pannā sviestā apcep plānās šķēlēs grieztu sīpolu, līdz tas ir zeltains.",
+      "timer_min": 7
+    },
+    {
+      "n": 3,
+      "text": "Maizes masai pievieno sīpolus, sāli, piparus, pētersīļus, ķimenes un rīvētu sieru, piebērot miltus, samīca un ļauj atpūsties.",
+      "timer_min": 10
+    },
+    {
+      "n": 4,
+      "text": "Ar mitrām rokām veido golfa bumbiņas lieluma pikas un saplacina 2–3 cm biezus plācenīšus.",
+      "timer_min": null
+    },
+    {
+      "n": 5,
+      "text": "Pannā uzkarsē eļļu (vai sviestu) un uz vidējas uguns cep plācenīšus no abām pusēm, līdz tie zeltaini brūni.",
+      "timer_min": 8
+    },
+    {
+      "n": 6,
+      "text": "Izceļ uz papīra dvieļa, lai nosūcas liekie tauki.",
+      "timer_min": null
+    },
+    {
+      "n": 7,
+      "text": "Pasniedz karstus ar skābētiem kāpostiem vai zaļajiem salātiem, vai ieliktus dzidrā buljonā.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "Kaspressknödel",
+  "source": {
+    "title": "Cookbook:Cheese Dumplings",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Cheese_Dumplings",
+    "revid": 4522783,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, pārrēķināta metriskajās mērvienībās un °C; Pinzgauer vai Tiroles pelēkā siera vietā jebkurš ciets siers ar spēcīgu garšu, norādīts miltu un cepšanas eļļas daudzums."
+}

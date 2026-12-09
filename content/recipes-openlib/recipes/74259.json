@@ -1,0 +1,110 @@
+{
+  "pageid": 74259,
+  "title": "Vistas paprikašs ar klimpiņām",
+  "summary": "Ungāru klasika — vista saldās paprikas un krējuma mērcē ar mājās gatavotām mīklas klimpiņām.",
+  "category": "chicken",
+  "servings": 6,
+  "time_active_min": 40,
+  "time_total_min": 70,
+  "kcal": 720,
+  "protein_g": 46,
+  "carbs_g": 42,
+  "fat_g": 41,
+  "tags": [
+    "comfort",
+    "high_protein"
+  ],
+  "est_cost_eur": 12.0,
+  "ingredients": [
+    {
+      "name": "Vistas gabali (vai vesela vista, sadalīta)",
+      "qty": "1,5 kg",
+      "category": "meat"
+    },
+    {
+      "name": "Cūku tauki vai rapšu eļļa",
+      "qty": "3 ēd.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Sīpoli",
+      "qty": "2 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Saldā paprika (malta)",
+      "qty": "2–3 ēd.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Krējums 20%",
+      "qty": "400 g",
+      "category": "dairy"
+    },
+    {
+      "name": "Kviešu milti",
+      "qty": "300 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Olas",
+      "qty": "3 gab.",
+      "category": "dairy"
+    },
+    {
+      "name": "Sāls",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Sīpolus smalki sakapā un lielā, smagā pannā 2 ēd.k. tauku apcep uz vidējas uguns, līdz tie ir mīksti un zeltaini brūni.",
+      "timer_min": 10
+    },
+    {
+      "n": 2,
+      "text": "Pievieno vistas gabalus un uz stipras uguns ātri apbrūnini no visām pusēm, tad pārkaisa ar 2 ēd.k. paprikas un sāli.",
+      "timer_min": 8
+    },
+    {
+      "n": 3,
+      "text": "Samazini uguni, pielej apmēram 200 ml ūdens, lai pārklātu pannas dibenu, uzliec vāku nedaudz šķībi un sautē lēnā uguni, līdz vista pilnībā gatava (iekšpusē 74 °C).",
+      "timer_min": 40
+    },
+    {
+      "n": 4,
+      "text": "Kamēr vista sautējas, sajauc miltus, olas, šķipsnu sāls un apmēram 120 ml ūdens biezā, lipīgā mīklā — mitrāka mīkla dos mīkstākas klimpiņas.",
+      "timer_min": null
+    },
+    {
+      "n": 5,
+      "text": "Lielā katlā uzvāri sālītu ūdeni. Ar karoti, kas iesildīta verdošajā ūdenī, liec ūdenī mazus mīklas gabaliņus un vāri, līdz klimpiņas uzpeld.",
+      "timer_min": 5
+    },
+    {
+      "n": 6,
+      "text": "Klimpiņas nokāš, apslaka ar nedaudz izkausētu tauku un turi siltumā.",
+      "timer_min": null
+    },
+    {
+      "n": 7,
+      "text": "Krējumu sajauc ar dažām karotēm karstās mērces, lai tas nesarecē, un kopā ar klimpiņām iemaisi pannā; pievieno vēl papriku, līdz mērce ir sārti oranža.",
+      "timer_min": null
+    },
+    {
+      "n": 8,
+      "text": "Pakarsē, nevārot, nogaršo ar sāli un pasniedz; mērci labi savākt ar rupjmaizi.",
+      "timer_min": 3
+    }
+  ],
+  "photo_query": "chicken paprikash",
+  "source": {
+    "title": "Cookbook:Chicken Paprikash",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Chicken_Paprikash",
+    "revid": 4510904,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, pārrēķināta metriskajās mērvienībās; izlabots miltu daudzums (2–3 tases ≈ 300 g, nevis 480–700 g), precizēti sautēšanas laiki un krējuma pievienošana, lai tas nesarecētu."
+}

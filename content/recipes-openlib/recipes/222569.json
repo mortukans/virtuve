@@ -1,0 +1,93 @@
+{
+  "pageid": 222569,
+  "title": "Champ — īru kartupeļu biezenis ar zaļajiem sīpoliem",
+  "summary": "Sviestains īru kartupeļu biezenis ar pienā novārītiem zaļajiem sīpoliem un kausēta sviesta 'aku' vidū.",
+  "category": "side",
+  "servings": 2,
+  "time_active_min": 15,
+  "time_total_min": 30,
+  "kcal": 410,
+  "protein_g": 7,
+  "carbs_g": 45,
+  "fat_g": 22,
+  "tags": [
+    "vegetarian",
+    "comfort",
+    "cheap",
+    "gluten_free",
+    "fast"
+  ],
+  "est_cost_eur": 2.0,
+  "ingredients": [
+    {
+      "name": "Kartupeļi",
+      "qty": "450 g",
+      "category": "produce"
+    },
+    {
+      "name": "Zaļie sīpolloki",
+      "qty": "60 g",
+      "category": "produce"
+    },
+    {
+      "name": "Piens",
+      "qty": "150 ml",
+      "category": "dairy"
+    },
+    {
+      "name": "Melnie pipari (svaigi malti)",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    },
+    {
+      "name": "Sāls",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    },
+    {
+      "name": "Sviests",
+      "qty": "50 g",
+      "category": "dairy"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Kartupeļus nomizo un vāra ūdenī, līdz tie mīksti.",
+      "timer_min": 20
+    },
+    {
+      "n": 2,
+      "text": "Pa to laiku sīpollokus sakapā, liek katliņā ar pienu, uzvāra un spēcīgi vāra, līdz tie mīksti.",
+      "timer_min": 4
+    },
+    {
+      "n": 3,
+      "text": "Sīpollokus izkāš, pienu saglabā.",
+      "timer_min": null
+    },
+    {
+      "n": 4,
+      "text": "Kartupeļus nokāš un sastampā biezenī.",
+      "timer_min": null
+    },
+    {
+      "n": 5,
+      "text": "Iemaisa sīpollokus un tik daudz sīpolu piena, cik iespējams, lai biezenis būtu mīksts un mitrs. Pievieno piparus un sāli.",
+      "timer_min": null
+    },
+    {
+      "n": 6,
+      "text": "Sviestu izkausē. Biezeni liek šķīvjos, vidū izveido iedobi, piepilda to ar kausētu sviestu un pasniedz.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "champ potato",
+  "source": {
+    "title": "Cookbook:Champ (Irish Mashed Potato with Scallion)",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Champ_(Irish_Mashed_Potato_with_Scallion)",
+    "revid": 4502456,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, pārrēķināta metriskajās mērvienībās un °C."
+}

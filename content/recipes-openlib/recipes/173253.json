@@ -1,0 +1,153 @@
+{
+  "pageid": 173253,
+  "title": "Biezas pamatnes pica ar mocarellu un dārzeņiem",
+  "summary": "Mājās raudzēta bieza picas mīkla ar garšaugu tomātu mērci, mocarellu un paprikām — divas lielas picas ģimenes vakaram.",
+  "category": "vegetarian",
+  "servings": 8,
+  "time_active_min": 40,
+  "time_total_min": 185,
+  "kcal": 570,
+  "protein_g": 21,
+  "carbs_g": 80,
+  "fat_g": 17,
+  "tags": [
+    "vegetarian",
+    "oven",
+    "kids",
+    "comfort",
+    "cheap"
+  ],
+  "est_cost_eur": 11.0,
+  "ingredients": [
+    {
+      "name": "Tomātu mērce (passata)",
+      "qty": "350 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Cukurs",
+      "qty": "1 tēj.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Sāls",
+      "qty": "1 tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Melnie pipari (malti)",
+      "qty": "¼ tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Pētersīļi (kaltēti)",
+      "qty": "1 tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Baziliks (kaltēts)",
+      "qty": "1 tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Oregano (kaltēts)",
+      "qty": "¼ tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Ķiploki",
+      "qty": "3 daiviņas",
+      "category": "produce"
+    },
+    {
+      "name": "Sausais raugs",
+      "qty": "14 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Ūdens (silts)",
+      "qty": "600 ml",
+      "category": "other"
+    },
+    {
+      "name": "Kviešu milti",
+      "qty": "800 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Augu eļļa",
+      "qty": "3 ēd.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Mocarella (rīvēta)",
+      "qty": "400 g",
+      "category": "dairy"
+    },
+    {
+      "name": "Paprika",
+      "qty": "2 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Sīpols",
+      "qty": "1 gab.",
+      "category": "produce"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Mērcei bļodā sajauc passata, cukuru, sāli, piparus, pētersīļus, bazilu, oregano un sasmalcinātus ķiplokus, noliec malā.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Sausu raugu iemaisa siltā (ap 40 °C) ūdenī.",
+      "timer_min": null
+    },
+    {
+      "n": 3,
+      "text": "Lielā bļodā ber 650 g miltu, pielej rauga ūdeni un samaisa. Mīklu izliec uz miltotas virsmas un mīci, pakāpeniski piebērdams atlikušos miltus, līdz mīkla ir gluda un vairs nelīp.",
+      "timer_min": 10
+    },
+    {
+      "n": 4,
+      "text": "Mīklu saveļ bumbā, apkaisa ar miltiem, ieliek miltotā bļodā, pārklāj ar dvieli un ļauj rūgt siltā vietā.",
+      "timer_min": 120
+    },
+    {
+      "n": 5,
+      "text": "Uzkarsē cepeškrāsni līdz 190 °C. Divas cepešpannas vai lielas pīrāgu formas izziež ar eļļu.",
+      "timer_min": null
+    },
+    {
+      "n": 6,
+      "text": "Mīklu sadala uz pusēm, katru izrullē uz miltota cepampapīra, ieliek formā un gar malām izveido biezāku apmali.",
+      "timer_min": null
+    },
+    {
+      "n": 7,
+      "text": "Pamatnes pārziež ar mērci, pārkaisa mocarellu, plānās strēmelēs grieztu papriku un sīpolu ripiņas (gaļēdājiem var pielikt arī pepperoni).",
+      "timer_min": null
+    },
+    {
+      "n": 8,
+      "text": "Cep, līdz siers izkusis un apmale zeltaina un izcepusies.",
+      "timer_min": 30
+    },
+    {
+      "n": 9,
+      "text": "Picu sagriež gabalos un pasniedz karstu.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "pan pizza",
+  "source": {
+    "title": "Cookbook:Thick-Crust Pizza",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Thick-Crust_Pizza",
+    "revid": 4517845,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, pārrēķināta metriskajās mērvienībās un °C; ASV tomātu mērces konservs aizstāts ar passata, piedevās izvēlēti dārzeņi (pepperoni pēc izvēles), norādīts mocarellas daudzums."
+}

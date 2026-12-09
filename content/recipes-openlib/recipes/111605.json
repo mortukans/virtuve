@@ -1,0 +1,106 @@
+{
+  "pageid": 111605,
+  "title": "Desiņu un tortellini zupa ar spinātiem",
+  "summary": "Tomātu-buljona zupa ar apceptu desiņu masu, šampinjoniem, spinātiem un siera tortellini — ātra un ļoti sātīga.",
+  "category": "pork",
+  "servings": 5,
+  "time_active_min": 20,
+  "time_total_min": 35,
+  "kcal": 620,
+  "protein_g": 29,
+  "carbs_g": 40,
+  "fat_g": 38,
+  "tags": [
+    "soup",
+    "comfort",
+    "kids"
+  ],
+  "est_cost_eur": 15.0,
+  "ingredients": [
+    {
+      "name": "Olīveļļa",
+      "qty": "1 tēj.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Svaigas cūkgaļas desiņas (vai itāļu salsiccia)",
+      "qty": "500 g",
+      "category": "meat"
+    },
+    {
+      "name": "Šampinjoni",
+      "qty": "250 g",
+      "category": "produce"
+    },
+    {
+      "name": "Baby spināti",
+      "qty": "125 g",
+      "category": "produce"
+    },
+    {
+      "name": "Tomāti savā sulā, kubiņos",
+      "qty": "400 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Vistas buljons",
+      "qty": "1 l",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Svaigi tortellini ar siera pildījumu",
+      "qty": "400 g",
+      "category": "dairy"
+    },
+    {
+      "name": "Parmezāns",
+      "qty": "40 g",
+      "category": "dairy"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Lielā katlā uzkarsē eļļu. Desiņām noņem apvalku.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Desu masu cep uz vidējas uguns, sadrupinot, līdz tā vairs nav rozā.",
+      "timer_min": 8
+    },
+    {
+      "n": 3,
+      "text": "Pievieno sagrieztus šampinjonus un cep, apmaisot, līdz tie apcepušies.",
+      "timer_min": 5
+    },
+    {
+      "n": 4,
+      "text": "Pievieno visus spinātus un maisot karsē, līdz tie saplok.",
+      "timer_min": 2
+    },
+    {
+      "n": 5,
+      "text": "Iemaisi tomātus, pielej buljonu un uzvāri.",
+      "timer_min": 5
+    },
+    {
+      "n": 6,
+      "text": "Pievieno tortellini un vāri uz lēnas uguns, līdz tie gatavi.",
+      "timer_min": 8
+    },
+    {
+      "n": 7,
+      "text": "Lej zupu bļodās un bagātīgi pārkaisi ar rīvētu parmezānu.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "sausage tortellini soup",
+  "source": {
+    "title": "Cookbook:Sausage and Tortellini Soup",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Sausage_and_Tortellini_Soup",
+    "revid": 4525171,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, mērvienības metriskās; recepte samazināta no 10 uz 5 porcijām; itāļu desiņas var aizstāt ar svaigām cūkgaļas desiņām."
+}

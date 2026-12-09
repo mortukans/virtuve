@@ -1,0 +1,147 @@
+{
+  "pageid": 178934,
+  "title": "Austriešu gaļas klaips ar kartupeļu biezeni (Faschierter Braten)",
+  "summary": "Sulīgs cūkgaļas un liellopa gaļas klaips ar majorānu un ķiploku, cepts buljonā, pasniegts ar kartupeļu biezeni un karamelizētiem sīpoliem.",
+  "category": "beef",
+  "servings": 4,
+  "time_active_min": 35,
+  "time_total_min": 70,
+  "kcal": 830,
+  "protein_g": 34,
+  "carbs_g": 68,
+  "fat_g": 47,
+  "tags": [
+    "comfort",
+    "oven",
+    "kids",
+    "cheap"
+  ],
+  "est_cost_eur": 9.5,
+  "ingredients": [
+    {
+      "name": "Baltmaizes maizīte",
+      "qty": "1 gab. (~60 g)",
+      "category": "bakery"
+    },
+    {
+      "name": "Piens",
+      "qty": "220 ml",
+      "category": "dairy"
+    },
+    {
+      "name": "Sīpoli",
+      "qty": "3 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Jauktā maltā gaļa (cūkgaļa un liellopa)",
+      "qty": "500 g",
+      "category": "meat"
+    },
+    {
+      "name": "Ola",
+      "qty": "1 gab.",
+      "category": "dairy"
+    },
+    {
+      "name": "Rīvmaize",
+      "qty": "50 g",
+      "category": "bakery"
+    },
+    {
+      "name": "Dārzeņu buljons",
+      "qty": "300 ml",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Ķiploki",
+      "qty": "2 daiviņas",
+      "category": "produce"
+    },
+    {
+      "name": "Žāvēts majorāns",
+      "qty": "1 tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Sāls",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    },
+    {
+      "name": "Melnie pipari",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    },
+    {
+      "name": "Kartupeļi",
+      "qty": "1 kg",
+      "category": "produce"
+    },
+    {
+      "name": "Sviests",
+      "qty": "40 g",
+      "category": "dairy"
+    },
+    {
+      "name": "Rapšu eļļa",
+      "qty": "2 ēd.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Lapu salāti",
+      "qty": "1 gab.",
+      "category": "produce"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Uzkarsē cepeškrāsni līdz 180 °C. Maizīti sagriez kubiņos un iemērc 120 ml piena.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Pusi sīpola smalki sakapā un pannā ar nedaudz eļļas apcep līdz zeltainam; liec bļodā pie maltās gaļas.",
+      "timer_min": 5
+    },
+    {
+      "n": 3,
+      "text": "Pievieno izmērcēto maizi, olu, rīvmaizi, sasmalcinātu ķiploku, majorānu, apmēram 1 tēj.k. sāls un piparus un mīci, līdz masa ir viendabīga un stingra.",
+      "timer_min": null
+    },
+    {
+      "n": 4,
+      "text": "Izveido klaipu, liec cepamtraukā un apkārt ielej buljonu.",
+      "timer_min": null
+    },
+    {
+      "n": 5,
+      "text": "Cep, laiku pa laikam pārlejot ar buljonu, līdz klaips zeltaini brūns un iekšpusē sasniedz 72 °C.",
+      "timer_min": 45
+    },
+    {
+      "n": 6,
+      "text": "Pa to laiku kartupeļus vāri sālītā ūdenī līdz mīksti, nokāš un saspaidi biezenī ar sviestu un atlikušo pienu.",
+      "timer_min": 20
+    },
+    {
+      "n": 7,
+      "text": "Atlikušos sīpolus sagriez gredzenos un uz lēnas uguns cep eļļā, līdz tie mīksti un karamelizēti.",
+      "timer_min": 15
+    },
+    {
+      "n": 8,
+      "text": "Klaipu sagriez šķēlēs, pārlej ar cepšanas sulu un pasniedz ar kartupeļu biezeni, sīpoliem un salātiem.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "faschierter braten",
+  "source": {
+    "title": "Cookbook:Austrian Meatloaf (Faschierter Braten)",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Austrian_Meatloaf_(Faschierter_Braten)",
+    "revid": 4522757,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, tases pārrēķinātas metriskajās mērvienībās; avotā pieminētie pavadījumi (kartupeļu biezenis, karamelizēti sīpoli, salāti) iekļauti ar daudzumiem un soļiem, buljons izmantots klaipa pārliešanai cepšanas laikā."
+}

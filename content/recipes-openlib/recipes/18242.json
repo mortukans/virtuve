@@ -1,0 +1,107 @@
+{
+  "pageid": 18242,
+  "title": "Sirene po šopski — cepts siers ar paprikām un olu",
+  "summary": "Bulgāru māla podiņos cepts sāļais siers ar tomātiem, ceptām paprikām un čili, virsū ar olu.",
+  "category": "vegetarian",
+  "servings": 2,
+  "time_active_min": 15,
+  "time_total_min": 40,
+  "kcal": 900,
+  "protein_g": 54,
+  "carbs_g": 18,
+  "fat_g": 68,
+  "tags": [
+    "vegetarian",
+    "gluten_free",
+    "high_protein",
+    "oven"
+  ],
+  "est_cost_eur": 12.0,
+  "ingredients": [
+    {
+      "name": "Fetas siers",
+      "qty": "400 g",
+      "category": "dairy"
+    },
+    {
+      "name": "Ciets siers (kaškavals vai gauda)",
+      "qty": "150 g",
+      "category": "dairy"
+    },
+    {
+      "name": "Čili pipari",
+      "qty": "2 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Tomāti",
+      "qty": "2 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Grilētas paprikas (burkā)",
+      "qty": "200 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Oregano (kaltēts)",
+      "qty": "1 tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Pētersīļi",
+      "qty": "½ saišķa",
+      "category": "produce"
+    },
+    {
+      "name": "Olas",
+      "qty": "2 gab.",
+      "category": "dairy"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Uzkarsē cepeškrāsni līdz 200 °C.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Tomātus sagriež šķēlēs, grilētās paprikas sakapā, čili piparus sagriež ripiņās (maigākai garšai izņem sēklas).",
+      "timer_min": null
+    },
+    {
+      "n": 3,
+      "text": "Fetu sadrupina, cieto sieru sarīvē.",
+      "timer_min": null
+    },
+    {
+      "n": 4,
+      "text": "Divos ugunsizturīgos māla podiņos (vai mazās cepamformās) kārto sieru, tad paprikas, čili un tomātus, tad atkal sieru, katru kārtu pārkaisot ar oregano.",
+      "timer_min": null
+    },
+    {
+      "n": 5,
+      "text": "Podiņus pārklāj ar vāciņiem vai foliju un cep, līdz siers izkusis.",
+      "timer_min": 20
+    },
+    {
+      "n": 6,
+      "text": "Katrā podiņā virsū iesit olu un cep bez vāka, līdz ola sasniegusi vēlamo gatavību.",
+      "timer_min": 8
+    },
+    {
+      "n": 7,
+      "text": "Pārkaisa sakapātus pētersīļus un pasniedz karstu ar salātiem un maizi.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "sirene po shopski",
+  "source": {
+    "title": "Cookbook:Sirene po Shopski (Bulgarian Cheese and Tomatoes)",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Sirene_po_Shopski_(Bulgarian_Cheese_and_Tomatoes)",
+    "revid": 4514128,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, pārrēķināta metriskajās mērvienībās un °C; bulgāru baltais siers aizstāts ar fetu, dzeltenais siers ar kaškavalu vai gaudu, ceptas paprikas ņemtas no burkas; norādīta cepšanas temperatūra."
+}

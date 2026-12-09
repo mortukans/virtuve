@@ -1,0 +1,40 @@
+{
+  "pageid": 126575,
+  "title": "Penne gorgonzolas mērcē",
+  "summary": "Pikants gorgonzolas un rikotas mērce ar muskatriekstu un citrona miziņu — krēmīga pasta 20 minūtēs.",
+  "category": "pasta",
+  "servings": 4,
+  "time_active_min": 15,
+  "time_total_min": 20,
+  "kcal": 650,
+  "protein_g": 29,
+  "carbs_g": 75,
+  "fat_g": 25,
+  "tags": ["vegetarian", "fast", "comfort"],
+  "est_cost_eur": 8,
+  "ingredients": [
+    {"name": "Penne", "qty": "400 g", "category": "pantry_dry"},
+    {"name": "Gorgonzola (pikantā)", "qty": "250 g", "category": "dairy"},
+    {"name": "Rikota", "qty": "150 g", "category": "dairy"},
+    {"name": "Piens", "qty": "150 ml", "category": "dairy"},
+    {"name": "Olīveļļa", "qty": "dažas pilienas", "category": "condiments"},
+    {"name": "Kaltēti itāļu garšaugi", "qty": "šķipsna", "category": "condiments"},
+    {"name": "Muskatrieksts", "qty": "pēc garšas", "category": "condiments"},
+    {"name": "Citrons", "qty": "1 gab. (miziņa)", "category": "produce"},
+    {"name": "Sāls", "qty": "pastas ūdenim", "category": "condiments"}
+  ],
+  "steps": [
+    {"n": 1, "text": "Penne vāri lielā daudzumā sālīta ūdens al dente.", "timer_min": 11},
+    {"n": 2, "text": "Biezā katliņā iepilini olīveļļu un uz ļoti mazas uguns sadrupini gorgonzolu. Karsē, maisot, līdz siers izkūst un kļūst šķidrs.", "timer_min": 4},
+    {"n": 3, "text": "Pievieno rikotu un turpini karsēt, līdz izveidojas gluda mērce.", "timer_min": 2},
+    {"n": 4, "text": "Ja mērce par biezu, pielej mazliet piena un atkal uzsildi.", "timer_min": null},
+    {"n": 5, "text": "Ierīvē bagātīgi muskatrieksta, pievieno garšaugus un citrona miziņu un ļauj mazliet nostāvēties.", "timer_min": null},
+    {"n": 6, "text": "Pastu labi nokāš un pārber bļodā.", "timer_min": null},
+    {"n": 7, "text": "Pārlej gorgonzolas mērci, ar koka karoti kārtīgi samaisi un pasniedz uzreiz.", "timer_min": null}
+  ],
+  "photo_query": "pasta alla gorgonzola",
+  "source": {"title": "Cookbook:Pasta in Gorgonzola Cheese Sauce (Pasta Alla Gorgonzola)",
+             "url": "https://en.wikibooks.org/wiki/Cookbook:Pasta_in_Gorgonzola_Cheese_Sauce_(Pasta_Alla_Gorgonzola)",
+             "revid": 4514816, "license": "CC BY-SA 4.0"},
+  "changes": "Tulkota latviski; norādīts pastas daudzums (oriģinālā nebija) un porcijas; gorgonzolas daudzums samazināts no 500 g līdz 250 g četrām porcijām; sastāvdaļās minētā citrona miziņa iekļauta pagatavošanā."
+}

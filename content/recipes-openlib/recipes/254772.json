@@ -1,0 +1,41 @@
+{
+  "pageid": 254772,
+  "title": "Tunča karijs ar dārzeņiem",
+  "summary": "Ātrs, krēmīgs karijs no tunča konserva, piena un saldētiem dārzeņiem — lētas vakariņas ar rīsiem 20 minūtēs.",
+  "category": "fish",
+  "servings": 2,
+  "time_active_min": 15,
+  "time_total_min": 20,
+  "kcal": 620,
+  "protein_g": 30,
+  "carbs_g": 78,
+  "fat_g": 21,
+  "tags": ["fast", "cheap", "comfort"],
+  "est_cost_eur": 4,
+  "ingredients": [
+    {"name": "Rīsi", "qty": "150 g", "category": "pantry_dry"},
+    {"name": "Sviests", "qty": "40 g", "category": "dairy"},
+    {"name": "Sīpols", "qty": "1 gab.", "category": "produce"},
+    {"name": "Kviešu milti", "qty": "1 ēd.k.", "category": "pantry_dry"},
+    {"name": "Karija pulveris", "qty": "1 ēd.k.", "category": "condiments"},
+    {"name": "Piens", "qty": "250 ml", "category": "dairy"},
+    {"name": "Saldēti dārzeņi (burkāni, zaļās pupiņas, zirnīši)", "qty": "150 g", "category": "frozen"},
+    {"name": "Tuncis savā sulā", "qty": "1 bundža (150 g)", "category": "pantry_dry"},
+    {"name": "Sāls", "qty": "pēc garšas", "category": "condiments"},
+    {"name": "Melnie pipari", "qty": "pēc garšas", "category": "condiments"}
+  ],
+  "steps": [
+    {"n": 1, "text": "Rīsus vāri sālītā ūdenī pēc iepakojuma norādēm.", "timer_min": 15},
+    {"n": 2, "text": "Sīpolu smalki sakapā. Katliņā izkausē sviestu un sautē sīpolu, līdz tas kļūst caurspīdīgs.", "timer_min": 5},
+    {"n": 3, "text": "Pieber miltus un maisi, līdz tie pilnībā sajaukušies ar sviestu.", "timer_min": 1},
+    {"n": 4, "text": "Pieber karija pulveri un maisi vēl pusminūti, lai atraisās aromāts.", "timer_min": null},
+    {"n": 5, "text": "Pakāpeniski pielej pienu, pievieno saldētos dārzeņus un, nepārtraukti maisot, karsē, līdz mērce sabiezē un atkal vārās.", "timer_min": 5},
+    {"n": 6, "text": "Tunci nokāš, iemaisi mērcē un karsē, līdz viss labi sasilis.", "timer_min": 2},
+    {"n": 7, "text": "Nogaršo un tikai tad pievieno sāli un piparus — tuncis jau ir sāļš. Pasniedz uzreiz ar rīsiem.", "timer_min": null}
+  ],
+  "photo_query": "tuna curry",
+  "source": {"title": "Cookbook:Tuna Curry",
+             "url": "https://en.wikibooks.org/wiki/Cookbook:Tuna_Curry",
+             "revid": 4517577, "license": "CC BY-SA 4.0"},
+  "changes": "Tulkota latviski, mērvienības noapaļotas metriski, saldēto dārzeņu daudzums nedaudz palielināts, rīsi iekļauti sastāvdaļās un pagatavošanā."
+}

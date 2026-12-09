@@ -1,0 +1,92 @@
+{
+  "pageid": 449876,
+  "title": "Silēzijas sarkanie kāposti ar sīpoliem un bekonu",
+  "summary": "Poļu Silēzijas piedeva: vārīti sarkanie kāposti, sajaukti ar apceptu bekonu un sīpolu un saskābināti ar etiķi un cukuru.",
+  "category": "side",
+  "servings": 6,
+  "time_active_min": 20,
+  "time_total_min": 30,
+  "kcal": 160,
+  "protein_g": 6,
+  "carbs_g": 16,
+  "fat_g": 8,
+  "tags": [
+    "gluten_free",
+    "cheap",
+    "fast",
+    "comfort"
+  ],
+  "est_cost_eur": 3.6,
+  "ingredients": [
+    {
+      "name": "Sarkanie kāposti",
+      "qty": "1 kg",
+      "category": "produce"
+    },
+    {
+      "name": "Bekons",
+      "qty": "150 g",
+      "category": "meat"
+    },
+    {
+      "name": "Sīpols",
+      "qty": "1 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Sāls",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    },
+    {
+      "name": "Melnie pipari (malti)",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    },
+    {
+      "name": "Cukurs",
+      "qty": "1 ēd.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Etiķis",
+      "qty": "2–3 ēd.k.",
+      "category": "condiments"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Kāpostus smalki sagriež un vāra sālītā ūdenī, līdz mīksti (ēdamkarote etiķa ūdenī palīdz saglabāt sarkano krāsu).",
+      "timer_min": 15
+    },
+    {
+      "n": 2,
+      "text": "Pa to laiku bekonu sagriež kubiņos un cep pannā, līdz tas izlaiž taukus.",
+      "timer_min": 5
+    },
+    {
+      "n": 3,
+      "text": "Pievieno sakapātu sīpolu un cep, līdz tas caurspīdīgs.",
+      "timer_min": 5
+    },
+    {
+      "n": 4,
+      "text": "Kāpostus labi nokāš, pievieno pannā pie bekona un sīpola, samaisa un pakarsē.",
+      "timer_min": 2
+    },
+    {
+      "n": 5,
+      "text": "Pēc garšas pievieno sāli, piparus, cukuru un etiķi, lai garša būtu saldskāba, un pasniedz kā piedevu pie klimpām, rulādes vai cepeša.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "red cabbage with bacon",
+  "source": {
+    "title": "Cookbook:Śląsko Modro Kapusta (Red Cabbage with Onion and Bacon)",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Śląsko_Modro_Kapusta_(Red_Cabbage_with_Onion_and_Bacon)",
+    "revid": 4630353,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, pārrēķināta metriskajās mērvienībās un °C; norādīti cukura un etiķa daudzumi, pievienots padoms krāsas saglabāšanai."
+}

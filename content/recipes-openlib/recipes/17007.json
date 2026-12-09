@@ -1,0 +1,107 @@
+{
+  "pageid": 17007,
+  "title": "Latkes — ebreju kartupeļu pankūkas",
+  "summary": "Kraukšķīgas rīvētu kartupeļu un sīpolu pankūkas, ceptas eļļā un pasniegtas ar ābolu biezeni un skābo krējumu.",
+  "category": "side",
+  "servings": 4,
+  "time_active_min": 40,
+  "time_total_min": 45,
+  "kcal": 485,
+  "protein_g": 9,
+  "carbs_g": 59,
+  "fat_g": 24,
+  "tags": [
+    "vegetarian",
+    "cheap",
+    "comfort",
+    "kids"
+  ],
+  "est_cost_eur": 4.0,
+  "ingredients": [
+    {
+      "name": "Kartupeļi",
+      "qty": "1 kg (4 lieli)",
+      "category": "produce"
+    },
+    {
+      "name": "Sīpols",
+      "qty": "1 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Olas",
+      "qty": "1 gab.",
+      "category": "dairy"
+    },
+    {
+      "name": "Kviešu milti",
+      "qty": "2 ēd.k.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Sāls",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    },
+    {
+      "name": "Augu eļļa",
+      "qty": "5 ēd.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Ābolu biezenis",
+      "qty": "200 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Skābais krējums 20%",
+      "qty": "200 g",
+      "category": "dairy"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Kartupeļus un sīpolu nomizo un sarīvē.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Masu liek marlē vai smalkā sietā un kārtīgi izspiež šķidrumu — tad pankūkas būs kraukšķīgas.",
+      "timer_min": null
+    },
+    {
+      "n": 3,
+      "text": "Izspiesto masu sajauc ar sakultu olu, miltiem un sāli.",
+      "timer_min": null
+    },
+    {
+      "n": 4,
+      "text": "25 cm pannā uz vidējas uguns stipri uzkarsē 2 ēd.k. eļļas.",
+      "timer_min": null
+    },
+    {
+      "n": 5,
+      "text": "Liek pa 1–2 ēd.k. masas katrai pankūkai, nedaudz saplacina un cep, līdz abas puses zeltainas un kraukšķīgas, pusceļā apgriežot. Starp porcijām pielej eļļu.",
+      "timer_min": 7
+    },
+    {
+      "n": 6,
+      "text": "Gatavās pankūkas liek uz papīra dvieļa un tur siltas.",
+      "timer_min": null
+    },
+    {
+      "n": 7,
+      "text": "Pasniedz karstas ar ābolu biezeni, skābo krējumu un/vai cukuru.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "latkes",
+  "source": {
+    "title": "Cookbook:Latkes",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Latkes",
+    "revid": 4631620,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, pārrēķināta metriskajās mērvienībās un °C; macas miltu vietā kviešu milti, eļļas daudzums palielināts, jo 2 ēd.k. nepietiek visas masas izcepšanai vairākās kārtās."
+}

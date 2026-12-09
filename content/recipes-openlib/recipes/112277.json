@@ -1,0 +1,107 @@
+{
+  "pageid": 112277,
+  "title": "Lasis medus, sinepju un piparu marinādē",
+  "summary": "Laša fileja medus, Dižonas sinepju, ķiploku un kajēnas piparu marinādē, cepta krāsnī 15 minūtēs.",
+  "category": "fish",
+  "servings": 4,
+  "time_active_min": 10,
+  "time_total_min": 50,
+  "kcal": 430,
+  "protein_g": 35,
+  "carbs_g": 5,
+  "fat_g": 30,
+  "tags": [
+    "high_protein",
+    "healthy",
+    "gluten_free",
+    "oven"
+  ],
+  "est_cost_eur": 15.5,
+  "ingredients": [
+    {
+      "name": "Olīveļļa",
+      "qty": "60 ml",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Medus",
+      "qty": "1 ēd.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Dižonas sinepes",
+      "qty": "2 ēd.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Ķiploki",
+      "qty": "3 daiviņas",
+      "category": "produce"
+    },
+    {
+      "name": "Kajēnas pipari",
+      "qty": "1 tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Malts koriandrs",
+      "qty": "½ tēj.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Citrons",
+      "qty": "1 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Sāls",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    },
+    {
+      "name": "Laša fileja",
+      "qty": "4 gab. (~680 g)",
+      "category": "fish"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Seklā traukā sajauc eļļu, medu, sinepes, sasmalcinātus ķiplokus, kajēnas piparus, koriandru, 2 ēd.k. citrona sulas un sāli.",
+      "timer_min": null
+    },
+    {
+      "n": 2,
+      "text": "Ievieto lasi marinādē, apgriez, lai pārklājas, un marinē ledusskapī 30 minūtes.",
+      "timer_min": 30
+    },
+    {
+      "n": 3,
+      "text": "Uzkarsē cepeškrāsni līdz 200 °C un ietauko cepamo trauku.",
+      "timer_min": null
+    },
+    {
+      "n": 4,
+      "text": "Lasi izņem no marinādes un liec traukā ar ādu uz leju; virsū uzsmērē nedaudz marinādes.",
+      "timer_min": null
+    },
+    {
+      "n": 5,
+      "text": "Cep 12–15 minūtes, līdz lasis viegli šķeļas pārslās.",
+      "timer_min": 13
+    },
+    {
+      "n": 6,
+      "text": "Pasniedz ar citrona daiviņām, vārītiem kartupeļiem vai salātiem.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "honey mustard salmon",
+  "source": {
+    "title": "Cookbook:Honey-Peppered Salmon",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Honey-Peppered_Salmon",
+    "revid": 4613398,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, mērvienības metriskās; kajēnas pipari samazināti no 2 līdz 1 tēj.k.; marinēšana ledusskapī, nevis istabas temperatūrā; temperatūra paaugstināta līdz 200 °C, lai 170 g filejas izceptos norādītajā laikā."
+}

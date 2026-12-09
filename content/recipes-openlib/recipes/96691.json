@@ -1,0 +1,128 @@
+{
+  "pageid": 96691,
+  "title": "Sēņu, grūbu un pupiņu zupa",
+  "summary": "Liela katla sātīga zupa ar šampinjoniem, pērļu grūbām, baltajām pupiņām un dārzeņiem — pietiek visai nedēļai.",
+  "category": "vegetarian",
+  "servings": 10,
+  "time_active_min": 25,
+  "time_total_min": 600,
+  "kcal": 185,
+  "protein_g": 8,
+  "carbs_g": 30,
+  "fat_g": 4,
+  "tags": [
+    "vegetarian",
+    "vegan",
+    "soup",
+    "cheap",
+    "make_ahead"
+  ],
+  "est_cost_eur": 5.0,
+  "ingredients": [
+    {
+      "name": "Baltās pupiņas (sausas)",
+      "qty": "190 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Pērļu grūbas",
+      "qty": "200 g",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Ūdens",
+      "qty": "2,4 l",
+      "category": "other"
+    },
+    {
+      "name": "Augu eļļa",
+      "qty": "2 ēd.k.",
+      "category": "condiments"
+    },
+    {
+      "name": "Sīpols",
+      "qty": "1 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Šampinjoni",
+      "qty": "230 g",
+      "category": "produce"
+    },
+    {
+      "name": "Burkāni",
+      "qty": "2 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Cukini",
+      "qty": "1 gab.",
+      "category": "produce"
+    },
+    {
+      "name": "Dārzeņu buljona kubiņi",
+      "qty": "2 gab.",
+      "category": "pantry_dry"
+    },
+    {
+      "name": "Lauru lapas",
+      "qty": "2 gab.",
+      "category": "condiments"
+    },
+    {
+      "name": "Sāls",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    },
+    {
+      "name": "Melnie pipari (malti)",
+      "qty": "pēc garšas",
+      "category": "condiments"
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "text": "Pupiņas pārlej ar daudz auksta ūdens un mērcē vismaz 8 h (pa nakti), tad nokāš.",
+      "timer_min": 480
+    },
+    {
+      "n": 2,
+      "text": "Lielā zupas katlā uzkarsē eļļu un apcep sakapātu sīpolu.",
+      "timer_min": 3
+    },
+    {
+      "n": 3,
+      "text": "Pievieno sagrieztus burkānus un cukini un cep vēl.",
+      "timer_min": 5
+    },
+    {
+      "n": 4,
+      "text": "Pievieno biezās šķēlēs grieztus šampinjonus un cep, līdz tie izlaiž sulu un tā lielākoties iztvaikojusi.",
+      "timer_min": 8
+    },
+    {
+      "n": 5,
+      "text": "Pielej ūdeni, pievieno noskalotās grūbas, pupiņas, buljona kubiņus un lauru lapas un uzvāra.",
+      "timer_min": null
+    },
+    {
+      "n": 6,
+      "text": "Uz lēnas uguns zem vāka vāra, līdz pupiņas un grūbas ir mīkstas; pa laikam apmaisa un, ja zupa kļūst par biezu, pielej ūdeni.",
+      "timer_min": 90
+    },
+    {
+      "n": 7,
+      "text": "Izņem lauru lapas, pievieno sāli un piparus pēc garšas un pasniedz.",
+      "timer_min": null
+    }
+  ],
+  "photo_query": "mushroom barley soup",
+  "source": {
+    "title": "Cookbook:Mushroom Barley Bean Soup",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Mushroom_Barley_Bean_Soup",
+    "revid": 4518455,
+    "license": "CC BY-SA 4.0"
+  },
+  "changes": "Tulkota latviski, pārrēķināta metriskajās mērvienībās un °C; precizēts vārīšanas laiks (oriģinālā 'dažas stundas'), sautēšanai pievienota eļļa, 'garšvielas' konkretizētas kā lauru lapas un pipari, zupas maisījuma vietā buljona kubiņi."
+}
