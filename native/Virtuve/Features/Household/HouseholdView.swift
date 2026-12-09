@@ -14,14 +14,24 @@ struct HouseholdView: View {
 
     var body: some View {
         Group {
-            if let household = model.household {
+            if let household = model.household, !household.members.isEmpty {
                 content(household)
-            } else if model.loadState == .failed {
+            } else if model.household == nil && model.loadState == .failed {
                 VStack(spacing: 0) {
                     ScreenHeader(title: "Mēs")
                     ErrorState(isRetrying: retrying) { retry() }
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
+            } else if model.isLoadingHousehold || model.household != nil {
+                // Household known but not loaded yet: member-card-shaped placeholders, not 10g.
+                VStack(alignment: .leading, spacing: 0) {
+                    ScreenHeader(title: model.household?.name ?? "Mēs")
+                    SkeletonRows(count: 3, rowHeight: 104, showsAvatar: true)
+                        .padding(.horizontal, Space.md)
+                        .padding(.top, Space.xs)
+                    Spacer(minLength: 0)
+                }
+                .task { if model.household != nil { await model.reload(.members) } }
             } else {
                 VStack(spacing: 0) {
                     ScreenHeader(title: "Mēs")
@@ -40,6 +50,7 @@ struct HouseholdView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: Space.md) {
                 header(household)
+                nameNudge
                 VStack(spacing: Space.md) {
                     ForEach(Array(household.members.enumerated()), id: \.element.id) { index, member in
                         memberCard(member).riseIn(index + 1)
@@ -126,6 +137,40 @@ struct HouseholdView: View {
         }
         Button { router.present(.joinHousehold(code: nil)) } label: {
             Label("Pievienoties ar kodu", systemImage: "envelope")
+        }
+    }
+
+    /// Still the server's "Es" placeholder (older builds never asked): nudge to set a real name,
+    /// which is what the others see in votes and here.
+    @ViewBuilder private var nameNudge: some View {
+        if let me = model.me, me.displayName.trimmed == "Es" {
+            NavigationLink(value: Route.member(id: me.id)) {
+                HStack(spacing: Space.sm) {
+                    Image(systemName: "pencil")
+                        .font(.system(size: 16, weight: .bold))
+                        .foregroundStyle(Palette.ink)
+                        .frame(width: 36, height: 36)
+                        .sticker(Palette.surface, radius: 11, shadow: 0)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Kā tevi sauc?").font(.vCardTitle)
+                        Text("Mājinieki tevi redz kā „Es”. Ieraksti savu vārdu.")
+                            .font(.vSub)
+                            .foregroundStyle(Palette.label2)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    Spacer(minLength: 0)
+                    Image(systemName: "chevron.right")
+                        .font(.headline.weight(.bold))
+                }
+                .foregroundStyle(Palette.ink)
+                .padding(Space.md)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .sticker(Palette.lemonSoft)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(ChunkyPressStyle(shadow: 4))
+            .padding(.horizontal, Space.md)
+            .accessibilityIdentifier("household.nameNudge")
         }
     }
 

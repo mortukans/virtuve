@@ -54,7 +54,13 @@ struct ShoppingView: View {
 
     var body: some View {
         Group {
-            if model.household == nil {
+            if model.household == nil && model.isLoadingHousehold {
+                // Household still being selected: row-shaped placeholders, not 10g.
+                VStack(spacing: 0) {
+                    ScreenHeader(title: "Pirkumi")
+                    loadingView
+                }
+            } else if model.household == nil {
                 VStack(spacing: 0) {
                     ScreenHeader(title: "Pirkumi")
                     NoHouseholdView(color: Palette.sky)
@@ -95,7 +101,7 @@ struct ShoppingView: View {
     }
 
     @ViewBuilder private var listBody: some View {
-        if items.isEmpty && model.loadState == .loading {
+        if items.isEmpty && (model.loadState == .loading || model.loadState == .idle) {
             loadingView
         } else if items.isEmpty && model.loadState == .failed {
             ErrorState(isRetrying: retrying) { retry() }

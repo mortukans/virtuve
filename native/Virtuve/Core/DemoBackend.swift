@@ -480,13 +480,12 @@ actor DemoBackend: Backend {
         return base.dropFirst(start).prefix(3).map(annotated)
     }
     func aiRecipeImage(_ recipeID: String) async throws -> String? { recipe(recipeID)?.imageUrl }
-    func aiPlanWeek(_ household: String, days: Int) async throws -> [PlanEntry] {
+    func aiPlanWeek(_ household: String, dates: [String]) async throws -> [PlanEntry] {
         await pause(1.4)
         var out: [PlanEntry] = []
         var k = 7
-        for d in 0..<7 where out.count < days {
-            let iso = Day.isoPlus(d)
-            if let e = plan[iso], e.status != .none { continue }
+        for iso in dates {
+            if let e = plan[iso], e.recipeId != nil || e.status == .eating_out || e.status == .not_cooking { continue }
             k += 5
             let r = library[k % max(1, library.count)]
             let e = PlanEntry(planDate: iso, recipeId: r.id, recipeTitle: r.title)

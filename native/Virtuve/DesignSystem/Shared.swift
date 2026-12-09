@@ -9,15 +9,16 @@ import SwiftUI
 struct ToastHost: ViewModifier {
     @Environment(AppModel.self) private var model
     var active: Bool
-    var bottomPadding: CGFloat
+    var edge: VerticalEdge
+    var inset: CGFloat
 
     func body(content: Content) -> some View {
-        content.overlay(alignment: .bottom) {
+        content.overlay(alignment: edge == .top ? .top : .bottom) {
             if active, let t = model.toastMessage {
                 ToastBanner(message: t) { model.toastMessage = nil }
-                    .padding(.bottom, bottomPadding)
+                    .padding(edge == .top ? .top : .bottom, inset)
                     .id(t.id)
-                    .transition(.move(edge: .bottom).combined(with: .opacity))
+                    .transition(.move(edge: edge == .top ? .top : .bottom).combined(with: .opacity))
                     .task(id: t.id) {
                         UIAccessibility.post(notification: .announcement, argument: t.text)
                         try? await Task.sleep(nanoseconds: 4_000_000_000)
@@ -30,9 +31,11 @@ struct ToastHost: ViewModifier {
 }
 
 extension View {
-    /// Shows `model.toastMessage` at the bottom. Apply once per presentation layer.
-    func toastHost(active: Bool = true, bottomPadding: CGFloat = 12) -> some View {
-        modifier(ToastHost(active: active, bottomPadding: bottomPadding))
+    /// Shows `model.toastMessage`. Apply once per presentation layer.
+    /// Tab shell: bottom, above the tab bar / pushed screen's CTA. Sheets and covers own a bottom
+    /// action bar (Saglabāt, Gatavot!…), so their toasts drop in from the top and never cover it.
+    func toastHost(active: Bool = true, edge: VerticalEdge = .bottom, inset: CGFloat = 12) -> some View {
+        modifier(ToastHost(active: active, edge: edge, inset: inset))
     }
 }
 
@@ -57,7 +60,7 @@ struct ToastBanner: View {
         .padding(.horizontal, 14).padding(.vertical, 12)
         .sticker(message.isError ? Palette.tomatoSoft : Palette.mintSoft)
         .padding(.horizontal, Space.md)
-        .gesture(DragGesture().onEnded { if $0.translation.height > 20 { dismiss() } })
+        .gesture(DragGesture().onEnded { if abs($0.translation.height) > 20 { dismiss() } })
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("toast")
     }

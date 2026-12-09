@@ -2,9 +2,11 @@
 //  Full-screen cover shown while `model.needsOnboarding`. One NavigationStack with four
 //  steps: 00a Sveiki (root) → 00b Neēdam → 00c Svarīgākais → 00d Mājas nosaukums.
 //  Nothing is validated except the house name on the final "Sākt spēli!" (Izlaist on 00d
-//  falls back to "Mūsu mājas"). Creating the household flips `model.needsOnboarding`, and
-//  RootView dismisses this cover. The join sheet (00e) is presented locally from here,
-//  because the router's sheets live underneath the cover.
+//  falls back to "Mūsu mājas"). 00d also asks "Kā tevi sauc?" (member name, else "Es").
+//  The cover stays up through create/join AND the first household load: AppModel keeps
+//  `needsOnboarding` true (`finishingOnboarding`) until the household is selected, and only
+//  then RootView dismisses this cover — so no empty tab flashes behind it. The join sheet
+//  (00e) is presented locally from here, because the router's sheets live underneath the cover.
 
 import SwiftUI
 import Observation
@@ -21,6 +23,16 @@ final class OnboardingDraft {
     var never: [String] = []
     var priorities: [PriorityKey] = []
     var name: String = OnboardingDraft.defaultName
+    /// "Kā tevi sauc?" (00d). Empty = the server's "Es" placeholder.
+    var myName: String = ""
+    private var didPrefillMyName = false
+
+    /// Once per flow: the profile name (e.g. from an earlier Apple sign-in), never the "Es" placeholder.
+    func prefillMyName(_ profileName: String?) {
+        guard !didPrefillMyName else { return }
+        didPrefillMyName = true
+        if myName.trimmed.isEmpty, let n = profileName?.trimmed, !n.isEmpty, n != "Es" { myName = n }
+    }
 
     func toggleDiet(_ d: DietKey) {
         if diets.contains(d) { diets.remove(d) } else { diets.insert(d) }
@@ -80,7 +92,7 @@ struct OnboardingCover: View {
                 .presentationBackground(Palette.bg)
                 .presentationCornerRadius(Radius.sheet)
                 .presentationDetents([.large])
-                .toastHost()
+                .toastHost(edge: .top)
                 .environment(model)
                 .environment(router)
                 .virtuveAppearance()

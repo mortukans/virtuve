@@ -124,7 +124,8 @@ protocol Backend: AnyObject, Sendable {
     // AI
     func aiRecipes(_ household: String, query: MealQuery) async throws -> [Recipe]
     func aiRecipeImage(_ recipeID: String) async throws -> String?
-    func aiPlanWeek(_ household: String, days: Int) async throws -> [PlanEntry]
+    /// Plans dinners for exactly these (empty) ISO dates; the server never touches decided days.
+    func aiPlanWeek(_ household: String, dates: [String]) async throws -> [PlanEntry]
     func aiImportRecipe(_ household: String, kind: ImportKind, data: String) async throws -> Recipe
     func aiTransform(_ recipeID: String, transform: TransformKey) async throws -> Recipe
     func aiCookHelp(question: String, recipeID: String?) async throws -> String

@@ -43,7 +43,12 @@ final class AppModel {
     var householdID: String? { household?.id }
     /// Local flag: onboarding finished on this device (so "no household" shows 10g, not 00).
     var onboarded: Bool { didSet { UserDefaults.standard.set(onboarded, forKey: "virtuve.onboarded") } }
-    var needsOnboarding: Bool { phase == .ready && households.isEmpty && !onboarded }
+    /// True while onboarding creates/joins the household and loads it: keeps the onboarding
+    /// cover up until the new household is fully selected (no empty tab flashes behind it).
+    private(set) var finishingOnboarding = false
+    var needsOnboarding: Bool { phase == .ready && ((households.isEmpty && !onboarded) || finishingOnboarding) }
+    /// Households exist but the active one isn't selected yet → screens show skeletons, not 10g.
+    var isLoadingHousehold: Bool { household == nil && (phase == .launching || !households.isEmpty) }
 
     // MARK: shared slices
     var inventory: [InventoryItem] = []
@@ -58,6 +63,9 @@ final class AppModel {
     var requests: [MealRequest] = []
     var activeVote: VoteSession?
     var activeTaste: TasteTest?
+    /// Recipe ids of every vote seen this session (open or since closed) — lets 01c tag a dish
+    /// that came out of a vote even after `activeVote` went back to nil.
+    private(set) var votedRecipeIDs: Set<String> = []
     /// Recipe cache (id → full recipe) so detail screens open instantly.
     var recipeCache: [String: Recipe] = [:]
 
@@ -166,7 +174,7 @@ final class AppModel {
 
     private func clearSlices() {
         inventory = []; shopping = []; shoppers = []; attendance = []; plan = []; history = []
-        savedRecipes = []; savedIDs = []; requests = []; activeVote = nil; activeTaste = nil
+        savedRecipes = []; savedIDs = []; requests = []; activeVote = nil; activeTaste = nil; votedRecipeIDs = []
     }
 
     /// Pull everything (pull-to-refresh, foreground).
@@ -205,6 +213,7 @@ final class AppModel {
                     let who = memberByUser(v.createdBy)?.displayName ?? "Kāds"
                     LocalNotifications.notifyNow(title: "Balsojums par vakariņām", body: "\(who) sāka balsojumu. Nobalso!", url: "virtuve://vote/\(v.id)")
                 }
+                if let v { votedRecipeIDs.formUnion(v.recipeIds) }
                 activeVote = v
             case .taste:
                 let t = try await backend.getActiveTasteTest(hh)
@@ -292,6 +301,11 @@ final class AppModel {
     // MARK: - Intents: session & profile
 
     func signInWithApple(idToken: String, nonce: String?) async -> Bool {
+        // From onboarding (00d): a returning Apple account may bring its households — keep the
+        // cover up until one is selected instead of flashing an empty tab.
+        let fromOnboarding = needsOnboarding
+        if fromOnboarding { finishingOnboarding = true }
+        defer { if fromOnboarding { finishingOnboarding = false } }
         do {
             session = try await backend.signInWithApple(idToken: idToken, nonce: nonce)
             profile = try? await backend.getMyProfile()
@@ -317,31 +331,72 @@ final class AppModel {
         } catch { failToast(); return false }
     }
 
+    /// Profile name + my member row in every household (set_display_name only touches the
+    /// profile; members see `household_members.display_name` in votes and on Mēs).
     func setDisplayName(_ name: String) async {
+        let clean = name.trimmed
+        guard !clean.isEmpty else { return }
         await perform {
-            self.profile = try await self.backend.setDisplayName(name)
+            self.profile = try await self.backend.setDisplayName(clean)
+            var all = self.households
+            if let h = self.household, !all.contains(where: { $0.id == h.id }) { all.append(h) }
+            for h in all {
+                if let mine = h.members.first(where: { $0.userId != nil && $0.userId == self.userID }), mine.displayName != clean {
+                    _ = try? await self.backend.updateMember(mine.id, patch: MemberPatch(displayName: clean))
+                }
+            }
             await self.reload(.members)
         }
     }
 
     // MARK: - Intents: household
 
-    /// Creates the household (onboarding 00d / 10g). Optional settings + diet/never prefs for me.
-    func createHousehold(name: String, settings: HouseholdSettings? = nil, myPrefs: MemberPrefs? = nil) async throws {
+    /// Creates the household (onboarding 00d / 10g). Optional settings + diet/never prefs and
+    /// my display name (saved to the profile first, so the new member row gets it, not "Es").
+    func createHousehold(name: String, settings: HouseholdSettings? = nil, myPrefs: MemberPrefs? = nil, myName: String? = nil) async throws {
+        let fromOnboarding = needsOnboarding
+        if fromOnboarding { finishingOnboarding = true }
+        defer { if fromOnboarding { finishingOnboarding = false } }
+        let cleanName = Self.cleanDisplayName(myName)
+        await saveProfileName(cleanName)
         var h = try await backend.createHousehold(name: name)
         // Settings are best effort: the household exists now, so never throw (a retry would create a second one).
         if let settings, let updated = try? await backend.updateHousehold(h.id, name: nil, settings: settings) { h = updated }
-        if let myPrefs, let me = h.members.first(where: { $0.userId == userID }) {
-            _ = try? await backend.updateMember(me.id, patch: MemberPatch(prefs: myPrefs))
+        if let me = h.members.first(where: { $0.userId == userID }) {
+            let rename: String? = (cleanName != nil && cleanName != me.displayName) ? cleanName : nil
+            if myPrefs != nil || rename != nil {
+                _ = try? await backend.updateMember(me.id, patch: MemberPatch(displayName: rename, prefs: myPrefs))
+            }
         }
         onboarded = true
         await loadHouseholds(prefer: h.id)
     }
 
-    func joinHousehold(code: String) async throws {
+    func joinHousehold(code: String, myName: String? = nil) async throws {
+        let fromOnboarding = needsOnboarding
+        if fromOnboarding { finishingOnboarding = true }
+        defer { if fromOnboarding { finishingOnboarding = false } }
+        let cleanName = Self.cleanDisplayName(myName)
+        await saveProfileName(cleanName)
         let h = try await backend.joinHousehold(code: code.uppercased())
+        if let cleanName, let me = h.members.first(where: { $0.userId == userID }), me.displayName != cleanName {
+            _ = try? await backend.updateMember(me.id, patch: MemberPatch(displayName: cleanName))
+        }
         onboarded = true
         await loadHouseholds(prefer: h.id)
+    }
+
+    /// Trimmed, ≤ 40 chars (set_display_name limit), nil when empty.
+    private static func cleanDisplayName(_ raw: String?) -> String? {
+        guard let raw else { return nil }
+        let t = String(raw.trimmed.prefix(40)).trimmed
+        return t.isEmpty ? nil : t
+    }
+
+    /// Best effort: the household call that follows must not fail because of the name.
+    private func saveProfileName(_ name: String?) async {
+        guard let name, name != profile?.displayName else { return }
+        if let p = try? await backend.setDisplayName(name) { profile = p }
     }
 
     func updateHousehold(name: String? = nil, settings: HouseholdSettings? = nil) async {
@@ -370,6 +425,10 @@ final class AppModel {
 
     func updateMember(_ id: String, _ patch: MemberPatch) async -> Bool {
         let ok = await perform { _ = try await self.backend.updateMember(id, patch: patch) }
+        // Renaming myself: keep the profile in step (new households copy the profile name).
+        if ok, let name = Self.cleanDisplayName(patch.displayName), let m = member(id), m.userId != nil, m.userId == userID {
+            await saveProfileName(name)
+        }
         await reload(.members)
         return ok
     }
@@ -524,14 +583,32 @@ final class AppModel {
         await reload(.shoppers)
     }
 
+    /// "Uz virtuvi". Done client-side (add + clear) because the stock_bought RPC puts everything
+    /// in the fridge: here each item goes to its category's place (bread, salt → Pieliekamais,
+    /// frozen → Saldētava) and an "other" category is re-guessed from the name first.
     func stockBought() async {
         guard let hh = householdID else { return }
-        let n = shopping.filter(\.isBought).count
+        let bought = shopping.filter(\.isBought)
+        let n = bought.count
         guard n > 0, !stocking else { return }   // second tap while the first is in flight
         stocking = true
         defer { stocking = false }
-        let ok = await perform { try await self.backend.stockBought(hh) }
-        if ok { toast("\(n) \(Plural.lv(n, "produkts pārvietots", "produkti pārvietoti")) uz virtuvi") }
+        let drafts: [InventoryDraft] = bought.map { item in
+            let category = item.category == .other ? ShoppingParse.category(for: item.name) : item.category
+            return InventoryDraft(name: item.name, category: category, location: category.defaultLocation,
+                                  qtyText: item.qtyText, source: "shopping")
+        }
+        do {
+            _ = try await backend.addInventoryItems(hh, drafts)
+        } catch {
+            failToast { Task { await self.stockBought() } }
+            await reload(.shopping); await reload(.inventory)
+            return
+        }
+        // The food is in the kitchen now; only the list cleanup can still fail (its retry only clears).
+        shopping.removeAll(where: \.isBought)
+        let cleared = await perform { try await self.backend.clearBought(hh) }
+        if cleared { toast("\(n) \(Plural.lv(n, "produkts pārvietots", "produkti pārvietoti")) uz virtuvi") }
         await reload(.shopping); await reload(.inventory)
     }
 
@@ -564,13 +641,26 @@ final class AppModel {
     }
 
     /// Cook finish (05d): rating + feedback, optionally mark the used kitchen items.
-    func finishCooking(_ recipe: Recipe, rating: MealRating, feedback: [String], notes: String?, markUsedItemIDs: [String]) async -> Bool {
-        let ok = await perform {
-            try await self.backend.rateMeal(recipe.id, rating: rating, feedback: feedback, notes: notes, household: self.householdID)
-            for id in markUsedItemIDs { try? await self.backend.markUsed(id, amount: "all") }
+    /// On failure the error toast's "Mēģināt" calls `retry` (the screen's own save, so a
+    /// retry that succeeds also closes the screen); the caller keeps the user's choices.
+    func finishCooking(_ recipe: Recipe, rating: MealRating, feedback: [String], notes: String?, markUsedItemIDs: [String],
+                       retry: (() -> Void)? = nil) async -> Bool {
+        var ok = true
+        do {
+            try await backend.rateMeal(recipe.id, rating: rating, feedback: feedback, notes: notes, household: householdID)
+            for id in markUsedItemIDs { try? await backend.markUsed(id, amount: "all") }
+        } catch {
+            ok = false
+            failToast("Vērtējums netika saglabāts. Pamēģini vēlreiz.", retry: retry)
         }
         if ok { toast("Saglabāts") }
         await reloadHistory(); await reload(.inventory)
+        // Šovakar switches to "Pagatavots!" from today's history entry. The server stamps
+        // cooked_on with its own (UTC) date, so make sure today's entry exists locally.
+        if ok, !history.contains(where: { $0.recipeId == recipe.id && $0.cookedOn.hasPrefix(Day.todayISO) }) {
+            history.insert(MealHistoryEntry(id: "local-\(UUID().uuidString)", recipeId: recipe.id, recipeTitle: recipe.title,
+                                            cookedOn: Day.todayISO, rating: rating, feedback: feedback), at: 0)
+        }
         return ok
     }
 
@@ -591,26 +681,31 @@ final class AppModel {
         await reload(.plan)
     }
 
-    /// "Gatavot šovakar" / vote / quiz result → tonight's dish.
-    func setTonightDish(_ recipe: Recipe) async { await setPlan(Day.todayISO, .recipe(recipe.id)) }
+    /// "Gatavot šovakar" / vote / quiz result → tonight's dish. `source` feeds the 01c tag
+    /// (device-local); nil = a recipe from a vote → .vote, otherwise the Idejas composer → .ideas.
+    func setTonightDish(_ recipe: Recipe, source: TonightDishSource? = nil) async {
+        TonightDishSource.remember(source ?? (votedRecipeIDs.contains(recipe.id) ? .vote : .ideas), recipeID: recipe.id)
+        await setPlan(Day.todayISO, .recipe(recipe.id))
+    }
 
-    /// AI plans `days` of the EMPTY days in today…+6. The ai-plan function fills consecutive days
-    /// from (server) today and overwrites, so: ask for enough days to cover the target empties,
-    /// then put back every day the household had already chosen ("Jau izvēlētās dienas nemainīsim").
+    /// AI plans `days` of the EMPTY days in today…+6. Days already decided (a dish, "ēdam ārpus
+    /// mājas", "negatavojam") are never sent and the server skips them too. As a belt-and-braces
+    /// guard (older server), any decided day that changed is put back afterwards.
     func planWeek(days: Int) async -> Int? {
         guard let hh = householdID else { return nil }
         await reload(.plan)
         let window = (0..<7).map { Day.isoPlus($0) }
         func isChosen(_ e: PlanEntry?) -> Bool { e.map { $0.hasRecipe || $0.status == .eating_out || $0.status == .not_cooking } ?? false }
         let before = Dictionary(uniqueKeysWithValues: window.map { ($0, planEntry($0)) })
-        let empties = window.filter { !isChosen(before[$0] ?? nil) }
-        let targets = Array(empties.prefix(days))
-        guard let last = targets.last, let lastIndex = window.firstIndex(of: last) else { return 0 }
+        let targets = Array(window.filter { !isChosen(before[$0] ?? nil) }.prefix(days))
+        guard !targets.isEmpty else { return 0 }
         do {
-            // +1: the server's "today" is UTC and can be yesterday in Latvia after midnight.
-            _ = try await backend.aiPlanWeek(hh, days: min(7, lastIndex + 2))
+            _ = try await backend.aiPlanWeek(hh, dates: targets)
+            await reload(.plan)
             for iso in window {
                 guard let old = before[iso] ?? nil, isChosen(old) else { continue }
+                let now = planEntry(iso)
+                if now?.recipeId == old.recipeId && now?.status == old.status { continue }
                 let patch: PlanPatch = old.hasRecipe ? .recipe(old.recipeId!) : (old.status == .eating_out ? .eatingOut : .notCooking)
                 _ = try? await backend.setPlanEntry(hh, date: iso, patch: patch)
             }
@@ -654,6 +749,7 @@ final class AppModel {
     func startVote(_ recipes: [Recipe]) async throws -> VoteSession {
         guard let hh = householdID else { throw BackendError.noHousehold }
         let v = try await backend.startVote(hh, recipeIDs: recipes.map(\.id))
+        votedRecipeIDs.formUnion(v.recipeIds)
         activeVote = v
         LocalNotifications.requestPermissionIfNeeded()
         return v

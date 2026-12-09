@@ -198,7 +198,9 @@ struct ComposerSheet: View {
         let q = model.defaultQuery()
         eating = Set(q.eaters)
         if eating.isEmpty, let me = model.me { eating = [me.id] }
-        useExpiring = q.prioritiseExpiring || seed.preferExpiring
+        // ON only when something is actually expiring (≤ 2 days / today / expired), even when
+        // opened from an item sheet or the kitchen with `preferExpiring`.
+        useExpiring = !model.expiringSoon.isEmpty
         focusID = seed.focusItemID
         time = .min30
         mood = .any
@@ -365,17 +367,21 @@ private struct DinnerIdeasView: View {
 
     private func hand(_ recipes: [Recipe]) -> some View {
         let index = recipes.firstIndex { $0.id == currentID } ?? 0
+        // Actions sit right under the card (no empty gap above a pinned bar); on small
+        // screens the whole hand scrolls.
         return VStack(spacing: 0) {
             handHeader(count: recipes.count, index: index)
             ScrollView(.vertical, showsIndicators: false) {
                 VStack(spacing: 0) {
                     cards(recipes)
                     dots(count: recipes.count, index: index)
+                    handActions(recipes, index: index)
+                        .padding(.top, Space.md)
                 }
                 .padding(.bottom, Space.md)
             }
+            .scrollBounceBehavior(.basedOnSize)
         }
-        .safeAreaInset(edge: .bottom, spacing: 0) { handActions(recipes, index: index) }
     }
 
     private func handHeader(count: Int, index: Int) -> some View {
@@ -419,7 +425,7 @@ private struct DinnerIdeasView: View {
                             .scaleEffect(phase.isIdentity ? 1 : 0.92)
                             .rotationEffect(.degrees(phase.value * 4))
                     }
-                    .dealIn(i == 0 ? 2 : i - 1)
+                    .dealIn(i)
                 }
             }
             .scrollTargetLayout()
@@ -449,13 +455,14 @@ private struct DinnerIdeasView: View {
         return BottomActionBar(axis: .horizontal) {
             DinnerCaptionedRoundButton(systemImage: "arrow.clockwise", title: "Citas") { round += 1 }
                 .accessibilityIdentifier("ideas.again")
+            // While starting: spinner inside the button, text kept, full colour (not greyed out).
             Button { cook(r) } label: {
                 VButtonLabel(title: "Gatavojam šo!", systemImage: "flame", isLoading: isStarting)
             }
             .buttonStyle(.vPrimary)
-            .disabled(isStarting)
+            .allowsHitTesting(!isStarting)
             .accessibilityIdentifier("ideas.cook")
-            .breathe()
+            .breathe(isActive: !isStarting)
             .padding(.bottom, 22)
             if canVote {
                 DinnerCaptionedRoundButton(systemImage: "person.2", title: "Balsot", fill: Palette.sky, isLoading: isVoting) {
@@ -624,23 +631,14 @@ private struct DinnerIdeaCard: View {
     }
 
     private var photo: some View {
+        // Shimmer → photo crossfade (RecipeImage); the AI tag shows only on a loaded AI photo,
+        // inside the photo, so it never meets the title below.
         ZStack(alignment: .topTrailing) {
-            RecipeImage(url: recipe.imageURL, title: recipe.title)
-                .frame(height: 230)
+            RecipeImage(url: recipe.imageURL, title: recipe.title, aiBadge: recipe.imageIsAi)
+                .frame(height: 270)
                 .frame(maxWidth: .infinity)
                 .clipped()
             HeartButton(isSaved: savedBinding).padding(Space.xs)
-        }
-        .overlay(alignment: .bottomLeading) {
-            if recipe.imageIsAi && recipe.imageURL != nil {
-                Label("AI priekšskatījums", systemImage: "sparkles")
-                    .font(.vCaption)
-                    .padding(.horizontal, 10)
-                    .frame(height: 26)
-                    .background(Palette.surface, in: Capsule())
-                    .overlay(Capsule().strokeBorder(Palette.ink, lineWidth: Size.outline))
-                    .padding(Space.sm)
-            }
         }
         .overlay(alignment: .bottom) { Rectangle().fill(Palette.ink).frame(height: 2) }
     }

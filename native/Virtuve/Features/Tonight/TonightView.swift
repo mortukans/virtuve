@@ -114,29 +114,41 @@ struct TonightView: View {
 
     private var hasLive: Bool { model.activeVote?.isOpen == true || model.activeTaste != nil }
 
+    /// Today's cooked meal (history), preferring tonight's planned dish.
+    private var cookedTonight: MealHistoryEntry? {
+        let today = Day.todayISO
+        let cooked = model.history.filter { !$0.recipeId.isEmpty && $0.cookedOn.hasPrefix(today) }
+        if let id = model.tonightRecipeID, let e = cooked.first(where: { $0.recipeId == id }) { return e }
+        return cooked.first
+    }
+
     @ViewBuilder private var loadedBody: some View {
-        let decidedID = model.tonightRecipeID
+        let cooked = cookedTonight
+        let dishID = cooked?.recipeId ?? model.tonightRecipeID
         let newHouse = isNewHouse
+        // Short stagger (max 0.12 s) so nothing waits on an invisible entrance.
         VStack(spacing: Space.lg) {
             if hasLive {
                 TonightLiveCards().riseIn(0)
             }
             if !model.members.isEmpty {
-                TonightAttendanceCard().riseIn(1)
+                TonightAttendanceCard().riseIn(0)
             }
-            if let decidedID {
-                TonightDecidedCard(recipeID: decidedID).dealIn(0)
+            if let dishID {
+                TonightDecidedCard(recipeID: dishID, cooked: cooked).dealIn(0)
             } else {
                 TonightIdeasCard(photos: ideaPhotos) { router.present(.composer(ComposerSeed())) }
-                    .riseIn(2)
+                    .riseIn(1)
             }
-            if decidedID == nil && !newHouse {
-                TonightModeTiles().riseIn(3)
+            // Game tiles always sit right under the ideas card (also for a new household,
+            // above "Sākuma uzdevumi"); hidden once dinner is decided (spec 01c).
+            if dishID == nil {
+                TonightModeTiles().riseIn(2)
             }
             if newHouse {
-                TonightStartTasks(done: TonightStartTask.all.filter { isDone($0) }).riseIn(4)
+                TonightStartTasks(done: TonightStartTask.all.filter { isDone($0) }).riseIn(2)
             } else {
-                TonightWeekPath().riseIn(4)
+                TonightWeekPath().riseIn(2)
             }
         }
         .padding(.horizontal, Space.md)
@@ -491,13 +503,28 @@ private struct TonightModeTile: View {
 
 private struct TonightDecidedCard: View {
     let recipeID: String
+    /// Today's history entry once the dish is cooked → "Pagatavots!" state.
+    let cooked: MealHistoryEntry?
     @Environment(AppModel.self) private var model
     @Environment(AppRouter.self) private var router
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var recipe: Recipe?
     @State private var stampShown = false
 
-    private var title: String { recipe?.title ?? model.tonightEntry?.recipeTitle ?? "Šovakar" }
+    private var isCooked: Bool { cooked != nil }
+
+    private var title: String {
+        if let t = recipe?.title { return t }
+        if let t = cooked?.recipeTitle, !t.isEmpty { return t }
+        if model.tonightEntry?.recipeId == recipeID, let t = model.tonightEntry?.recipeTitle { return t }
+        return "Šovakar"
+    }
+
+    /// Where the dish came from — only when this device knows it (no guessing).
+    private var source: TonightDishSource? {
+        if let s = TonightDishSource.current(recipeID: recipeID) { return s }
+        return model.votedRecipeIDs.contains(recipeID) ? .vote : nil
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -510,10 +537,20 @@ private struct TonightDecidedCard: View {
         }
         .clipShape(RoundedRectangle(cornerRadius: Radius.card, style: .continuous))
         .sticker(radius: Radius.card, shadow: 5)
-        .task(id: recipeID) { recipe = try? await model.recipe(recipeID) }
-        .onAppear {
-            withAnimation(reduceMotion ? .easeOut(duration: 0.2) : Motion.pop.delay(0.3)) { stampShown = true }
+        .task(id: recipeID) {
+            if recipe?.id != recipeID { recipe = model.recipeCache[recipeID] }
+            recipe = (try? await model.recipe(recipeID)) ?? recipe
         }
+        .onAppear { showStamp(delay: 0.3) }
+        .onChange(of: isCooked) { _, _ in
+            // Re-stamp when the dish flips to "Pagatavots!".
+            stampShown = false
+            showStamp(delay: 0.15)
+        }
+    }
+
+    private func showStamp(delay: Double) {
+        withAnimation(reduceMotion ? .easeOut(duration: 0.2) : Motion.pop.delay(delay)) { stampShown = true }
     }
 
     private var photo: some View {
@@ -523,35 +560,88 @@ private struct TonightDecidedCard: View {
             .overlay { RecipeImage(url: recipe?.imageURL, title: title) }
             .clipped()
             .contentShape(Rectangle())
-            .overlay(alignment: .topLeading) { sourceTag.padding(Space.sm) }
+            .overlay(alignment: .topLeading) {
+                if let source { sourceTag(source).padding(Space.sm) }
+            }
             .overlay(alignment: .topTrailing) { stamp.padding(Space.sm) }
     }
 
-    private var sourceTag: some View {
-        let source = TonightDishSource.current(recipeID: recipeID)
-        return Label(source.title, systemImage: source.symbol)
+    private func sourceTag(_ source: TonightDishSource) -> some View {
+        Label(source.title, systemImage: source.symbol)
             .font(.vCaption)
             .foregroundStyle(Palette.ink)
+            .lineLimit(1)
             .padding(.horizontal, 12).frame(height: 32)
             .background(Palette.surface, in: Capsule())
             .overlay(Capsule().strokeBorder(Palette.ink, lineWidth: Size.outline))
+            .accessibilityIdentifier("tonight.dish.source")
     }
 
     private var stamp: some View {
-        Label("IZLEMTS!", systemImage: "checkmark")
+        let text: String = isCooked ? "PAGATAVOTS!" : "IZLEMTS!"
+        let symbol: String = isCooked ? "star.fill" : "checkmark"
+        return Label(text, systemImage: symbol)
             .font(.vCaption)
             .foregroundStyle(Palette.ink)
             .padding(.horizontal, 12).frame(height: 32)
-            .background(Palette.mint, in: Capsule())
+            .background(isCooked ? Palette.lemon : Palette.mint, in: Capsule())
             .overlay(Capsule().strokeBorder(Palette.ink, lineWidth: Size.outline))
             .background(Capsule().fill(Palette.ink).offset(y: 3))
             .rotationEffect(.degrees(-6))
             .scaleEffect(stampShown || reduceMotion ? 1 : 2.2)
             .opacity(stampShown ? 1 : 0)
-            .accessibilityLabel(Text("Izlemts"))
+            .accessibilityLabel(isCooked ? Text("Pagatavots") : Text("Izlemts"))
     }
 
-    private var details: some View {
+    @ViewBuilder private var details: some View {
+        if let cooked {
+            cookedDetails(cooked)
+        } else {
+            decidedDetails
+        }
+    }
+
+    // MARK: cooked ("Pagatavots!")
+
+    private func cookedDetails(_ entry: MealHistoryEntry) -> some View {
+        VStack(alignment: .leading, spacing: Space.sm) {
+            Text("ŠOVAKAR ĒDAM").font(.vCaption).foregroundStyle(Palette.label2).tracking(0.4)
+            Text(title).font(.vTitle).lineLimit(3).fixedSize(horizontal: false, vertical: true)
+            HStack(spacing: Space.sm) {
+                TonightIconSticker(systemImage: "star.fill", fill: Palette.lemon, size: 52)
+                    .popIn(delay: 0.2)
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("Pagatavots!").font(.vCardTitle)
+                    if let rating = entry.rating {
+                        TonightChip(text: rating.title, systemImage: rating.symbol, fill: ratingFill(rating))
+                    }
+                }
+                Spacer(minLength: 0)
+            }
+            .padding(.top, Space.xxs)
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("tonight.cooked")
+            Button { router.push(.weekPlan) } label: {
+                VButtonLabel(title: "Ko ēdam rīt?", systemImage: "calendar")
+            }
+            .buttonStyle(.vSecondary)
+            .padding(.top, Space.xs)
+            .accessibilityIdentifier("tonight.cooked.plan")
+        }
+        .padding(Space.lg)
+    }
+
+    private func ratingFill(_ rating: MealRating) -> Color {
+        switch rating {
+        case .love: Palette.accent
+        case .ok: Palette.sky
+        case .never: Palette.tomato
+        }
+    }
+
+    // MARK: decided ("IZLEMTS!")
+
+    private var decidedDetails: some View {
         VStack(alignment: .leading, spacing: Space.sm) {
             Text("ŠOVAKAR ĒDAM").font(.vCaption).foregroundStyle(Palette.label2).tracking(0.4)
             Text(title).font(.vTitle).lineLimit(3).fixedSize(horizontal: false, vertical: true)
@@ -696,34 +786,25 @@ struct TonightWeekPath: View {
     @Environment(AppModel.self) private var model
     @Environment(AppRouter.self) private var router
 
-    enum Kind { case star, out, notCooking, planned, empty }
-
     struct Node: Identifiable {
         let id: String
         let date: Date
-        let kind: Kind
+        /// Same per-day state as the 09a plan rows (`TonightDayState`).
+        let kind: TonightDayState
         let isToday: Bool
     }
 
     private var nodes: [Node] {
         let today = Day.todayISO
-        let cooked = Set(model.history.map { String($0.cookedOn.prefix(10)) })
         return TonightWeek.currentWeekDays().map { d in
             let iso = Day.iso(d)
-            let entry = model.planEntry(iso)
-            let kind: Kind
-            if cooked.contains(iso) { kind = .star }
-            else if entry?.status == .eating_out { kind = .out }
-            else if entry?.status == .not_cooking { kind = .notCooking }
-            else if entry?.hasRecipe == true { kind = .planned }
-            else { kind = .empty }
-            return Node(id: iso, date: d, kind: kind, isToday: iso == today)
+            return Node(id: iso, date: d, kind: TonightDayState.of(iso, model: model), isToday: iso == today)
         }
     }
 
     var body: some View {
         let list = nodes
-        let stars = list.filter { $0.kind == .star }.count
+        let stars = list.filter { $0.kind == .cooked }.count
         return Button { router.push(.weekPlan) } label: {
             VStack(alignment: .leading, spacing: Space.lg) {
                 HStack {
@@ -789,21 +870,39 @@ struct TonightWeekPath: View {
 private struct TonightPathNode: View {
     let node: TonightWeekPath.Node
 
+    /// Today is the big "you are here" node, drawn with the day's real state (09a parity):
+    /// star = cooked · walker = eating out · no-sign = not cooking · fork = planned/undecided.
+    private var todaySymbol: String { node.kind == .empty ? "fork.knife" : node.kind.symbol }
+    private var todayFill: Color {
+        switch node.kind {
+        case .cooked: Palette.mint
+        case .eatingOut, .notCooking: Palette.fill
+        case .planned, .empty: Palette.accent
+        }
+    }
+    private var todayIcon: Color {
+        switch node.kind {
+        case .cooked: .white
+        case .eatingOut, .notCooking: Palette.label2
+        case .planned, .empty: Palette.ink
+        }
+    }
+
     var body: some View {
         if node.isToday {
-            Image(systemName: node.kind == .star ? "star.fill" : "fork.knife")
+            Image(systemName: todaySymbol)
                 .font(.system(size: 22, weight: .black))
-                .foregroundStyle(Palette.ink)
+                .foregroundStyle(todayIcon)
                 .frame(width: 54, height: 54)
-                .background(Palette.accent, in: Circle())
+                .background(todayFill, in: Circle())
                 .overlay(Circle().strokeBorder(Palette.ink, lineWidth: Size.outline))
                 .background(Circle().fill(Palette.ink).offset(y: 3))
-                .pulseRing(color: Palette.accent)
+                .pulseRing(color: node.kind == .cooked ? Palette.mint : Palette.accent)
         } else {
             switch node.kind {
-            case .star:
+            case .cooked:
                 circle(symbol: "star.fill", fill: Palette.mint, icon: .white, solid: true)
-            case .out:
+            case .eatingOut:
                 circle(symbol: "figure.walk", fill: Palette.fill, icon: Palette.label2, solid: true)
             case .notCooking:
                 circle(symbol: "nosign", fill: Palette.fill, icon: Palette.label2, solid: true)
