@@ -60,6 +60,10 @@ final class TonightShots: ShotCase {
 
     func test01c_SovakarIzlemts() {
         let app = start("decided")
+        // Home keeps the game modes; tonight's dish sits at the top of the week plan.
+        XCTAssertTrue(waitFor(app, "tonight.game"))
+        app.swipeUp()
+        tap(app, "tonight.week")
         XCTAssertTrue(waitFor(app, "tonight.cook"))
         shot(app, "01c-Sovakar-izlemts", wait: 2.2)
     }
