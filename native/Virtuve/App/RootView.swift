@@ -52,7 +52,12 @@ struct RootView: View {
 
     private func syncOnboarding(_ needs: Bool) {
         if needs, router.cover == nil { router.cover = .onboarding }
-        if !needs, router.cover == .onboarding { router.cover = nil }
+        if !needs, router.cover == .onboarding {
+            router.cover = nil
+            // A fresh household always starts on Šovakar, whatever tab was open before.
+            router.tab = .tonight
+            for t in AppTab.allCases { router.popToRoot(t) }
+        }
     }
 
     @ViewBuilder private var shell: some View {
@@ -61,6 +66,10 @@ struct RootView: View {
             ForEach(AppTab.allCases) { tab in
                 NavigationStack(path: router.path(for: tab)) {
                     tabRoot(tab)
+                        // Tab roots hide the nav bar; keep scrolled content out from under the clock.
+                        .overlay(alignment: .top) {
+                            StatusBarShield(color: tab == .shopping && model.isShoppingNow ? Palette.sky : Palette.bg)
+                        }
                         .withRoutes()
                 }
                 .toolbar(.hidden, for: .tabBar)

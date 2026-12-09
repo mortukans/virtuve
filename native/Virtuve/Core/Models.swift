@@ -329,12 +329,17 @@ struct RecipeStep: Codable, Hashable {
     var n: Int
     var text: String
     var timerMin: Int?
+    /// Optional photo of "how it should look now" (open-licence library recipes).
+    var imageUrl: String?
 
-    init(n: Int, text: String, timerMin: Int? = nil) { self.n = n; self.text = text; self.timerMin = timerMin }
+    init(n: Int, text: String, timerMin: Int? = nil, imageUrl: String? = nil) {
+        self.n = n; self.text = text; self.timerMin = timerMin; self.imageUrl = imageUrl
+    }
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
-        n = c.value(.n, 0); text = c.value(.text, ""); timerMin = c.opt(.timerMin)
+        n = c.value(.n, 0); text = c.value(.text, ""); timerMin = c.opt(.timerMin); imageUrl = c.opt(.imageUrl)
     }
+    var imageURL: URL? { imageUrl.flatMap { URL(string: $0) } }
 }
 
 enum MealRating: String, Codable, CaseIterable, Hashable {

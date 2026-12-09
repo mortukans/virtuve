@@ -339,3 +339,22 @@ extension View {
     /// Increment `trigger` (withAnimation) to shake.
     func shake(_ trigger: Int) -> some View { modifier(Shake(animatableData: CGFloat(trigger))) }
 }
+
+// MARK: - Status bar shield
+
+/// Paints the status-bar strip so content scrolling under a hidden nav bar doesn't collide
+/// with the clock / Dynamic Island.
+struct StatusBarShield: View {
+    var color: Color = Palette.bg
+    var body: some View {
+        // The reader itself ignores the safe area, so its proxy reports the status-bar inset.
+        GeometryReader { g in
+            color
+                .frame(height: g.safeAreaInsets.top)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        }
+        .ignoresSafeArea()
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+}

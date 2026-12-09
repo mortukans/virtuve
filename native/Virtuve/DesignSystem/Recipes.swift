@@ -48,7 +48,7 @@ struct RecipeCard: View {
                 HeartButton(isSaved: $isSaved).padding(10)
             }
             .overlay(alignment: .topLeading) {
-                if isAIImage {
+                if isAIImage && imageURL != nil {
                     Label("AI priekšskatījums", systemImage: "sparkles")
                         .font(.caption.weight(.semibold))
                         .padding(.horizontal, 8).frame(height: 24)
@@ -111,11 +111,16 @@ struct RecipeImage: View {
         .accessibilityHidden(true)
     }
 
+    /// No photo (AI ideas, imports): a calm food sticker instead of repeating the title.
     private var fallback: some View {
-        ZStack(alignment: .bottomLeading) {
+        ZStack {
             Palette.saffronSoft
-            Text(title).font(.vCardTitle).foregroundStyle(Palette.label2)
-                .lineLimit(2).padding(14)
+            Image(systemName: "fork.knife")
+                .font(.system(size: 34, weight: .bold))
+                .foregroundStyle(Palette.ink)
+                .frame(width: 76, height: 76)
+                .sticker(Palette.accent, radius: 24, shadow: 3)
+                .rotationEffect(.degrees(-6))
         }
     }
 }

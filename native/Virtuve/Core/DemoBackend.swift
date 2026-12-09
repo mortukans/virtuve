@@ -310,7 +310,7 @@ actor DemoBackend: Backend {
     func getLibrary() async throws -> [Recipe] { library.map { var r = $0; r.steps = []; r.ingredients = []; return r } }
     func getGameDeck() async throws -> [Recipe] { library.map { var r = $0; r.steps = []; return r } }
     func saveRecipe(_ id: String, saved on: Bool) async throws { if on { saved.insert(id) } else { saved.remove(id) } }
-    func rateMeal(_ recipeID: String, rating: MealRating, feedback: [String], notes: String?) async throws {
+    func rateMeal(_ recipeID: String, rating: MealRating, feedback: [String], notes: String?, household: String?) async throws {
         history.insert(MealHistoryEntry(id: nextID("hist"), recipeId: recipeID, recipeTitle: recipe(recipeID)?.title ?? "",
                                         cookedOn: Day.todayISO, rating: rating, feedback: feedback), at: 0)
     }
