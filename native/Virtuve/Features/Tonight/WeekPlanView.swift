@@ -132,6 +132,9 @@ struct WeekPlanView: View {
             SkeletonRows(count: 7, rowHeight: 72, showsAvatar: true)
                 .padding(.horizontal, Space.md)
         } else {
+            TonightDishSection()
+                .padding(.horizontal, Space.md)
+                .padding(.bottom, Space.lg)
             daysGroup
             if isEmptyWeek && !planning { emptyHint }
             WeekPlanWishes()

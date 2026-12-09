@@ -2,8 +2,9 @@
 //  01c dinner decided, 01d new household. Spec: specs/01-Sovakar.md, mockups v2-01a…d.
 //
 //  Order of blocks (each hidden when empty): header (household pill + bell) · greeting ·
-//  live cards · "Šovakar ēd" · tonight (decided dish OR "Ātrās idejas") · game-mode tiles ·
-//  "Sākuma uzdevumi" (new house) OR "Šīs nedēļas ceļš".
+//  live cards · "Šovakar ēd" · "Ātrās idejas" · game-mode tiles (Švīko, Garšas tests) ·
+//  "Sākuma uzdevumi" (new house) OR "Šīs nedēļas ceļš". Tonight's decided dish is shown
+//  on the week plan (TonightDishSection), not here.
 
 import SwiftUI
 
@@ -114,18 +115,10 @@ struct TonightView: View {
 
     private var hasLive: Bool { model.activeVote?.isOpen == true || model.activeTaste != nil }
 
-    /// Today's cooked meal (history), preferring tonight's planned dish.
-    private var cookedTonight: MealHistoryEntry? {
-        let today = Day.todayISO
-        let cooked = model.history.filter { !$0.recipeId.isEmpty && $0.cookedOn.hasPrefix(today) }
-        if let id = model.tonightRecipeID, let e = cooked.first(where: { $0.recipeId == id }) { return e }
-        return cooked.first
-    }
-
     @ViewBuilder private var loadedBody: some View {
-        let cooked = cookedTonight
-        let dishID = cooked?.recipeId ?? model.tonightRecipeID
         let newHouse = isNewHouse
+        // Tonight's decided/cooked dish lives on the week plan (TonightDishSection), so the
+        // home screen always keeps its game modes: ideas · Švīko · Garšas tests.
         // Short stagger (max 0.12 s) so nothing waits on an invisible entrance.
         VStack(spacing: Space.lg) {
             if hasLive {
@@ -134,17 +127,9 @@ struct TonightView: View {
             if !model.members.isEmpty {
                 TonightAttendanceCard().riseIn(0)
             }
-            if let dishID {
-                TonightDecidedCard(recipeID: dishID, cooked: cooked).dealIn(0)
-            } else {
-                TonightIdeasCard(photos: ideaPhotos) { router.present(.composer(ComposerSeed())) }
-                    .riseIn(1)
-            }
-            // Game tiles always sit right under the ideas card (also for a new household,
-            // above "Sākuma uzdevumi"); hidden once dinner is decided (spec 01c).
-            if dishID == nil {
-                TonightModeTiles().riseIn(2)
-            }
+            TonightIdeasCard(photos: ideaPhotos) { router.present(.composer(ComposerSeed())) }
+                .riseIn(1)
+            TonightModeTiles().riseIn(2)
             if newHouse {
                 TonightStartTasks(done: TonightStartTask.all.filter { isDone($0) }).riseIn(2)
             } else {
@@ -499,7 +484,27 @@ private struct TonightModeTile: View {
     }
 }
 
-// MARK: - 01c decided: tonight's dish
+// MARK: - 01c decided: tonight's dish (shown at the top of the week plan)
+
+/// Tonight's decided or cooked dish; renders nothing when tonight is still open.
+struct TonightDishSection: View {
+    @Environment(AppModel.self) private var model
+
+    /// Today's cooked meal (history), preferring tonight's planned dish.
+    private var cookedTonight: MealHistoryEntry? {
+        let today = Day.todayISO
+        let cooked = model.history.filter { !$0.recipeId.isEmpty && $0.cookedOn.hasPrefix(today) }
+        if let id = model.tonightRecipeID, let e = cooked.first(where: { $0.recipeId == id }) { return e }
+        return cooked.first
+    }
+
+    var body: some View {
+        let cooked = cookedTonight
+        if let dishID = cooked?.recipeId ?? model.tonightRecipeID {
+            TonightDecidedCard(recipeID: dishID, cooked: cooked)
+        }
+    }
+}
 
 private struct TonightDecidedCard: View {
     let recipeID: String
@@ -621,12 +626,6 @@ private struct TonightDecidedCard: View {
             .padding(.top, Space.xxs)
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("tonight.cooked")
-            Button { router.push(.weekPlan) } label: {
-                VButtonLabel(title: "Ko ēdam rīt?", systemImage: "calendar")
-            }
-            .buttonStyle(.vSecondary)
-            .padding(.top, Space.xs)
-            .accessibilityIdentifier("tonight.cooked.plan")
         }
         .padding(Space.lg)
     }
