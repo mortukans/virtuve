@@ -106,6 +106,8 @@ struct GameView: View {
     @State private var reminderBusy = false
     @State private var banner: GameBanner?
     @State private var decisions = 0
+    /// Counter shown on "Manas izvēles" (rolled separately from the deck update).
+    @State private var likesShown: Int?
 
     private var store: TonightGameStore { TonightGameStore.shared }
 
@@ -146,6 +148,7 @@ struct GameView: View {
             case .idle, .loading:
                 // Card-shaped placeholder instead of an empty page while the deck loads.
                 SkeletonCard(imageHeight: 320)
+                    .riseIn(0)
                     .padding(.horizontal, Space.lg)
                     .padding(.top, Space.lg)
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
@@ -168,6 +171,7 @@ struct GameView: View {
                     .font(.vSub).foregroundStyle(Palette.label2)
                     .padding(.top, Space.xxs)
                     .transition(.opacity)
+                    .riseIn(0)
             }
             deckArea
             controls
@@ -195,13 +199,16 @@ struct GameView: View {
             // Leave room under the top card for the peeking cards.
             let h = max(260, geo.size.height - 30)
             ZStack {
-                ForEach(deckSlots) { slot in
+                // Back-most first: the back card is dealt first, the top card last (S-12a-1).
+                // Each card keeps its DealIn state by recipe id, so moving up the deck doesn't
+                // replay it; a card newly joining the back of the pile is dealt onto it.
+                ForEach(Array(deckSlots.enumerated()), id: \.element.id) { order, slot in
                     deckCard(slot.recipe, depth: slot.depth, width: w, height: h)
+                        .dealIn(order)
                         .zIndex(Double(3 - slot.depth))
                 }
             }
             .frame(width: geo.size.width, height: geo.size.height, alignment: .top)
-            .dealIn(0)
             .onAppear { deckWidth = geo.size.width }
             .onChange(of: geo.size.width) { _, new in deckWidth = new }
         }
@@ -309,11 +316,13 @@ struct GameView: View {
         VStack(spacing: Space.md) {
             HStack(spacing: 44) {
                 GameRoundButton(systemImage: "xmark", fill: Palette.tomato, label: "Negaršo") { fly(like: false) }
+                    .riseIn(1)
                     .accessibilityIdentifier("game.nope")
                 GameRoundButton(systemImage: "heart.fill", fill: Palette.mint, label: "Garšo") { fly(like: true) }
+                    .riseIn(2)
                     .accessibilityIdentifier("game.like")
             }
-            picksButton
+            picksButton.riseIn(3)
         }
     }
 
@@ -321,7 +330,7 @@ struct GameView: View {
         Button { router.push(.gamePicks) } label: {
             HStack(spacing: 8) {
                 Image(systemName: "heart.fill").foregroundStyle(Palette.tomato)
-                Text("Manas izvēles · \(store.likes.count)").monospacedDigit().rollingNumber()
+                Text("Manas izvēles · \(likesShown ?? store.likes.count)").monospacedDigit().rollingNumber()
             }
             .font(.vBody)
             .foregroundStyle(Palette.ink)
@@ -332,6 +341,10 @@ struct GameView: View {
             .background(Capsule().fill(Palette.ink).offset(y: 3))
         }
         .buttonStyle(ChunkyPressStyle(shadow: 3))
+        // The like lands inside fly()'s no-animation transaction; roll the counter in its own
+        // animation afterwards (A-08).
+        .onAppear { likesShown = store.likes.count }
+        .onChange(of: store.likes.count) { _, n in withAnimation(Motion.standard) { likesShown = n } }
         .accessibilityIdentifier("game.picks")
     }
 
@@ -570,6 +583,7 @@ struct GamePicksView: View {
             .frame(maxWidth: .infinity)
             .multilineTextAlignment(.center)
             .padding(.vertical, Space.sm)
+            .riseIn(0)
             .listRowInsets(EdgeInsets(top: 0, leading: Space.md, bottom: 0, trailing: Space.md))
             .listRowSeparator(.hidden)
             .listRowBackground(Color.clear)
@@ -578,7 +592,7 @@ struct GamePicksView: View {
 
             ForEach(Array(picks.enumerated()), id: \.element.id) { i, recipe in
                 pickRow(recipe)
-                    .dealIn(min(i, 3))
+                    .dealIn(min(i, 3), id: "picks.\(recipe.id)")
                     .listRowInsets(EdgeInsets(top: 7, leading: Space.md, bottom: 9, trailing: Space.md))
                     .listRowSeparator(.hidden)
                     .listRowBackground(Color.clear)

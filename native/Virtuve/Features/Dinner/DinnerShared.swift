@@ -90,6 +90,28 @@ struct DinnerProgressBar: View {
     }
 }
 
+// MARK: - Stamp slam ("Labākā sakritība", "Sakrita!"): scale 2.2 → 1 with pop, fades in.
+
+private struct DinnerStampSlam: ViewModifier {
+    let delay: Double
+    @State private var shown = false
+    @Environment(\.accessibilityReduceMotion) private var reduce
+
+    func body(content: Content) -> some View {
+        content
+            .scaleEffect(shown || reduce ? 1 : 2.2)
+            .opacity(shown ? 1 : 0)
+            .onAppear {
+                withAnimation(reduce ? .easeOut(duration: 0.2) : Motion.pop.delay(delay)) { shown = true }
+            }
+    }
+}
+
+extension View {
+    /// Rubber-stamp entrance: lands from 2.2× with an overshooting pop (same as Šovakar's "IZLEMTS!").
+    func dinnerStampSlam(delay: Double = 0) -> some View { modifier(DinnerStampSlam(delay: delay)) }
+}
+
 // MARK: - Typing dots (AI is answering)
 
 struct DinnerTypingDots: View {

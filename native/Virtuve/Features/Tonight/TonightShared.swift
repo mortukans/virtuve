@@ -142,15 +142,42 @@ struct TonightIconSticker: View {
     var size: CGFloat = 48
     var tilt: Double = -4
     var iconColor: Color = Palette.ink
+    /// Flip the symbol 180° every 3 s (13c hourglass). Off with Reduce Motion.
+    var flips = false
 
     var body: some View {
         Image(systemName: systemImage)
             .font(.system(size: size * 0.42, weight: .bold))
             .foregroundStyle(iconColor)
+            .modifier(TonightFlipLoop(isActive: flips))
             .frame(width: size, height: size)
             .sticker(fill, radius: size * 0.32, shadow: size >= 60 ? 4 : 3)
             .rotationEffect(.degrees(tilt))
             .accessibilityHidden(true)
+    }
+}
+
+/// Holds 2.5 s, then turns the symbol over (0.5 s) — 180° every 3 s, 360° per cycle so the
+/// loop restarts seamlessly. Only the symbol turns; the sticker and its shadow stay put.
+private struct TonightFlipLoop: ViewModifier {
+    let isActive: Bool
+    @Environment(\.accessibilityReduceMotion) private var reduce
+
+    func body(content: Content) -> some View {
+        if reduce || !isActive {
+            content
+        } else {
+            content.keyframeAnimator(initialValue: 0.0, repeating: true) { view, angle in
+                view.rotationEffect(.degrees(angle))
+            } keyframes: { _ in
+                KeyframeTrack {
+                    LinearKeyframe(0, duration: 2.5)
+                    CubicKeyframe(180, duration: 0.5)
+                    LinearKeyframe(180, duration: 2.5)
+                    CubicKeyframe(360, duration: 0.5)
+                }
+            }
+        }
     }
 }
 

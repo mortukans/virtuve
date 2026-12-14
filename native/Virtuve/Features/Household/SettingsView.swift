@@ -39,31 +39,40 @@ struct SettingsView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                // No riseIn here: everything on this page is already in memory, so it shows with
-                // the push instead of a blank cream page waiting for the stagger (QA #12/#26).
+                // 10c–e: groups rise in. Safe since the kit caps the fade-in delay at 0.08 s, so
+                // the page is never a blank cream screen during the push (QA #12/#26).
                 SettingsSectionTitle(text: "Profils")
+                    .riseIn(0)
                 profileGroup
+                    .riseIn(1)
                 if model.session?.isAppleLinked != true {
                     SettingsFooter(text: "Konts vajadzīgs, lai sinhronizētu virtuvi starp ierīcēm.")
+                        .riseIn(2)
                 }
                 if model.household != nil {
                     SettingsSectionTitle(text: "Mūsu māja")
+                        .riseIn(2)
                     householdGroup
+                        .riseIn(3)
                     SettingsFooter(text: canEdit
                                    ? "Šie iestatījumi ietekmē visas AI idejas un nedēļas plānu."
                                    : "Mainīt var administrators.")
+                        .riseIn(4)
                 } else if model.isLoadingHousehold {
                     SettingsSectionTitle(text: "Mūsu māja")
+                        .riseIn(2)
                     SkeletonRows(count: 5, rowHeight: Size.rowMin, showsAvatar: true)
                         .padding(.horizontal, Space.md)
                 }
                 accountGroup
                     .padding(.top, Space.lg)
+                    .riseIn(5)
                 Text("Virtuve \(version)")
                     .font(.vCaption)
                     .foregroundStyle(Palette.label3)
                     .frame(maxWidth: .infinity)
                     .padding(.top, Space.lg)
+                    .riseIn(6)
             }
             .padding(.bottom, Space.xxl)
         }
@@ -355,6 +364,7 @@ struct PrioritiesView: View {
                     .foregroundStyle(Palette.label2)
                     .multilineTextAlignment(.center)
                     .padding(.horizontal, Space.lg)
+                    .riseIn(0)
                 LazyVGrid(columns: columns, spacing: Space.md) {
                     ForEach(Array(PriorityKey.allCases.enumerated()), id: \.element) { index, key in
                         tile(key).riseIn(index + 1)
@@ -362,6 +372,7 @@ struct PrioritiesView: View {
                 }
                 .padding(.horizontal, Space.md)
                 counter
+                    .riseIn(PriorityKey.allCases.count + 1)
                 if !canEdit {
                     Text("Mainīt var administrators.")
                         .font(.vSub)
@@ -451,8 +462,9 @@ struct PrioritiesView: View {
         if let index = selected.firstIndex(of: key) {
             _ = withAnimation(Motion.pop) { selected.remove(at: index) }
         } else if selected.count >= 3 {
-            withAnimation(.linear(duration: 0.4)) { shakes[key, default: 0] += 1 }
-            Haptics.error()
+            // As in 00c (H-04): a 4th pick shakes ±6 pt × 3 with a `.warning`, not `.error`.
+            withAnimation(.linear(duration: 0.45)) { shakes[key, default: 0] += 1 }
+            Haptics.warning()
             return
         } else {
             withAnimation(Motion.pop) { selected.append(key) }

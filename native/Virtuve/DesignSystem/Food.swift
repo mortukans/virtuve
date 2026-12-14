@@ -191,9 +191,10 @@ struct ShoppingRow: View {
             Button(action: onToggle) {
                 ChunkyCheckbox(isOn: isBought, size: storeMode ? 40 : 30)
                     .frame(width: Size.minTouch, height: Size.minTouch)
+                    .contentShape(Rectangle())
             }
-            .buttonStyle(.plain)
-            .sensoryFeedback(.selection, trigger: isBought)
+            .buttonStyle(ChunkyPressStyle(shadow: 2))
+            // The `.selection` haptic comes from ChunkyCheckbox itself (H-06: no double haptic).
             .accessibilityLabel(isBought ? Text("Atzīmēt kā nenopirktu") : Text("Atzīmēt kā nopirktu"))
 
             Text(name)
@@ -251,6 +252,7 @@ struct IngredientRow: View {
                 .frame(width: 28, height: 28)
                 .background(isAtHome ? Palette.mint : Palette.lemon, in: RoundedRectangle(cornerRadius: 9, style: .continuous))
                 .overlay(RoundedRectangle(cornerRadius: 9, style: .continuous).strokeBorder(Palette.ink, lineWidth: Size.outline))
+                .popIn()   // S-04a-2: the ✓ / 🛒 tick pops in
             Text(name)
             Spacer()
             Text(amount).font(.subheadline).foregroundStyle(Palette.label2)

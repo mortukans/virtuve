@@ -42,13 +42,13 @@ struct ComposerSheet: View {
             VStack(alignment: .leading, spacing: 0) {
                 focusBanner
                 sectionTitle("Kas ēd?").riseIn(1)
-                eatersCard.riseIn(1)
-                sectionTitle("Cik daudz laika?").riseIn(2)
-                timePicker.riseIn(2)
-                sectionTitle("Noskaņojums").riseIn(3)
-                moodChips.riseIn(3)
-                togglesCard.padding(.top, Space.xl).riseIn(4)
-                emptyKitchenFooter.riseIn(5)
+                eatersCard.riseIn(2)
+                sectionTitle("Cik daudz laika?").riseIn(3)
+                timePicker.riseIn(4)
+                sectionTitle("Noskaņojums").riseIn(5)
+                moodChips.riseIn(6)
+                togglesCard.padding(.top, Space.xl).riseIn(7)
+                emptyKitchenFooter.riseIn(8)
             }
             .padding(.bottom, Space.lg)
         }
@@ -399,6 +399,7 @@ private struct DinnerIdeasView: View {
                 .font(.vBody)
                 .monospacedDigit()
                 .rollingNumber()
+                .animation(Motion.standard, value: index)
                 .padding(.horizontal, 14)
                 .frame(height: 38)
                 .background(Palette.surface, in: Capsule())
@@ -417,7 +418,7 @@ private struct DinnerIdeasView: View {
                     NavigationLink(value: Route.recipe(id: r.id)) {
                         DinnerIdeaCard(recipe: r, isBest: i == 0)
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(ChunkyPressStyle(shadow: 4))
                     .accessibilityIdentifier("ideas.card.\(i)")
                     .containerRelativeFrame(.horizontal)
                     .scrollTransition(.interactive, axis: .horizontal) { content, phase in
@@ -425,7 +426,8 @@ private struct DinnerIdeasView: View {
                             .scaleEffect(phase.isIdentity ? 1 : 0.92)
                             .rotationEffect(.degrees(phase.value * 4))
                     }
-                    .dealIn(i)
+                    // Side cards are dealt first, the main (best) card lands last (~0.2 s).
+                    .dealIn(i == 0 ? 2 : i - 1)
                 }
             }
             .scrollTargetLayout()
@@ -552,7 +554,7 @@ private struct DinnerDealingView: View {
             for i in 1..<statuses.count {
                 try? await Task.sleep(nanoseconds: 2_500_000_000)
                 if Task.isCancelled { return }
-                withAnimation(.easeInOut(duration: 0.35)) { statusIndex = i }
+                withAnimation(Motion.standard) { statusIndex = i }
             }
         }
     }
@@ -682,7 +684,7 @@ private struct DinnerIdeaCard: View {
             .overlay(Capsule().strokeBorder(Palette.ink, lineWidth: Size.outline))
             .rotationEffect(.degrees(-6))
             .padding(Space.sm)
-            .popIn(delay: 0.45)
+            .dinnerStampSlam(delay: 0.45)
     }
 
     private var savedBinding: Binding<Bool> {

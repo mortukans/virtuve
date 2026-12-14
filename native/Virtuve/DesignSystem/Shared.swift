@@ -8,6 +8,7 @@ import SwiftUI
 
 struct ToastHost: ViewModifier {
     @Environment(AppModel.self) private var model
+    @Environment(\.accessibilityReduceMotion) private var reduce
     var active: Bool
     var edge: VerticalEdge
     var inset: CGFloat
@@ -15,10 +16,12 @@ struct ToastHost: ViewModifier {
     func body(content: Content) -> some View {
         content.overlay(alignment: edge == .top ? .top : .bottom) {
             if active, let t = model.toastMessage {
+                // 11b: slides in from its edge + riseIn, icon pops; after 4 s slides back out.
                 ToastBanner(message: t) { model.toastMessage = nil }
+                    .riseIn()
                     .padding(edge == .top ? .top : .bottom, inset)
                     .id(t.id)
-                    .transition(.move(edge: edge == .top ? .top : .bottom).combined(with: .opacity))
+                    .transition(reduce ? .opacity : .move(edge: edge == .top ? .top : .bottom).combined(with: .opacity))
                     .task(id: t.id) {
                         UIAccessibility.post(notification: .announcement, argument: t.text)
                         try? await Task.sleep(nanoseconds: 4_000_000_000)
@@ -104,6 +107,7 @@ struct ScreenHeader<Trailing: View>: View {
                     HStack(spacing: 6) {
                         if let subtitleDot { Circle().fill(subtitleDot).frame(width: 8, height: 8).overlay(Circle().stroke(Palette.ink, lineWidth: 1)) }
                         Text(subtitle).font(.vSub).foregroundStyle(Palette.label2)
+                            .contentTransition(.numericText())   // counts in the subtitle roll (A-08)
                     }
                 }
             }

@@ -193,6 +193,7 @@ struct CookCover: View {
                 .font(.vSection)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
+                .rollingNumber()
                 .accessibilityAddTraits(.isHeader)
             Spacer(minLength: 0)
             trailing()
@@ -229,7 +230,9 @@ struct CookCover: View {
                             Text("\(checked.count) / \(total)").font(.vBody).monospacedDigit().rollingNumber()
                         }
                         .padding(.top, Space.xs)
+                        .riseIn(1)
                         DinnerProgressBar(value: Double(checked.count) / Double(total), fill: Palette.mint)
+                            .riseIn(1)
                         prepList(r)
                     } else {
                         Text("Atzīmē, kas ir, un sāc!").font(.vSub).foregroundStyle(Palette.label2)
@@ -257,6 +260,7 @@ struct CookCover: View {
             ForEach(Array(r.ingredients.enumerated()), id: \.offset) { i, ing in
                 if i > 0 { DashedDivider() }
                 prepRow(ing, index: i, factor: f)
+                    .riseIn(i + 2)
             }
         }
         .sticker(radius: Radius.group)
@@ -419,8 +423,10 @@ struct CookCover: View {
             .padding(Space.lg)
             .frame(maxWidth: .infinity, alignment: .leading)
             .sticker()
+            .dealIn()
             if let url = step.imageURL {
                 DinnerStepPhoto(url: url, height: 200)
+                    .riseIn(1)
             }
             if let minutes = step.effectiveTimerMin {
                 timerArea(step: step, index: index, minutes: minutes)
@@ -606,7 +612,8 @@ private struct DinnerTimerCard: View {
     let onCancel: () -> Void
 
     var body: some View {
-        TimelineView(.animation(minimumInterval: 0.1, paused: !timer.isRunning)) { ctx in
+        // Every display frame while running, so the ring drains continuously (not in ticks).
+        TimelineView(.animation(minimumInterval: nil, paused: !timer.isRunning)) { ctx in
             let left = timer.remaining(at: ctx.date)
             HStack(spacing: Space.md) {
                 ring(fraction: timer.total > 0 ? left / Double(timer.total) : 0)
@@ -886,9 +893,9 @@ private struct DinnerCookFinishView: View {
                     .padding(.top, Space.xs)
                     hero
                     ratingTiles.padding(.top, Space.xl)
-                    feedbackSection.padding(.top, Space.xl)
-                    noteSection.padding(.top, Space.md)
-                    usedSection.padding(.top, Space.lg)
+                    feedbackSection.padding(.top, Space.xl).riseIn(6)
+                    noteSection.padding(.top, Space.md).riseIn(7)
+                    usedSection.padding(.top, Space.lg).riseIn(8)
                 }
                 .padding(.horizontal, Space.md)
                 .padding(.bottom, Space.lg)
@@ -945,7 +952,8 @@ private struct DinnerCookFinishView: View {
     private var ratingTiles: some View {
         HStack(spacing: Space.sm) {
             ForEach(Array(MealRating.allCases.enumerated()), id: \.element) { i, r in
-                ratingTile(r).popIn(delay: 0.04 + Double(i) * 0.05)
+                // Stagger index 3–5: after the trophy (0) and the two texts (1–2).
+                ratingTile(r).popIn(delay: Double(i + 3) * Motion.stagger)
             }
         }
     }
@@ -975,9 +983,10 @@ private struct DinnerCookFinishView: View {
             .rotationEffect(.degrees(on ? -2 : 0))
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(ChunkyPressStyle(shadow: 4))
         .animation(Motion.pop, value: on)
-        .sensoryFeedback(.selection, trigger: on) { _, now in now }
+        // "Super" gets the .success haptic (with confetti) instead, never both.
+        .sensoryFeedback(.selection, trigger: on) { _, now in now && r != .love }
         .accessibilityAddTraits(on ? .isSelected : [])
         .accessibilityIdentifier("cook.rating.\(r.rawValue)")
     }

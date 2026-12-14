@@ -120,8 +120,12 @@ struct RootView: View {
         // While onboarding is due, nothing of the shell may show — not even during the cover's
         // slide (the empty Mēs page used to flash behind it).
         .overlay { if model.needsOnboarding { Palette.bg.ignoresSafeArea().allowsHitTesting(false) } }
+        // Toasts sit above the tab bar, or above a pushed screen's bottom action bar — measured, so
+        // two-button bars (12c, 13c, 13d) are never covered (A-16, fix list #4).
         .toastHost(active: router.sheet == nil && router.cover == nil,
-                   inset: (router.paths[router.tab]?.count ?? 0) == 0 ? GameTabBar.height + 16 : 96)
+                   inset: (router.paths[router.tab]?.count ?? 0) == 0
+                       ? GameTabBar.height + 16
+                       : max(96, BottomBarMetrics.shared.tallest + 12))
         .sheet(item: $router.sheet) { sheet in
             sheetView(sheet)
                 .presentationBackground(Palette.bg)

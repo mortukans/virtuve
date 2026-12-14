@@ -10,21 +10,35 @@ struct GameTabBar: View {
     private let tabs: [AppTab] = [.tonight, .recipes, .kitchen, .shopping, .household]
     /// Bar (70) + its bottom padding (4), above the home-indicator safe area.
     static let height: CGFloat = 74
+    @Namespace private var pill
+    @Environment(\.accessibilityReduceMotion) private var reduce
 
     var body: some View {
         HStack(spacing: 0) {
             ForEach(tabs, id: \.self) { tab in
                 let on = tab == selection
-                Button { withAnimation(Motion.pop) { selection = tab } } label: {
+                let pops = on && !reduce
+                Button { withAnimation(reduce ? .easeOut(duration: 0.2) : Motion.pop) { selection = tab } } label: {
                     VStack(spacing: 2) {
                         Image(systemName: tab.symbol)   // the coloured tile marks the active tab
                             .font(.system(size: 18, weight: .bold))
+                            // A-15: the newly selected icon pops (1 → 1.22 → 0.95 → 1).
+                            .keyframeAnimator(initialValue: 1.0, trigger: on) { icon, scale in
+                                icon.scaleEffect(pops ? scale : 1)
+                            } keyframes: { _ in
+                                KeyframeTrack {
+                                    CubicKeyframe(1.22, duration: 0.12)
+                                    CubicKeyframe(0.95, duration: 0.12)
+                                    CubicKeyframe(1.0, duration: 0.14)
+                                }
+                            }
                             .frame(width: 48, height: 34)
                             .background {
+                                // A-15: one tile slides between tabs (matchedGeometryEffect, Motion.pop).
                                 if on {
                                     RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Palette.tab(tab))
                                         .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(Palette.ink, lineWidth: 2))
-                                        .transition(.scale(scale: 0.5).combined(with: .opacity))
+                                        .matchedGeometryEffect(id: "tabPill", in: pill)
                                 }
                             }
                             .overlay(alignment: .topTrailing) {

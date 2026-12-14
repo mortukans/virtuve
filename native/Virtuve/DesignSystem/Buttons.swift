@@ -1,6 +1,7 @@
 //  Buttons.swift — chunky sticker buttons, round buttons, bottom action bar.
 
 import SwiftUI
+import Observation
 
 /// Full-width chunky button: coloured fill, 2 pt ink outline, 5 pt hard shadow.
 /// Pressing sinks it into its shadow. `.primary` = saffron (one per screen).
@@ -26,7 +27,7 @@ struct VButtonStyle: ButtonStyle {
                 .fill(Palette.ink).offset(y: pressed ? 1 : shadow))
             .offset(y: pressed ? shadow - 1 : 0)
             .opacity(isEnabled ? 1 : 0.45)
-            .animation(.spring(response: 0.18, dampingFraction: 0.7), value: pressed)
+            .animation(Motion.press, value: pressed)
             .sensoryFeedback(.impact(weight: .light), trigger: pressed) { _, now in now }
     }
 
@@ -128,6 +129,36 @@ struct BottomActionBar<Content: View>: View {
         .padding(.top, Space.sm)
         .padding(.bottom, Space.xs)
         .background(background)
+        // Report the bar's height so the shell's toast sits above it, never on a button (A-16).
+        .background { BottomBarHeightReporter() }
+    }
+}
+
+private struct BottomBarHeightReporter: View {
+    @State private var barID = UUID()
+
+    var body: some View {
+        GeometryReader { geo in
+            Color.clear
+                .onAppear { BottomBarMetrics.shared.set(barID, height: geo.size.height) }
+                .onChange(of: geo.size.height) { _, h in BottomBarMetrics.shared.set(barID, height: h) }
+                .onDisappear { BottomBarMetrics.shared.set(barID, height: nil) }
+        }
+        .accessibilityHidden(true)
+    }
+}
+
+/// Heights of the bottom action bars currently on screen (pushed screens, sheets, covers).
+@MainActor @Observable
+final class BottomBarMetrics {
+    static let shared = BottomBarMetrics()
+    private var heights: [UUID: CGFloat] = [:]
+    /// Tallest bar on screen, 0 when there is none.
+    var tallest: CGFloat { heights.values.max() ?? 0 }
+
+    func set(_ id: UUID, height: CGFloat?) {
+        guard heights[id] != height else { return }
+        heights[id] = height
     }
 }
 

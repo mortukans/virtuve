@@ -118,11 +118,18 @@ struct RecipeImage: View {
             AsyncImage(url: url, transaction: Transaction(animation: .easeOut(duration: 0.3))) { phase in
                 switch phase {
                 case .success(let image):
-                    image
-                        .resizable()
-                        .scaledToFill()
-                        .transition(.opacity)
-                        .onAppear { loadedURL = url }
+                    // S-02d-3: the photo starts transparent over the shimmer and fades in once loaded.
+                    ZStack {
+                        if loadedURL != url { RecipePhotoShimmer() }
+                        image
+                            .resizable()
+                            .scaledToFill()
+                            .opacity(loadedURL == url ? 1 : 0)
+                    }
+                    .onAppear {
+                        guard loadedURL != url else { return }
+                        withAnimation(.easeOut(duration: 0.3)) { loadedURL = url }
+                    }
                 case .failure:
                     RecipeInitialTile(title: title)
                         .transition(.opacity)
@@ -279,7 +286,8 @@ struct VoteOptionCard: View {
                     }
                     .buttonStyle(.plain)
                     .animation(Motion.pop, value: on)
-                    .sensoryFeedback(.selection, trigger: on)
+                    // Only the newly chosen vote fires, not the one it replaces (H-06).
+                    .sensoryFeedback(.selection, trigger: on) { _, now in now }
                     .accessibilityAddTraits(on ? .isSelected : [])
                 }
             }

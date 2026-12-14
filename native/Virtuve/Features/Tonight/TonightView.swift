@@ -56,8 +56,8 @@ struct TonightView: View {
     private var content: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Space.lg) {
-                TonightHeader()
-                greeting
+                TonightHeader().modifier(TonightFadeIn())   // S-01a-1: header fades in
+                greeting.riseIn(0)
                 stateBody
             }
             .padding(.bottom, Space.xl)
@@ -91,9 +91,9 @@ struct TonightView: View {
 
     private var loadingBody: some View {
         VStack(spacing: Space.lg) {
-            SkeletonCard(imageHeight: 60)
-            SkeletonCard(imageHeight: 140)
-            SkeletonCard(imageHeight: 90)
+            SkeletonCard(imageHeight: 60).riseIn(1)
+            SkeletonCard(imageHeight: 140).riseIn(2)
+            SkeletonCard(imageHeight: 90).riseIn(3)
         }
         .padding(.horizontal, Space.md)
     }
@@ -115,25 +115,36 @@ struct TonightView: View {
 
     private var hasLive: Bool { model.activeVote?.isOpen == true || model.activeTaste != nil }
 
+    /// Number of live cards (open vote, running quiz) shown above the attendance card.
+    private var liveCount: Int {
+        (model.activeVote?.isOpen == true ? 1 : 0) + (model.activeTaste != nil ? 1 : 0)
+    }
+
     @ViewBuilder private var loadedBody: some View {
         let newHouse = isNewHouse
+        // A-10: an open vote brings its own two loops (sticker wiggle + "Balsot" pulse), so the
+        // mode-tile wiggles and the today-node pulse rest while it is shown.
+        let liveLoops = model.activeVote?.isOpen == true
+        // Cards 1…5 land one after another (riseIn index 0 is the greeting). The kit caps the
+        // fade delay, so later cards never sit invisible while waiting for their turn.
+        let attendanceIndex = 1 + liveCount
+        let ideasIndex = attendanceIndex + (model.members.isEmpty ? 0 : 1)
         // Tonight's decided/cooked dish lives on the week plan (TonightDishSection), so the
         // home screen always keeps its game modes: ideas · Švīko · Garšas tests.
-        // Short stagger (max 0.12 s) so nothing waits on an invisible entrance.
         VStack(spacing: Space.lg) {
             if hasLive {
-                TonightLiveCards().riseIn(0)
+                TonightLiveCards(startIndex: 1)
             }
             if !model.members.isEmpty {
-                TonightAttendanceCard().riseIn(0)
+                TonightAttendanceCard().riseIn(attendanceIndex)
             }
             TonightIdeasCard(photos: ideaPhotos) { router.present(.composer(ComposerSeed())) }
-                .riseIn(1)
-            TonightModeTiles().riseIn(2)
+                .riseIn(ideasIndex)
+            TonightModeTiles(loopsActive: !liveLoops).riseIn(ideasIndex + 1)
             if newHouse {
-                TonightStartTasks(done: TonightStartTask.all.filter { isDone($0) }).riseIn(2)
+                TonightStartTasks(done: TonightStartTask.all.filter { isDone($0) }).riseIn(ideasIndex + 2)
             } else {
-                TonightWeekPath().riseIn(2)
+                TonightWeekPath(pulsesToday: !liveLoops).riseIn(ideasIndex + 2)
             }
         }
         .padding(.horizontal, Space.md)
@@ -143,6 +154,17 @@ struct TonightView: View {
     private var ideaPhotos: [Recipe] {
         let source = model.library.isEmpty ? model.savedRecipes : model.library
         return Array(source.filter { $0.imageURL != nil }.prefix(3))
+    }
+}
+
+/// S-01a-1 "header fade": opacity only (no movement), so the pill + bell just settle in.
+private struct TonightFadeIn: ViewModifier {
+    @State private var shown = false
+
+    func body(content: Content) -> some View {
+        content
+            .opacity(shown ? 1 : 0)
+            .onAppear { withAnimation(Motion.standard) { shown = true } }
     }
 }
 
@@ -234,16 +256,19 @@ private struct TonightHeader: View {
 // MARK: - 01b live cards (vote first, then quiz)
 
 private struct TonightLiveCards: View {
+    /// riseIn index of the first live card (each card gets its own index).
+    var startIndex = 0
     @Environment(AppModel.self) private var model
     @Environment(AppRouter.self) private var router
 
     var body: some View {
+        let voteOpen = model.activeVote?.isOpen == true
         VStack(spacing: Space.md) {
             if let vote = model.activeVote, vote.isOpen {
-                voteCard(vote)
+                voteCard(vote).riseIn(startIndex)
             }
             if let test = model.activeTaste {
-                quizCard(test)
+                quizCard(test).riseIn(startIndex + (voteOpen ? 1 : 0))
             }
         }
     }
@@ -260,6 +285,8 @@ private struct TonightLiveCards: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Balsojums notiek!").font(.vCardTitle).lineLimit(1).minimumScaleFactor(0.8)
                     Text(line).font(.vSub).lineLimit(2)
+                        .rollingNumber()
+                        .animation(Motion.standard, value: vote.voterIDs.count)
                 }
                 Spacer(minLength: 4)
                 if voted {
@@ -321,6 +348,7 @@ private struct TonightAttendanceCard: View {
                 Text("Šovakar ēd").font(.vCardTitle)
                 Text("\(model.eatersTonight.count) no \(model.members.count)")
                     .font(.vSub).foregroundStyle(Palette.label2).rollingNumber()
+                    .animation(Motion.standard, value: model.eatersTonight.count)
             }
             .accessibilityElement(children: .combine)
             Spacer(minLength: 4)
@@ -337,6 +365,9 @@ private struct TonightAttendanceCard: View {
         HStack(spacing: 4) {
             ForEach(model.members) { m in
                 AttendanceToggle(name: m.displayName, initial: m.initial, color: model.color(for: m), isEating: binding(m))
+                    // The flip lands after the async save, outside the toggle's withAnimation:
+                    // pop the ✓ badge / desaturation when the value actually changes (S-01a-3).
+                    .animation(Motion.pop, value: model.isHomeTonight(m))
                     .accessibilityIdentifier("tonight.attendance.\(m.displayName)")
             }
             if model.members.count == 1 {
@@ -439,16 +470,21 @@ private struct TonightPhotoFan: View {
 // MARK: - Game-mode tiles: Švīko + Garšas tests
 
 private struct TonightModeTiles: View {
+    /// Off while another live loop needs the attention budget (A-10).
+    var loopsActive = true
     @Environment(AppModel.self) private var model
     @Environment(AppRouter.self) private var router
 
     var body: some View {
         HStack(spacing: Space.md) {
-            TonightModeTile(title: "Švīko", subtitle: "Garšo vai nē?", symbol: "heart.fill", fill: Palette.pink) {
+            TonightModeTile(title: "Švīko", subtitle: "Garšo vai nē?", symbol: "heart.fill", fill: Palette.pink,
+                            wiggles: loopsActive, wigglePhase: 0) {
                 router.push(.game)
             }
             .accessibilityIdentifier("tonight.game")
-            TonightModeTile(title: "Garšas tests", subtitle: "Visi atbild, AI izlemj", symbol: "sparkles", fill: Palette.grape) {
+            // Half a wiggle period (2.6 s) later, so the two stickers take turns (offset phases).
+            TonightModeTile(title: "Garšas tests", subtitle: "Visi atbild, AI izlemj", symbol: "sparkles", fill: Palette.grape,
+                            wiggles: loopsActive, wigglePhase: 1.3) {
                 router.push(.tasteQuiz(id: model.activeTaste?.id))
             }
             .accessibilityIdentifier("tonight.quiz")
@@ -461,12 +497,17 @@ private struct TonightModeTile: View {
     let subtitle: String
     let symbol: String
     let fill: Color
+    var wiggles = true
+    /// Seconds to hold the wiggle loop back, to offset it from the neighbouring tile.
+    var wigglePhase: Double = 0
     let action: () -> Void
+    @State private var wiggleOn = false
 
     var body: some View {
         Button(action: action) {
             VStack(alignment: .leading, spacing: 4) {
-                TonightIconSticker(systemImage: symbol, fill: Palette.surface, size: 50).wiggle()
+                TonightIconSticker(systemImage: symbol, fill: Palette.surface, size: 50)
+                    .wiggle(isActive: wiggles && wiggleOn)
                 Spacer(minLength: Space.md)
                 Text(title).font(.vCardTitle).lineLimit(1).minimumScaleFactor(0.7)
                 Text(subtitle).font(.vSub).lineLimit(2).minimumScaleFactor(0.8)
@@ -481,6 +522,13 @@ private struct TonightModeTile: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text("\(title). \(subtitle)"))
         .accessibilityAddTraits(.isButton)
+        .task(id: wiggles) {
+            // (Re)start both tiles' loops together on every appear, each after its own phase.
+            wiggleOn = false
+            guard wiggles else { return }
+            try? await Task.sleep(nanoseconds: UInt64((0.05 + wigglePhase) * 1_000_000_000))
+            if !Task.isCancelled { wiggleOn = true }
+        }
     }
 }
 
@@ -502,6 +550,7 @@ struct TonightDishSection: View {
         let cooked = cookedTonight
         if let dishID = cooked?.recipeId ?? model.tonightRecipeID {
             TonightDecidedCard(recipeID: dishID, cooked: cooked)
+                .dealIn(0)   // S-01c-1: the dish card is dealt in; the stamp slams after it
         }
     }
 }
@@ -548,9 +597,13 @@ private struct TonightDecidedCard: View {
         }
         .onAppear { showStamp(delay: 0.3) }
         .onChange(of: isCooked) { _, _ in
-            // Re-stamp when the dish flips to "Pagatavots!".
+            // Re-stamp when the dish flips to "Pagatavots!". Hide first and show on a later
+            // frame: false → true in one update would be coalesced and never animate.
             stampShown = false
-            showStamp(delay: 0.15)
+            Task { @MainActor in
+                try? await Task.sleep(nanoseconds: 50_000_000)
+                showStamp(delay: 0.1)
+            }
         }
     }
 
@@ -727,6 +780,7 @@ private struct TonightStartTasks: View {
                 Spacer()
                 Text("\(done.count) / \(TonightStartTask.all.count)")
                     .font(.vSub).monospacedDigit().rollingNumber()
+                    .animation(Motion.fill, value: done.count)
                     .padding(.horizontal, 12).frame(height: 32)
                     .background(Palette.lemonSoft, in: Capsule())
                     .overlay(Capsule().strokeBorder(Palette.ink, lineWidth: Size.outline))
@@ -782,6 +836,8 @@ private struct TonightStartTasks: View {
 // MARK: - "Šīs nedēļas ceļš" week path (Mon–Sun)
 
 struct TonightWeekPath: View {
+    /// Today's `pulseRing`; off while a live vote owns the loop budget (A-10).
+    var pulsesToday = true
     @Environment(AppModel.self) private var model
     @Environment(AppRouter.self) private var router
 
@@ -812,6 +868,7 @@ struct TonightWeekPath: View {
                     HStack(spacing: 6) {
                         Image(systemName: "star.fill").foregroundStyle(Palette.freshText)
                         Text("\(stars) no 7").monospacedDigit().rollingNumber()
+                            .animation(Motion.standard, value: stars)
                     }
                     .font(.vSub)
                     .padding(.horizontal, 12).frame(height: 32)
@@ -842,7 +899,7 @@ struct TonightWeekPath: View {
             HStack(alignment: .top, spacing: 0) {
                 ForEach(Array(list.enumerated()), id: \.element.id) { i, node in
                     VStack(spacing: 6) {
-                        TonightPathNode(node: node)
+                        TonightPathNode(node: node, pulses: pulsesToday)
                             .frame(height: 60)
                             .popIn(delay: 0.05 * Double(i))
                         Text(node.isToday ? "Šodien" : Day.weekdayInitial(node.date))
@@ -868,6 +925,7 @@ struct TonightWeekPath: View {
 
 private struct TonightPathNode: View {
     let node: TonightWeekPath.Node
+    var pulses = true
 
     /// Today is the big "you are here" node, drawn with the day's real state (09a parity):
     /// star = cooked · walker = eating out · no-sign = not cooking · fork = planned/undecided.
@@ -896,7 +954,7 @@ private struct TonightPathNode: View {
                 .background(todayFill, in: Circle())
                 .overlay(Circle().strokeBorder(Palette.ink, lineWidth: Size.outline))
                 .background(Circle().fill(Palette.ink).offset(y: 3))
-                .pulseRing(color: node.kind == .cooked ? Palette.mint : Palette.accent)
+                .pulseRing(color: node.kind == .cooked ? Palette.mint : Palette.accent, isActive: pulses)
         } else {
             switch node.kind {
             case .cooked:
