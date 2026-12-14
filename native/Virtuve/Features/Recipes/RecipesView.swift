@@ -60,9 +60,9 @@ struct RecipesView: View {
     private var content: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                header
-                searchField
-                filterRow
+                header.riseIn(0)
+                searchField.riseIn(1)
+                filterRow.riseIn(2)
                 mainSection
             }
             .padding(.bottom, Space.xl)
@@ -174,6 +174,7 @@ struct RecipesView: View {
                 .padding(.top, Space.xs)
                 .padding(.bottom, Space.sm)
                 .accessibilityIdentifier("recipes.count")
+                .riseIn(2)
             grid(recipes)
         }
     }
@@ -402,7 +403,7 @@ struct RecipesView: View {
             return
         }
         Haptics.selection()
-        withAnimation(.spring(response: 0.45, dampingFraction: 0.7)) { diceTurns += 1 }
+        withAnimation(Motion.rise) { diceTurns += 1 }
         let r = router
         Task { @MainActor in
             try? await Task.sleep(nanoseconds: 450_000_000)

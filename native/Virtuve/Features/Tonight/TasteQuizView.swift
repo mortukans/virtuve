@@ -85,6 +85,7 @@ struct TasteQuizView: View {
         if current == .answering {
             Text("\(answeredCount) no \(answers.count)")
                 .font(.vSection).monospacedDigit().rollingNumber()
+                .animation(Motion.standard, value: answeredCount)
                 .accessibilityAddTraits(.isHeader)
         } else {
             Text("").accessibilityHidden(true)
@@ -307,15 +308,16 @@ private struct TasteStartScreen: View {
         ScrollView {
             VStack(alignment: .leading, spacing: Space.md) {
                 intro
-                Text("Kuram ēdienam?").font(.vSection).padding(.top, Space.sm).riseIn(2)
+                Text("Kuram ēdienam?").font(.vSection).padding(.top, Space.sm).riseIn(3)
                 StickerSegmented(options: [(TasteSlot.tonight, "Šovakar"), (TasteSlot.tomorrow, "Rīt")], selection: $slot)
-                    .riseIn(2)
-                Text("Cik jautājumu?").font(.vSection).padding(.top, Space.sm).riseIn(3)
-                countRow.riseIn(3)
+                    .riseIn(4)
+                Text("Cik jautājumu?").font(.vSection).padding(.top, Space.sm).riseIn(5)
+                countRow.riseIn(6)
                 Text("Visi mājinieki saņems paziņojumu.")
                     .font(.vCaption).foregroundStyle(Palette.label2)
                     .frame(maxWidth: .infinity)
                     .padding(.top, Space.xs)
+                    .riseIn(7)
             }
             .padding(.horizontal, Space.md)
             .padding(.bottom, Space.lg)
@@ -385,13 +387,13 @@ private struct TasteAnsweringScreen: View {
         ScrollViewReader { proxy in
             ScrollView {
                 VStack(spacing: Space.md) {
-                    capsules
+                    capsules.riseIn(0)
                     ForEach(questions.indices, id: \.self) { i in
                         TasteQuestionCard(index: i, text: questions[i].text, value: value(i)) { v in
                             choose(i, v, proxy: proxy)
                         }
                         .id(i)
-                        .riseIn(min(i, 3))
+                        .riseIn(min(i, 3) + 1)   // cards below the fold land with the 4th
                     }
                 }
                 .padding(.horizontal, Space.md)
@@ -499,7 +501,7 @@ private struct TasteQuestionCard: View {
                 .frame(maxWidth: .infinity, minHeight: 54)
                 .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(ChunkyPressStyle(shadow: 2))   // A-06: the dot sinks into its shadow
         .sensoryFeedback(.selection, trigger: on) { _, now in now }
         .accessibilityLabel(Text(Self.words[k]))
         .accessibilityAddTraits(on ? .isSelected : [])
@@ -524,14 +526,18 @@ private struct TasteWaitingScreen: View {
     var body: some View {
         ScrollView {
             VStack(spacing: Space.sm) {
-                TonightIconSticker(systemImage: "hourglass", fill: Palette.lemon, size: 96, tilt: -5)
+                TonightIconSticker(systemImage: "hourglass", fill: Palette.lemon, size: 96, tilt: -5, flips: true)
+                    .popIn(delay: 0.05)
                     .bob()
                     .padding(.top, Space.lg)
                     .padding(.bottom, Space.sm)
                 Text("Gaidām pārējos...").font(.vTitle).multilineTextAlignment(.center)
                     .accessibilityAddTraits(.isHeader)
+                    .riseIn(1)
                 Text("Atbildējuši \(answeredCount) no \(total)")
                     .font(.vSub).foregroundStyle(Palette.label2).monospacedDigit().rollingNumber()
+                    .animation(Motion.standard, value: answeredCount)
+                    .riseIn(2)
                     .accessibilityIdentifier("taste.waiting.count")
                 ViewThatFits(in: .horizontal) {
                     peopleRow
@@ -543,6 +549,7 @@ private struct TasteWaitingScreen: View {
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.horizontal, Space.lg)
+                    .riseIn(3)
             }
             .frame(maxWidth: .infinity)
             .padding(.bottom, Space.lg)
@@ -627,7 +634,8 @@ private struct TasteResultScreen: View {
             ConfettiView().id(party).ignoresSafeArea()
         }
         .safeAreaInset(edge: .bottom, spacing: 0) { actions }
-        .sensoryFeedback(.success, trigger: party)
+        // The `.success` haptic fires once per test in TasteQuizView.onRevealed (H-06: a second
+        // one here doubled it on every live reveal).
         .onAppear { party += 1 }
     }
 

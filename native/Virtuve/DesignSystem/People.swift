@@ -41,15 +41,16 @@ struct AttendanceToggle: View {
     @Binding var isEating: Bool
 
     var body: some View {
-        Button { withAnimation(Motion.standard) { isEating.toggle() } } label: {
+        Button { withAnimation(Motion.pop) { isEating.toggle() } } label: {
             VStack(spacing: 6) {
                 MemberAvatar(initial: initial, color: color, size: 44, isActive: isEating, showsRing: isEating)
                 Text(name).font(.vCaption)
                     .foregroundStyle(isEating ? Palette.ink : Palette.label3)
             }
             .frame(minWidth: 58)
+            .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(ChunkyPressStyle(shadow: 3))
         .sensoryFeedback(.selection, trigger: isEating)
         .accessibilityLabel(Text(name))
         .accessibilityValue(isEating ? Text("Ēd mājās") : Text("Neēd mājās"))

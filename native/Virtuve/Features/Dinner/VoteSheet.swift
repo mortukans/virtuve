@@ -87,6 +87,7 @@ struct VoteSheet: View {
                     .padding(.horizontal, Space.lg)
                     .padding(.top, Space.md)
                     .accessibilityAddTraits(.isHeader)
+                    .riseIn(0)
                 Text(subtitle(v))
                     .font(.vSub)
                     .foregroundStyle(Palette.label2)
@@ -94,6 +95,7 @@ struct VoteSheet: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.horizontal, Space.lg)
                     .padding(.top, 2)
+                    .riseIn(1)
                 VStack(spacing: Space.lg + 4) {
                     ForEach(Array(v.recipes.enumerated()), id: \.element.id) { i, r in
                         DinnerVoteCard(recipe: r,
@@ -103,7 +105,7 @@ struct VoteSheet: View {
                                        isLeader: v.leaderID == r.id) { choice in
                             cast(choice, on: r)
                         }
-                        .riseIn(i + 1)
+                        .riseIn(i + 2)
                     }
                 }
                 .padding(.horizontal, Space.md)
@@ -379,9 +381,9 @@ private struct DinnerVoteCard: View {
                 .offset(y: on ? 3 : 0)
                 .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(ChunkyPressStyle(shadow: 4))
         .animation(Motion.pop, value: on)
-        .sensoryFeedback(.selection, trigger: on)
+        .sensoryFeedback(.selection, trigger: on) { _, now in now }
         .accessibilityAddTraits(on ? .isSelected : [])
         .accessibilityIdentifier("vote.\(index).\(c.rawValue)")
     }
@@ -411,7 +413,8 @@ private struct DinnerVoteDecidedView: View {
     @Environment(AppModel.self) private var model
     @Environment(AppRouter.self) private var router
 
-    @State private var party = false
+    /// Bumped on each confetti burst; the fresh `.id` makes ConfettiView play again.
+    @State private var party = 0
     @State private var adding = false
     @State private var added = false
 
@@ -423,13 +426,13 @@ private struct DinnerVoteDecidedView: View {
             } else {
                 noPick
             }
-            if party {
-                ConfettiView().ignoresSafeArea()
+            if party > 0 {
+                ConfettiView().id(party).ignoresSafeArea().allowsHitTesting(false)
             }
         }
         .onAppear {
-            if session.isMatch && !party {
-                party = true
+            if session.isMatch && party == 0 {
+                party += 1
                 Haptics.success()
             }
         }
@@ -475,7 +478,7 @@ private struct DinnerVoteDecidedView: View {
                     .minimumScaleFactor(0.6)
                     .multilineTextAlignment(.center)
                     .rotationEffect(.degrees(-3))
-                    .popIn(delay: 0.2)
+                    .dinnerStampSlam(delay: 0.2)
                     .padding(.top, Space.lg)
                     .padding(.horizontal, Space.lg)
                     .accessibilityAddTraits(.isHeader)
@@ -487,7 +490,7 @@ private struct DinnerVoteDecidedView: View {
                     .padding(.top, Space.xs)
                     .riseIn(2)
                 NavigationLink(value: Route.recipe(id: r.id)) { dishCard(r, missing: missing) }
-                    .buttonStyle(.plain)
+                    .buttonStyle(ChunkyPressStyle(shadow: 4))
                     .padding(.horizontal, Space.md)
                     .padding(.top, Space.xl)
                     .dealIn(1)

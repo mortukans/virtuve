@@ -71,6 +71,7 @@ struct SkeletonRows: View {
     var rowHeight: CGFloat = 64
     var showsAvatar = true
     @State private var dim = false
+    @Environment(\.accessibilityReduceMotion) private var reduce
 
     var body: some View {
         VStack(spacing: Space.sm) {
@@ -92,7 +93,8 @@ struct SkeletonRows: View {
             }
         }
         .opacity(dim ? 0.55 : 1)
-        .onAppear { withAnimation(.easeInOut(duration: 0.8).repeatForever(autoreverses: true)) { dim = true } }
+        // Pulse is decoration: off with Reduce Motion (D-02).
+        .onAppear { if !reduce { withAnimation(.easeInOut(duration: 0.8).repeatForever(autoreverses: true)) { dim = true } } }
         .accessibilityHidden(true)
     }
 }

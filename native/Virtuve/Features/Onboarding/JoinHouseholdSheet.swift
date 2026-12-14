@@ -50,11 +50,13 @@ struct JoinHouseholdSheet: View {
                         .padding(.top, Space.xl)
                     footnote
                         .padding(.top, Space.md)
+                        .riseIn(3)
                     if asksName {
                         // Without it the new member shows up as "Es" for everyone else.
                         StickerField(placeholder: "Tavs vārds", text: $myName, label: "Kā tevi sauc?")
                             .padding(.top, Space.xl)
                             .accessibilityIdentifier("join.myName")
+                            .riseIn(4)
                     }
                 }
                 .padding(.horizontal, Space.lg)

@@ -23,6 +23,7 @@ struct ImportRecipeSheet: View {
     @State private var failed = false
     @State private var clipboardHasURL = false
     @State private var spin = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     init() {}
 
@@ -38,6 +39,7 @@ struct ImportRecipeSheet: View {
                     input
                         .riseIn(2)
                     footer
+                        .riseIn(3)
                 }
                 .padding(.horizontal, Space.md)
                 .padding(.top, Space.sm)
@@ -75,8 +77,9 @@ struct ImportRecipeSheet: View {
         Image(systemName: kindSymbol)
             .font(.system(size: 30, weight: .bold))
             .foregroundStyle(Palette.ink)
-            .rotationEffect(.degrees(spin ? 360 : 0))
-            .animation(spin ? .linear(duration: 0.9).repeatForever(autoreverses: false) : .default, value: spin)
+            // Spins while importing; stopping snaps back without a reverse spin. Off with Reduce Motion.
+            .rotationEffect(.degrees(spin && !reduceMotion ? 360 : 0))
+            .animation(spin && !reduceMotion ? Animation.linear(duration: 0.9).repeatForever(autoreverses: false) : nil, value: spin)
             .frame(width: 72, height: 72)
             .sticker(Palette.tomato, radius: 23, shadow: 4)
             .rotationEffect(.degrees(-6))

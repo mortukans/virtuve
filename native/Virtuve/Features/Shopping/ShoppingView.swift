@@ -30,6 +30,9 @@ struct ShoppingView: View {
     @State private var showQtyAlert = false
     @State private var qtyText = ""
     @State private var retrying = false
+    /// Rows born while this is true rise in; it closes ~1 s after the list first has items, so
+    /// List rows re-created on scroll-back don't replay their entrance (A-05).
+    @State private var entranceOpen = true
 
     init() {}
 
@@ -41,6 +44,31 @@ struct ShoppingView: View {
     private var boughtCount: Int { items.filter(\.isBought).count }
     private var boughtItems: [ShoppingItem] { items.filter { $0.isBought && !lingering.contains($0.id) } }
     private var progress: Double { items.isEmpty ? 0 : Double(boughtCount) / Double(items.count) }
+
+    /// Every row below the composer in ONE identity space, so a ticked item keeps its id
+    /// ("item.<id>") while it moves from its section into "Nopirkts" — the List animates a move,
+    /// not a delete + insert (S-08b-2).
+    private var rows: [ShopRow] {
+        var out: [ShopRow] = []
+        let secs = sections
+        for (g, section) in secs.enumerated() {
+            out.append(ShopRow(kind: .header(section.category), group: g))
+            for (i, item) in section.items.enumerated() {
+                out.append(ShopRow(kind: .item(item, bought: false, last: i == section.items.count - 1), group: g))
+            }
+        }
+        if boughtCount > 0 {
+            let g = secs.count
+            out.append(ShopRow(kind: .boughtHeader, group: g))
+            if boughtExpanded || storeMode {
+                for item in boughtItems {
+                    out.append(ShopRow(kind: .item(item, bought: true, last: false), group: g))
+                }
+            }
+            out.append(ShopRow(kind: .boughtActions, group: g))
+        }
+        return out
+    }
 
     private var sections: [ShopSection] {
         let visible = items.filter { !$0.isBought || lingering.contains($0.id) }
@@ -86,6 +114,12 @@ struct ShoppingView: View {
             listBody
         }
         .animation(Motion.standard, value: storeMode)
+        .task(id: items.isEmpty) {
+            guard !items.isEmpty, entranceOpen else { return }
+            try? await Task.sleep(nanoseconds: 1_000_000_000)
+            guard !Task.isCancelled else { return }
+            entranceOpen = false
+        }
         .overlay { celebrationOverlay }
         .sensoryFeedback(.success, trigger: celebration)
         .onChange(of: storeMode, initial: true) { _, on in
@@ -160,7 +194,7 @@ struct ShoppingView: View {
                 .animation(Motion.fill, value: openCount)
                 .accessibilityAddTraits(.isHeader)
                 .riseIn(1)
-            ShoppingProgressBar(progress: progress)
+            ShoppingProgressBar(progress: progress, fillIn: true)
             Text("Mājinieki redz, ka tu iepērcies").font(.vSub)
         }
         .padding(.horizontal, Space.lg)
@@ -187,13 +221,9 @@ struct ShoppingView: View {
             topRows
             if sections.isEmpty {
                 emptyRow
-            } else {
-                ForEach(sections) { section in
-                    sectionRows(section)
-                }
             }
-            if boughtCount > 0 {
-                boughtRows
+            ForEach(rows) { row in
+                shopRow(row)
             }
             Color.clear.frame(height: Space.xl).shoppingListRow()
         }
@@ -216,7 +246,7 @@ struct ShoppingView: View {
             if !items.isEmpty {
                 missionCard
                     .padding(.top, Space.xs)
-                    .riseIn(0)
+                    .shoppingEntrance(0, entranceOpen)
                     .shoppingListRow()
             } else if let shopper = model.otherShopper {
                 shopperBanner(shopper)
@@ -228,7 +258,7 @@ struct ShoppingView: View {
             }
             composer
                 .padding(.top, Space.md)
-                .riseIn(1)
+                .shoppingEntrance(1, entranceOpen)
                 .shoppingListRow()
         }
     }
@@ -244,7 +274,7 @@ struct ShoppingView: View {
                     .rollingNumber()
                     .animation(Motion.fill, value: boughtCount)
             }
-            ShoppingProgressBar(progress: progress)
+            ShoppingProgressBar(progress: progress, fillIn: entranceOpen)
             if let shopper = model.otherShopper {
                 shopperBanner(shopper).padding(.top, 2)
             }
@@ -290,21 +320,47 @@ struct ShoppingView: View {
         .padding(.bottom, 4)
     }
 
-    @ViewBuilder private func sectionRows(_ section: ShopSection) -> some View {
-        categoryHeader(section.category)
-            .shoppingSegment(first: true, last: false)
-            .shoppingListRow()
-        ForEach(Array(section.items.enumerated()), id: \.element.id) { index, item in
-            itemRow(item)
-                .shoppingSegment(first: false, last: index == section.items.count - 1)
-                .contextMenu { itemMenu(item) }
-                .swipeActions(edge: .leading, allowsFullSwipe: true) {
-                    Button { toggleClaim(item) } label: {
-                        Label(isMine(item) ? "Nepaņemšu" : "Paņemšu", systemImage: "bag")
+    /// One row of a sticker group. Rows of the same group share an entrance index, so each
+    /// group rises in as one sticker (mission 0, composer 1, groups 2…).
+    @ViewBuilder private func shopRow(_ row: ShopRow) -> some View {
+        let entrance = min(2 + row.group, 10)
+        switch row.kind {
+        case .header(let category):
+            categoryHeader(category)
+                .shoppingSegment(first: true, last: false)
+                .shoppingEntrance(entrance, entranceOpen)
+                .shoppingListRow()
+        case .item(let item, let bought, let last):
+            if bought {
+                itemRow(item)
+                    .shoppingSegment(first: false, last: false, fill: Palette.mintSoft)
+                    .shoppingEntrance(entrance, entranceOpen)
+                    .contextMenu { itemMenu(item) }
+                    .swipeActions(edge: .trailing, allowsFullSwipe: true) { deleteButton(item) }
+                    .shoppingListRow()
+            } else {
+                itemRow(item)
+                    .shoppingSegment(first: false, last: last)
+                    .shoppingEntrance(entrance, entranceOpen)
+                    .contextMenu { itemMenu(item) }
+                    .swipeActions(edge: .leading, allowsFullSwipe: true) {
+                        Button { toggleClaim(item) } label: {
+                            Label(isMine(item) ? "Nepaņemšu" : "Paņemšu", systemImage: "bag")
+                        }
+                        .tint(Palette.accent)
                     }
-                    .tint(Palette.accent)
-                }
-                .swipeActions(edge: .trailing, allowsFullSwipe: true) { deleteButton(item) }
+                    .swipeActions(edge: .trailing, allowsFullSwipe: true) { deleteButton(item) }
+                    .shoppingListRow()
+            }
+        case .boughtHeader:
+            boughtHeader(expanded: boughtExpanded || storeMode)
+                .shoppingSegment(first: true, last: false, fill: Palette.mintSoft)
+                .shoppingEntrance(entrance, entranceOpen)
+                .shoppingListRow()
+        case .boughtActions:
+            boughtActions
+                .shoppingSegment(first: false, last: true, fill: Palette.mintSoft)
+                .shoppingEntrance(entrance, entranceOpen)
                 .shoppingListRow()
         }
     }
@@ -381,25 +437,6 @@ struct ShoppingView: View {
     }
 
     // MARK: bought group
-
-    @ViewBuilder private var boughtRows: some View {
-        let expanded = boughtExpanded || storeMode
-        boughtHeader(expanded: expanded)
-            .shoppingSegment(first: true, last: false, fill: Palette.mintSoft)
-            .shoppingListRow()
-        if expanded {
-            ForEach(boughtItems) { item in
-                itemRow(item)
-                    .shoppingSegment(first: false, last: false, fill: Palette.mintSoft)
-                    .contextMenu { itemMenu(item) }
-                    .swipeActions(edge: .trailing, allowsFullSwipe: true) { deleteButton(item) }
-                    .shoppingListRow()
-            }
-        }
-        boughtActions
-            .shoppingSegment(first: false, last: true, fill: Palette.mintSoft)
-            .shoppingListRow()
-    }
 
     private func boughtHeader(expanded: Bool) -> some View {
         Button {
@@ -621,13 +658,58 @@ private struct ShopSection: Identifiable {
     var id: FoodCategory { category }
 }
 
-/// White track, lemon fill, ink outlines. Fills with `Motion.fill`.
+/// One List row below the composer. `id` is stable per item, whichever group it sits in.
+private struct ShopRow: Identifiable {
+    enum Kind {
+        case header(FoodCategory)
+        case item(ShoppingItem, bought: Bool, last: Bool)
+        case boughtHeader
+        case boughtActions
+    }
+    let kind: Kind
+    /// Sticker group index (sections in store order, then "Nopirkts").
+    let group: Int
+
+    var id: String {
+        switch kind {
+        case .header(let category): return "header.\(category.rawValue)"
+        case .item(let item, _, _): return "item.\(item.id)"
+        case .boughtHeader: return "bought.header"
+        case .boughtActions: return "bought.actions"
+        }
+    }
+}
+
+/// Entrance decided once, when the row is born: a row re-created after the entrance window
+/// (List scroll-back, store-mode switch) appears without replaying `riseIn`.
+private struct ShoppingEntrance: ViewModifier {
+    let index: Int
+    @State private var animate: Bool
+
+    init(index: Int, animate: Bool) {
+        self.index = index
+        _animate = State(initialValue: animate)
+    }
+
+    @ViewBuilder func body(content: Content) -> some View {
+        if animate { content.riseIn(index) } else { content }
+    }
+}
+
+/// White track, lemon fill, ink outlines. Fills with `Motion.fill` — from 0 on appear
+/// (`fillIn`), then from the old value to the new one.
 private struct ShoppingProgressBar: View {
     let progress: Double
+    @State private var filled: Bool
+
+    init(progress: Double, fillIn: Bool) {
+        self.progress = progress
+        _filled = State(initialValue: !fillIn)
+    }
 
     var body: some View {
         GeometryReader { geo in
-            let clamped = max(0, min(1, progress))
+            let clamped = filled ? max(0, min(1, progress)) : 0
             let width = clamped * max(0, geo.size.width - 6)
             ZStack(alignment: .leading) {
                 Capsule().fill(Palette.surface)
@@ -643,6 +725,10 @@ private struct ShoppingProgressBar: View {
         }
         .frame(height: 24)
         .animation(Motion.fill, value: progress)
+        .onAppear {
+            guard !filled else { return }
+            withAnimation(Motion.fill.delay(0.15)) { filled = true }
+        }
         .accessibilityElement()
         .accessibilityLabel(Text("Nopirkts"))
         .accessibilityValue(Text("\(Int((max(0, min(1, progress)) * 100).rounded())) %"))
@@ -726,5 +812,9 @@ fileprivate extension View {
 
     func shoppingSegment(first: Bool, last: Bool, fill: Color = Palette.surface) -> some View {
         modifier(ShoppingSegment(first: first, last: last, fill: fill))
+    }
+
+    func shoppingEntrance(_ index: Int, _ animate: Bool) -> some View {
+        modifier(ShoppingEntrance(index: index, animate: animate))
     }
 }

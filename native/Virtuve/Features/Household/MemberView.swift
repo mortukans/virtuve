@@ -127,12 +127,14 @@ struct MemberView: View {
                     .accessibilityAddTraits(.isHeader)
                 if isMe { HouseholdMePill() }
             }
+            .riseIn(0)
             HStack(spacing: Space.xs) {
                 HouseholdTag(text: member.role.title, fill: HouseholdStyle.roleFill(member.role))
                 if member.userId == nil {
                     HouseholdTag(text: "bez konta", fill: Palette.surface)
                 }
             }
+            .riseIn(0)
         }
         .frame(maxWidth: .infinity)
     }

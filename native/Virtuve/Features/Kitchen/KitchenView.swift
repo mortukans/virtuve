@@ -16,6 +16,11 @@ struct KitchenView: View {
     @Environment(AppRouter.self) private var router
 
     @State private var filter: KitchenFilter = .all
+    /// Views born while this is true get the staggered entrance; it closes ~1 s after the
+    /// inventory first shows, so lazy slots scrolled into view later don't replay it (A-05).
+    @State private var entranceOpen = true
+    /// Inventory ids already seen. A slot whose id isn't in here is a fresh add → pop + sparkle.
+    @State private var knownIDs: Set<String>?
 
     var body: some View {
         Group {
@@ -44,6 +49,7 @@ struct KitchenView: View {
             VStack(alignment: .leading, spacing: 0) {
                 header
                 filterRow
+                    .modifier(KitchenEntrance(entranceOpen ? .rise(0) : .still))
                 main
             }
             .padding(.bottom, Space.xl)
@@ -52,6 +58,33 @@ struct KitchenView: View {
         .refreshable { await model.refreshAll() }
         .animation(Motion.standard, value: filter)
         .animation(Motion.standard, value: model.kitchenItems.map(\.id))
+        .task(id: model.kitchenItems.isEmpty) {
+            guard !model.kitchenItems.isEmpty, entranceOpen else { return }
+            try? await Task.sleep(nanoseconds: 1_000_000_000)
+            guard !Task.isCancelled else { return }
+            entranceOpen = false
+        }
+        .onChange(of: model.kitchenItems.map(\.id), initial: true) { _, _ in noteInventory() }
+        .onChange(of: model.loadState) { _, _ in noteInventory() }
+    }
+
+    /// Remembers which ids exist; new ones stay "fresh" long enough for the sparkle to play.
+    private func noteInventory() {
+        let ids = Set(model.kitchenItems.map(\.id))
+        guard let known = knownIDs else {
+            if model.loadState == .loaded || !ids.isEmpty { knownIDs = ids }
+            return
+        }
+        if known.isEmpty && ids.count > 1 {
+            knownIDs = ids
+            return
+        }
+        let added = ids.subtracting(known)
+        guard !added.isEmpty else { return }
+        Task { @MainActor in
+            try? await Task.sleep(nanoseconds: 1_600_000_000)
+            knownIDs?.formUnion(added)
+        }
     }
 
     // MARK: Header + filters
@@ -109,32 +142,36 @@ struct KitchenView: View {
             KitchenRescueCard(items: model.expiringSoon,
                               onTapItem: { router.present(.foodItem(id: $0.id)) },
                               onCompose: { router.present(.composer(ComposerSeed(preferExpiring: true))) })
-                .riseIn(1)
+                .modifier(KitchenEntrance(entranceOpen ? .rise(1) : .still))
                 .padding(.top, Space.xs)
         }
         let shelves = visibleShelves
         if shelves.isEmpty {
             emptyShelf
         } else {
-            ForEach(shelves) { shelf in
-                shelfSection(shelf)
+            let starts = shelfStarts(shelves)
+            let wiggling = wigglingSlotIDs(shelves)
+            ForEach(Array(shelves.enumerated()), id: \.element.id) { i, shelf in
+                shelfSection(shelf, start: starts[i], wiggling: wiggling)
             }
         }
         if filter == .all {
             staplesRow
+                .modifier(KitchenEntrance(entranceOpen ? .rise(10) : .still))
         }
     }
 
-    private func shelfSection(_ shelf: StorageLocation) -> some View {
+    private func shelfSection(_ shelf: StorageLocation, start: Int, wiggling: [String]) -> some View {
         let list = items(in: shelf)
         return VStack(alignment: .leading, spacing: Space.sm) {
             Text(shelf.title)
                 .font(.vSection)
                 .padding(.horizontal, Space.lg)
                 .accessibilityAddTraits(.isHeader)
+                .modifier(KitchenEntrance(entranceOpen ? .rise(min(start + 3, 9)) : .still))
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12, alignment: .top), count: 3), spacing: 24) {
                 ForEach(Array(list.enumerated()), id: \.element.id) { index, item in
-                    slot(item, index: index)
+                    slot(item, index: start + index, wiggleIndex: wiggling.firstIndex(of: item.id))
                 }
             }
             .padding(.horizontal, Space.md)
@@ -143,11 +180,17 @@ struct KitchenView: View {
         .padding(.top, Space.xl)
     }
 
-    private func slot(_ item: InventoryItem, index: Int) -> some View {
-        Button {
+    /// `index` runs across all visible shelves, so the slots land 4…9 one after another.
+    private func slot(_ item: InventoryItem, index: Int, wiggleIndex: Int?) -> some View {
+        // A first load into an empty kitchen isn't "adding": only pop when one item appears.
+        let isNew = knownIDs.map { known in
+            !known.contains(item.id) && !(known.isEmpty && model.kitchenItems.count > 1)
+        } ?? false
+        let entrance: KitchenEntranceStyle = isNew ? .pop(delay: 0.3) : (entranceOpen ? .rise(min(index + 4, 9)) : .still)
+        return Button {
             router.present(.foodItem(id: item.id))
         } label: {
-            KitchenSlot(item: item, index: index)
+            KitchenSlot(item: item, wiggleIndex: wiggleIndex, stampTag: entrance != .still)
         }
         .buttonStyle(ChunkyPressStyle(shadow: 4))
         .contextMenu {
@@ -168,8 +211,12 @@ struct KitchenView: View {
             }
         }
         .accessibilityIdentifier("kitchen.item.\(item.name)")
-        .transition(.scale(scale: 0.3).combined(with: .opacity))
-        .riseIn(index < 9 ? index + 4 : 0)
+        .overlay(alignment: .topTrailing) {
+            if isNew { KitchenSparkle().offset(x: 4, y: -12) }
+        }
+        .modifier(KitchenEntrance(entrance))
+        // New slots pop in (above); eaten / deleted slots shrink to nothing (07d "Viss apēsts").
+        .transition(.asymmetric(insertion: .opacity, removal: .scale.combined(with: .opacity)))
     }
 
     private var staplesRow: some View {
@@ -262,6 +309,24 @@ struct KitchenView: View {
         }
     }
 
+    /// Running slot index where each shelf starts.
+    private func shelfStarts(_ shelves: [StorageLocation]) -> [Int] {
+        var starts: [Int] = []
+        var n = 0
+        for shelf in shelves {
+            starts.append(n)
+            n += items(in: shelf).count
+        }
+        return starts
+    }
+
+    /// At most 2 wiggles on screen (A-10). With the "Izglāb!" card showing, its first two items
+    /// wiggle and the slots stay still; otherwise the first two expiring slots wiggle.
+    private func wigglingSlotIDs(_ shelves: [StorageLocation]) -> [String] {
+        if filter == .all && !model.expiringSoon.isEmpty { return [] }
+        return Array(shelves.flatMap { items(in: $0) }.filter { $0.status.needsAttention }.prefix(2).map(\.id))
+    }
+
     private var visibleShelves: [StorageLocation] {
         switch filter {
         case .all: return StorageLocation.shelves.filter { !items(in: $0).isEmpty }
@@ -294,6 +359,7 @@ private struct KitchenFilterChip: View {
             Text(title)
                 .font(.vSub)
                 .monospacedDigit()
+                .rollingNumber()
                 .lineLimit(1)
                 .padding(.horizontal, 16)
                 .frame(minHeight: Size.chip)
@@ -312,13 +378,16 @@ private struct KitchenFilterChip: View {
 /// Inventory slot: CategoryIcon 54 · name · amount, timer tag pinned on top when expiring.
 private struct KitchenSlot: View {
     let item: InventoryItem
-    let index: Int
+    /// 0 / 1 for the (max two) slots that wiggle, nil for the rest.
+    let wiggleIndex: Int?
+    /// Timer tag stamps in only while the slot itself animates in.
+    let stampTag: Bool
 
     var body: some View {
         let status = item.status
         VStack(spacing: 6) {
             CategoryIcon(category: item.category, size: 54)
-                .modifier(KitchenDelayedWiggle(index: index, isActive: status.needsAttention))
+                .modifier(KitchenDelayedWiggle(index: wiggleIndex ?? 0, isActive: status.needsAttention && wiggleIndex != nil))
             Text(item.name)
                 .font(.vBody)
                 .lineLimit(2)
@@ -340,7 +409,7 @@ private struct KitchenSlot: View {
                 KitchenTimerTag(freshness: status)
                     .rotationEffect(.degrees(-5))
                     .offset(y: -13)
-                    .popIn(delay: 0.25)
+                    .modifier(KitchenStampIn(delay: 0.25, animate: stampTag))
             }
         }
         .accessibilityElement(children: .combine)
@@ -407,7 +476,8 @@ private struct KitchenRescueItem: View {
                 .foregroundStyle(item.category.colors.0)
                 .frame(width: 52, height: 52)
                 .sticker(Palette.surface, radius: 16, shadow: 3)
-                .modifier(KitchenDelayedWiggle(index: index + 2))
+                // Only the first two wiggle (A-10); their start times differ, so phases are offset.
+                .modifier(KitchenDelayedWiggle(index: index, isActive: index < 2))
             Text(KitchenFreshnessText.short(item.status))
                 .font(.vCaption)
                 .foregroundStyle(item.status.textColor)
@@ -435,5 +505,73 @@ private struct KitchenLoadingGrid: View {
         .padding(.horizontal, Space.md)
         .padding(.top, Space.lg)
         .accessibilityHidden(true)
+    }
+}
+
+// MARK: - Entrance helpers
+
+private enum KitchenEntranceStyle: Equatable {
+    case still
+    case rise(Int)
+    case pop(delay: Double)
+}
+
+/// Entrance decided once, when the view is born, so a lazy slot that is re-created on scroll
+/// (or re-rendered after the entrance window closed) never switches modifiers or replays.
+private struct KitchenEntrance: ViewModifier {
+    @State private var style: KitchenEntranceStyle
+
+    init(_ style: KitchenEntranceStyle) {
+        _style = State(initialValue: style)
+    }
+
+    @ViewBuilder func body(content: Content) -> some View {
+        switch style {
+        case .still: content
+        case .rise(let index): content.riseIn(index)
+        case .pop(let delay): content.popIn(delay: delay)
+        }
+    }
+}
+
+/// Timer tag "stamp": lands from 1.9× with `Motion.pop` (fade only with Reduce Motion).
+private struct KitchenStampIn: ViewModifier {
+    let delay: Double
+    @State private var animate: Bool
+    @State private var landed = false
+    @Environment(\.accessibilityReduceMotion) private var reduce
+
+    init(delay: Double, animate: Bool) {
+        self.delay = delay
+        _animate = State(initialValue: animate)
+    }
+
+    func body(content: Content) -> some View {
+        content
+            .scaleEffect(landed || !animate || reduce ? 1 : 1.9)
+            .opacity(landed || !animate ? 1 : 0)
+            .onAppear {
+                guard animate, !landed else { return }
+                withAnimation(reduce ? Motion.standard : Motion.pop.delay(delay)) { landed = true }
+            }
+    }
+}
+
+/// Sparkle on a freshly added slot (07a): pops in, then fades away.
+private struct KitchenSparkle: View {
+    @State private var faded = false
+
+    var body: some View {
+        Image(systemName: "sparkles")
+            .font(.system(size: 22, weight: .black))
+            .foregroundStyle(Palette.accent)
+            .opacity(faded ? 0 : 1)
+            .popIn(delay: 0.4)
+            .task {
+                try? await Task.sleep(nanoseconds: 1_100_000_000)
+                withAnimation(Motion.standard) { faded = true }
+            }
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
     }
 }

@@ -18,6 +18,7 @@ struct RecipeDetailView: View {
     @Environment(AppModel.self) private var model
     @Environment(AppRouter.self) private var router
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     @State private var recipe: Recipe?
     @State private var failed = false
@@ -138,6 +139,7 @@ struct RecipeDetailView: View {
                     stepsTab(r)
                 }
                 nutritionCard(r)
+                    .riseIn(6)
                 DinnerAttribution(recipe: r)
             }
             .padding(.bottom, Space.lg)
@@ -189,6 +191,7 @@ struct RecipeDetailView: View {
                 DinnerMetaPill(systemImage: "clock", text: RecipeInfo.minutes(r.timeTotalMin))
                     .accessibilityLabel(Text("\(RecipeInfo.minutes(r.timeTotalMin)) kopā, \(RecipeInfo.minutes(max(r.timeActiveMin, 1))) aktīvi"))
                 DinnerMetaPill(systemImage: "person.2", text: "\(portions) porc.")
+                    .rollingNumber()
                 if let kcal = r.kcal, kcal > 0 {
                     DinnerMetaPill(systemImage: "flame", text: "\(kcal) kcal", fill: Palette.saffronSoft)
                 }
@@ -232,17 +235,20 @@ struct RecipeDetailView: View {
             }
             if !split.missing.isEmpty {
                 GroupCaption(text: "Jāpērk · \(split.missing.count)")
+                    .riseIn(3)
                 StickerGroup { ingredientRows(split.missing, atHome: false, factor: factor) }
                     .rollingNumber()
                     .riseIn(3)
             }
             if !split.have.isEmpty {
                 GroupCaption(text: "Ir mājās · \(split.have.count)")
+                    .riseIn(4)
                 StickerGroup { ingredientRows(split.have, atHome: true, factor: factor) }
                     .rollingNumber()
                     .riseIn(4)
             }
             tagsRow(r)
+                .riseIn(5)
         }
     }
 
@@ -457,11 +463,12 @@ struct RecipeDetailView: View {
                 let new = try await model.backend.aiTransform(r.id, transform: key)
                 model.cache([new])
                 withAnimation(Motion.standard) { transforming = false }
-                withAnimation(.spring(response: 0.7, dampingFraction: 0.8)) {
+                // Reduce Motion: the card crossfades into the new version instead of flipping.
+                withAnimation(reduceMotion ? .easeOut(duration: 0.2) : Motion.deal) {
                     recipe = new
                     portions = min(max(new.servings, 1), 12)
                     addedMissing = false
-                    flip += 360
+                    if !reduceMotion { flip += 360 }
                 }
                 Haptics.success()
             } catch {
@@ -545,6 +552,7 @@ private struct DinnerTransformSheet: View {
                     .font(.vSub)
                     .foregroundStyle(Palette.label2)
                     .multilineTextAlignment(.center)
+                    .riseIn(0)
                 LazyVGrid(columns: columns, spacing: Space.md) {
                     ForEach(Array(TransformKey.allCases.enumerated()), id: \.element) { i, key in
                         tile(key).riseIn(i + 1)
@@ -614,10 +622,12 @@ struct DinnerStepPhoto: View {
     let url: URL
     var height: CGFloat = 170
     var body: some View {
-        AsyncImage(url: url) { phase in
+        // Shimmer while loading, then the photo crossfades in (never pops; fix list #18).
+        AsyncImage(url: url, transaction: Transaction(animation: .easeOut(duration: 0.3))) { phase in
             switch phase {
-            case .success(let image): image.resizable().scaledToFill()
-            default: Palette.fill
+            case .success(let image): image.resizable().scaledToFill().transition(.opacity)
+            case .failure: Palette.fill
+            default: RecipePhotoShimmer()
             }
         }
         .frame(maxWidth: .infinity)

@@ -11,6 +11,8 @@ struct WeekPlanView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var showAISheet = false
     @State private var planning = false
+    /// Day ISO → order in which an empty day fills during an AI plan run (09b dealIn stagger).
+    @State private var fillOrder: [String: Int] = [:]
 
     private var days: [Date] { TonightWeek.nextSevenDays() }
     private var plannedCount: Int { days.filter { model.planEntry(Day.iso($0))?.hasRecipe == true }.count }
@@ -49,7 +51,7 @@ struct WeekPlanView: View {
         } else {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
-                    header
+                    header.riseIn(0)
                     stateBody
                 }
                 .padding(.bottom, Space.xxl)
@@ -104,6 +106,7 @@ struct WeekPlanView: View {
             HStack(spacing: 6) {
                 Image(systemName: "star.fill").foregroundStyle(Palette.freshText)
                 Text("\(plannedCount) no 7").monospacedDigit().rollingNumber()
+                    .animation(Motion.standard, value: plannedCount)
             }
             .font(.vSub)
             .padding(.horizontal, 12).frame(height: 34)
@@ -131,6 +134,7 @@ struct WeekPlanView: View {
             // Day-row shaped placeholders (badge + two lines), never an empty page.
             SkeletonRows(count: 7, rowHeight: 72, showsAvatar: true)
                 .padding(.horizontal, Space.md)
+                .riseIn(1)
         } else {
             TonightDishSection()
                 .padding(.horizontal, Space.md)
@@ -142,13 +146,14 @@ struct WeekPlanView: View {
         }
     }
 
-    /// No per-row entrance: rows used to start invisible and stagger in (up to ~0.4 s), which read
-    /// as an empty plan while the push slid in (fix 12/26). The push itself is the motion.
+    /// Rows 1–7 rise in one by one (S-09a-1). Motion.swift caps the fade delay (fix 12/26), so the
+    /// rows are visible from the first frames of the push and only the bounce is staggered.
     private var daysGroup: some View {
         StickerGroup {
             ForEach(Array(days.enumerated()), id: \.offset) { i, d in
                 if i > 0 { DashedDivider() }
-                WeekPlanDayRow(date: d, index: i, isPlanning: planning)
+                WeekPlanDayRow(date: d, index: i, isPlanning: planning, fillOrder: fillOrder[Day.iso(d)])
+                    .riseIn(i + 1)
             }
         }
     }
@@ -169,6 +174,14 @@ struct WeekPlanView: View {
 
     private func runPlan(_ count: Int) {
         guard !planning else { return }
+        // Only the days that are empty now fill in (dealIn, one after another) — fix list #1.
+        let emptyDays = days.map { Day.iso($0) }.filter { iso in
+            guard let e = model.planEntry(iso) else { return true }
+            return !(e.hasRecipe || e.status == .eating_out || e.status == .not_cooking)
+        }
+        var order: [String: Int] = [:]
+        for (i, iso) in emptyDays.enumerated() { order[iso] = i }
+        fillOrder = order
         planning = true
         Task {
             // Let the sheet slide away first so the skeleton → title fill is visible.
@@ -208,6 +221,8 @@ private struct WeekPlanDayRow: View {
     let date: Date
     let index: Int
     let isPlanning: Bool
+    /// Set for days that were empty when the AI plan started: their title deals in (09b).
+    var fillOrder: Int? = nil
     @Environment(AppModel.self) private var model
     @Environment(AppRouter.self) private var router
     @State private var showActions = false
@@ -292,18 +307,8 @@ private struct WeekPlanDayRow: View {
             .buttonStyle(.plain)
             .accessibilityIdentifier("plan.day.\(iso)")
         } else if let e = entry, e.hasRecipe, let rid = e.recipeId {
-            Button { router.push(.recipe(id: rid)) } label: {
-                VStack(alignment: .leading, spacing: 2) {
-                    caption
-                    Text(e.recipeTitle ?? "Recepte").font(.vBody).foregroundStyle(Palette.ink)
-                        .lineLimit(2).multilineTextAlignment(.leading)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .accessibilityIdentifier("plan.day.\(iso)")
-            .transition(.scale(scale: 0.9).combined(with: .opacity))
+            planned(e.recipeTitle ?? "Recepte", rid: rid)
+                .transition(.scale(scale: 0.9).combined(with: .opacity))
         } else if entry?.status == .eating_out {
             special("figure.walk", "Ēdam ārpus mājas")
         } else if entry?.status == .not_cooking {
@@ -329,6 +334,29 @@ private struct WeekPlanDayRow: View {
                 .accessibilityIdentifier("plan.day.\(iso)")
             }
         }
+    }
+
+    /// A planned day. Days filled by the AI run deal in one after another (skeleton → title).
+    @ViewBuilder private func planned(_ title: String, rid: String) -> some View {
+        if let fillOrder {
+            plannedButton(title, rid: rid).dealIn(fillOrder)
+        } else {
+            plannedButton(title, rid: rid)
+        }
+    }
+
+    private func plannedButton(_ title: String, rid: String) -> some View {
+        Button { router.push(.recipe(id: rid)) } label: {
+            VStack(alignment: .leading, spacing: 2) {
+                caption
+                Text(title).font(.vBody).foregroundStyle(Palette.ink)
+                    .lineLimit(2).multilineTextAlignment(.leading)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("plan.day.\(iso)")
     }
 
     private var caption: some View {
@@ -468,6 +496,7 @@ private struct WeekPlanAISheet: View {
             .padding(.top, Space.xs)
             Button { dismiss() } label: { VButtonLabel(title: "Atcelt") }
                 .buttonStyle(.vSecondary)
+                .riseIn(4)
                 .accessibilityIdentifier("plan.ai.cancel")
             Spacer(minLength: 0)
         }

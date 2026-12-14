@@ -97,6 +97,9 @@ struct OnboardingDietStep: View {
                         remove(tag)
                     }
                     .popIn()
+                    // Add pops in (popIn); remove pops out the same way (00b, tag add/remove = pop).
+                    .transition(.asymmetric(insertion: .identity,
+                                            removal: .scale(scale: 0.4).combined(with: .opacity)))
                     .accessibilityIdentifier("onboarding.never.tag.\(tag)")
                 }
             }
@@ -117,7 +120,7 @@ struct OnboardingDietStep: View {
     }
 
     private func remove(_ tag: String) {
-        withAnimation(Motion.standard) { draft.never.removeAll { $0 == tag } }
+        withAnimation(Motion.pop) { draft.never.removeAll { $0 == tag } }
         Haptics.selection()
     }
 }

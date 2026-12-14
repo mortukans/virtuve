@@ -9,6 +9,8 @@ struct HouseholdView: View {
     @Environment(AppModel.self) private var model
     @Environment(AppRouter.self) private var router
     @State private var retrying = false
+    /// The second invite sticker starts wiggling later, so the two never move in sync (A-10).
+    @State private var secondWiggle = false
 
     init() {}
 
@@ -50,15 +52,17 @@ struct HouseholdView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: Space.md) {
                 header(household)
+                    .riseIn(0)
                 nameNudge
+                    .riseIn(1)
                 VStack(spacing: Space.md) {
                     ForEach(Array(household.members.enumerated()), id: \.element.id) { index, member in
-                        memberCard(member).riseIn(index + 1)
+                        memberCard(member).riseIn(index + 2)
                     }
                 }
                 .padding(.horizontal, Space.md)
                 inviteTiles
-                    .riseIn(household.members.count + 1)
+                    .riseIn(household.members.count + 2)
                 Text("Pieaugušie pievienojas ar ielūguma kodu. Bērniem konts nav vajadzīgs.")
                     .font(.vSub)
                     .foregroundStyle(Palette.label2)
@@ -66,6 +70,7 @@ struct HouseholdView: View {
                     .frame(maxWidth: .infinity)
                     .padding(.horizontal, Space.xl)
                     .padding(.top, Space.xs)
+                    .riseIn(household.members.count + 3)
             }
             .padding(.bottom, Space.xl)
         }
@@ -217,18 +222,28 @@ struct HouseholdView: View {
 
     private var inviteTiles: some View {
         HStack(spacing: Space.md) {
-            inviteTile(title: "Uzaicināt pieaugušo", systemImage: "envelope", fill: Palette.grape, id: "household.invite") {
+            inviteTile(title: "Uzaicināt pieaugušo", systemImage: "envelope", fill: Palette.grape,
+                       id: "household.invite", wiggles: true) {
                 router.present(.invite)
             }
-            inviteTile(title: "Pievienot bērnu", systemImage: "figure.child", fill: Palette.mint, id: "household.addChild") {
+            inviteTile(title: "Pievienot bērnu", systemImage: "figure.child", fill: Palette.mint,
+                       id: "household.addChild", wiggles: secondWiggle) {
                 router.present(.addChild)
             }
         }
         .padding(.horizontal, Space.md)
         .padding(.top, Space.xs)
+        // Offset phase: the wiggle loop is 2.6 s, start the second one half a cycle later.
+        .task {
+            try? await Task.sleep(nanoseconds: 1_300_000_000)
+            guard !Task.isCancelled else { return }
+            secondWiggle = true
+        }
+        .onDisappear { secondWiggle = false }
     }
 
-    private func inviteTile(title: String, systemImage: String, fill: Color, id: String, action: @escaping () -> Void) -> some View {
+    private func inviteTile(title: String, systemImage: String, fill: Color, id: String, wiggles: Bool,
+                            action: @escaping () -> Void) -> some View {
         Button(action: action) {
             VStack(alignment: .leading, spacing: Space.md) {
                 Image(systemName: systemImage)
@@ -237,7 +252,7 @@ struct HouseholdView: View {
                     .frame(width: 60, height: 60)
                     .sticker(Palette.surface, radius: 18, shadow: 3)
                     .rotationEffect(.degrees(-5))
-                    .wiggle()
+                    .wiggle(isActive: wiggles)
                 Text(title)
                     .font(.vCardTitle)
                     .foregroundStyle(Palette.ink)

@@ -268,7 +268,8 @@ struct OnboardingNameStep: View {
             do {
                 try await model.createHousehold(name: name, settings: settings, myPrefs: prefs,
                                                 myName: myName.isEmpty ? nil : myName)
-                Haptics.success()
+                // No `.success` here: Šovakar plays it together with the confetti on its first
+                // load (S-00d-1, `celebrateKey`), so onboarding done is one haptic, not two (H-06).
                 // The cover stays up until the household is loaded (AppModel.finishingOnboarding);
                 // RootView dismisses it once `needsOnboarding` flips. Just in case it didn't:
                 if model.needsOnboarding { isCreating = false }

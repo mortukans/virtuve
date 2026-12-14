@@ -10,7 +10,6 @@ struct InviteSheet: View {
     @Environment(\.dismiss) private var dismiss
     @State private var confirmRotate = false
     @State private var rotating = false
-    @State private var flips = 0
 
     init() {}
 
@@ -51,6 +50,7 @@ struct InviteSheet: View {
                 Text("Derīgs 7 dienas")
                     .font(.vSub)
                     .foregroundStyle(Palette.label3)
+                    .riseIn(3)
                 actions
                     .padding(.top, Space.sm)
                     .riseIn(4)
@@ -73,7 +73,7 @@ struct InviteSheet: View {
         } else {
             HStack(spacing: Space.xs) {
                 ForEach(Array(Array(code).enumerated()), id: \.offset) { index, letter in
-                    InviteLetterBox(letter: String(letter), flips: flips, index: index)
+                    InviteLetterBox(letter: String(letter), index: index)
                 }
             }
             .accessibilityElement(children: .ignore)
@@ -116,15 +116,15 @@ struct InviteSheet: View {
 
     private func copy() {
         UIPasteboard.general.string = code
-        Haptics.light()
+        // The press haptic comes from VButtonStyle (H-01); no second one here.
         model.toast("Kods nokopēts", systemImage: "doc.on.doc")
     }
 
     private func rotate() {
         rotating = true
         Task {
+            // The letters flip by themselves when the new code arrives (InviteLetterBox).
             if await model.rotateInvite() != nil {
-                flips += 1
                 Haptics.success()
             }
             rotating = false
@@ -132,25 +132,56 @@ struct InviteSheet: View {
     }
 }
 
-/// One letter of the invite code: white sticker box with a grape shadow. Pops in on appear,
-/// flips over the X axis when a new code arrives.
+/// One letter of the invite code: white sticker box with a grape shadow. Pops in on appear;
+/// when a new code arrives it flips over the X axis to the new letter (10b): out to 90°,
+/// swap while edge-on, back in from −90° with `Motion.pop`. Reduce Motion: crossfade (D-05).
 private struct InviteLetterBox: View {
     let letter: String
-    let flips: Int
     let index: Int
+    /// The letter on screen. nil until the first appear; then it trails `letter` through the flip.
+    @State private var shown: String?
+    @State private var angle: Double = 0
+    @Environment(\.accessibilityReduceMotion) private var reduce
 
     var body: some View {
         let shape = RoundedRectangle(cornerRadius: 14, style: .continuous)
-        Text(letter)
+        Text(shown ?? letter)
             .font(.system(size: 32, weight: .heavy, design: .rounded).monospacedDigit())
             .foregroundStyle(Palette.ink)
+            .contentTransition(.opacity)
             .frame(width: 46, height: 58)
             .background(Palette.surface, in: shape)
             .overlay(shape.strokeBorder(Palette.ink, lineWidth: Size.outline))
             .background(shape.fill(Palette.grape).offset(y: 4))
-            .rotation3DEffect(.degrees(Double(flips) * 360), axis: (x: 1, y: 0, z: 0))
-            .animation(Motion.deal.delay(Double(index) * 0.05), value: flips)
+            .rotation3DEffect(.degrees(angle), axis: (x: 1, y: 0, z: 0))
             .popIn(delay: 0.15 + Double(index) * 0.06)
+            .task(id: letter) { await flip(to: letter) }
+    }
+
+    @MainActor
+    private func flip(to new: String) async {
+        guard let old = shown, old != new else {
+            shown = new
+            // An interrupted flip could have left the box edge-on.
+            if angle != 0 { withAnimation(Motion.pop) { angle = 0 } }
+            return
+        }
+        if reduce {
+            withAnimation(.easeOut(duration: 0.2)) { shown = new }
+            return
+        }
+        try? await Task.sleep(nanoseconds: UInt64(index) * 50_000_000)
+        guard !Task.isCancelled else { return }
+        withAnimation(.easeIn(duration: 0.14)) { angle = 90 }
+        try? await Task.sleep(nanoseconds: 140_000_000)
+        guard !Task.isCancelled else { return }
+        var swap = Transaction()
+        swap.disablesAnimations = true
+        withTransaction(swap) {
+            shown = new
+            angle = -90
+        }
+        withAnimation(Motion.pop) { angle = 0 }
     }
 }
 

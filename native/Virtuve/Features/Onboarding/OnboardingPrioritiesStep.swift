@@ -1,6 +1,6 @@
 //  OnboardingPrioritiesStep.swift — 00c "Kas jums ir svarīgākais?"
 //  3-column tile grid of `PriorityKey.onboarding`; pick up to 3. A selected tile fills with
-//  its colour and gets a ✓ badge (popIn). A 4th pick shakes the tile + error haptic.
+//  its colour and gets a ✓ badge (popIn). A 4th pick shakes the tile + warning haptic.
 
 import SwiftUI
 
@@ -51,7 +51,8 @@ struct OnboardingPrioritiesStep: View {
         if let i = draft.priorities.firstIndex(of: key) {
             withAnimation(Motion.pop) { _ = draft.priorities.remove(at: i) }
         } else if draft.priorities.count >= maxPicks {
-            Haptics.error()
+            // 00c / H-04: a 4th pick is the one invalid tap that gets `.warning` (not `.error`).
+            Haptics.warning()
             withAnimation(.linear(duration: 0.45)) { shakes[key, default: 0] += 1 }
         } else {
             withAnimation(Motion.pop) { draft.priorities.append(key) }
