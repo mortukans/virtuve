@@ -58,7 +58,13 @@ final class OnboardingShots: ShotCase {
         let button = element(app, "join.submit")
         XCTAssertTrue(button.waitForExistence(timeout: 6), "missing join.submit")
         let keyboard = app.keyboards.firstMatch
-        guard keyboard.exists, button.frame.maxY > keyboard.frame.minY else { button.tap(); return }
+        // The keyboard's own frame is also only right once it is fully up.
+        let deadline = Date().addingTimeInterval(8)
+        while Date() < deadline, !(keyboard.exists && keyboard.frame.height > 150 && keyboard.frame.minY < app.frame.maxY - 200) {
+            Thread.sleep(forTimeInterval: 0.3)
+        }
+        guard keyboard.exists, keyboard.frame.height > 150 else { button.tap(); return }   // hardware keyboard
+        Thread.sleep(forTimeInterval: 0.5)
         app.coordinate(withNormalizedOffset: .zero)
             .withOffset(CGVector(dx: keyboard.frame.midX, dy: keyboard.frame.minY - 45)).tap()
     }
