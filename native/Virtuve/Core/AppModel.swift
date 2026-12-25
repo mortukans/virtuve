@@ -85,6 +85,18 @@ final class AppModel {
     /// (or during) a write holds old rows: applying it would undo the user's tap on screen.
     private var writing: [ChangeKind: Int] = [:]
     private var writeCount: [ChangeKind: Int] = [:]
+    /// Reads started / newest read shown, per slice: a slow old answer must not replace a newer one.
+    private var readCount: [ChangeKind: Int] = [:]
+    private var shownRead: [ChangeKind: Int] = [:]
+    /// The latest household switch: a slow answer about the previous one is dropped.
+    private var selection = 0
+    private var starting = false
+    /// Days the AI may have filled while the allergy check could not finish (connection lost).
+    private var recheckDays: [String] = []
+    private var shoppingTaps = Taps<ShoppingItem>()
+    private var homeTaps = Taps<[Attendance]>()
+    private var savedTaps = Taps<Bool>()
+    private var householdEdits = Taps<Household>()
     /// Read-modify-write saves of the same data run one after another.
     private var queues: [String: Task<Void, Never>] = [:]
     private var realtimeTask: Task<Void, Never>?
@@ -118,6 +130,11 @@ final class AppModel {
         return m.eatsByDefault
     }
     var eatersTonight: [Member] { members.filter(isHomeTonight) }
+    /// What no suggested dinner may contain: allergies, "neēd nekad" and diets of everyone who usually
+    /// eats here, plus whoever is home tonight (a guest child who normally doesn't count).
+    var dinnerRules: DeckFilter.Rules {
+        DeckFilter.rules(for: members.map { m in var x = m; x.eatsByDefault = m.eatsByDefault || isHomeTonight(m); return x })
+    }
 
     var kitchenItems: [InventoryItem] { inventory.filter { !$0.isStaple } }
     var staples: [InventoryItem] { inventory.filter(\.isStaple) }
@@ -151,6 +168,9 @@ final class AppModel {
     // MARK: - Lifecycle
 
     func start() async {
+        guard !starting else { return }
+        starting = true
+        defer { starting = false }
         do {
             session = try await backend.bootstrapSession()
             profile = try? await backend.getMyProfile()
@@ -177,6 +197,7 @@ final class AppModel {
 
     /// Back in front (or a new day began): refresh, or try again for a household that never loaded.
     func resume() async {
+        if phase == .offline { await start(); return }
         guard phase == .ready, !finishingOnboarding else { return }
         if household != nil { await refreshAll() } else if householdLoadFailed { await loadHouseholds() }
     }
@@ -209,16 +230,23 @@ final class AppModel {
 
     func selectHousehold(_ id: String) async {
         UserDefaults.standard.set(id, forKey: "virtuve.activeHousehold")
-        if household?.id != id {
+        selection += 1
+        let mine = selection
+        let switching = household?.id != id
+        if switching {
             clearSlices()
             loadState = .idle   // the other home's data is not "loaded" yet: skeletons, no "started a vote" notices
         }
-        household = (try? await backend.getHousehold(id)) ?? households.first { $0.id == id }
+        let loaded = try? await backend.getHousehold(id)
+        guard mine == selection else { return }   // another home was picked meanwhile
+        if switching { clearSlices() }            // rows of the old home that arrived while waiting
+        household = loaded ?? households.first { $0.id == id }
         await refreshAll()
         subscribe()
     }
 
     private func clearHousehold() {
+        selection += 1
         household = nil
         clearSlices()
         realtimeTask?.cancel()
@@ -226,7 +254,7 @@ final class AppModel {
 
     private func clearSlices() {
         inventory = []; shopping = []; shoppers = []; attendance = []; plan = []; history = []
-        savedRecipes = []; savedIDs = []; requests = []; activeVote = nil; activeTaste = nil; votedRecipeIDs = []
+        recheckDays = []; savedRecipes = []; savedIDs = []; requests = []; activeVote = nil; activeTaste = nil; votedRecipeIDs = []
     }
 
     /// Pull everything (pull-to-refresh, foreground).
@@ -246,21 +274,18 @@ final class AppModel {
         _ = await (a, b, c, d, e, f, g, h, i, j)
         if loadState != .failed { loadState = .loaded }
         guard let id = householdID else { return }
+        let read = beginRead(.members)
         do {
             let fresh = try await backend.getHousehold(id)
-            if householdID == id { household = fresh }
+            if householdID == id, accept(read) { household = fresh }
         } catch { await handleLostAccess(error, household: id) }
     }
 
     /// Reload one slice. Errors on the first load flip `loadState` to .failed (11a).
     func reload(_ kind: ChangeKind) async {
         guard let hh = householdID else { return }
-        let stamp = writeCount[kind, default: 0]
-        /// Still the same household, and nobody here wrote to this slice since the read began
-        /// (the write reloads the slice itself when it is done).
-        func current() -> Bool {
-            hh == householdID && stamp == writeCount[kind, default: 0] && writing[kind, default: 0] == 0
-        }
+        let read = beginRead(kind)
+        func current() -> Bool { hh == householdID && accept(read) }
         do {
             switch kind {
             case .inventory: let v = try await backend.getInventory(hh); if current() { inventory = v }
@@ -307,6 +332,22 @@ final class AppModel {
         }
     }
 
+    private struct Read { let kind: ChangeKind, number: Int, writes: Int }
+
+    private func beginRead(_ kind: ChangeKind) -> Read {
+        readCount[kind, default: 0] += 1
+        return Read(kind: kind, number: readCount[kind, default: 0], writes: writeCount[kind, default: 0])
+    }
+
+    /// May this answer be shown? Not when something was written here since the read began (the write
+    /// reloads the slice itself when it is done), and not when a later read has already been shown.
+    private func accept(_ r: Read) -> Bool {
+        guard r.writes == writeCount[r.kind, default: 0], writing[r.kind, default: 0] == 0,
+              r.number > shownRead[r.kind, default: 0] else { return false }
+        shownRead[r.kind] = r.number
+        return true
+    }
+
     func reloadHistory() async {
         guard let hh = householdID else { return }
         if let h = try? await backend.getHistory(hh), hh == householdID { history = h }
@@ -314,7 +355,7 @@ final class AppModel {
 
     func reloadSaved() async {
         guard let hh = householdID else { return }
-        if let s = try? await backend.getRecipes(hh, filter: "saved"), hh == householdID {
+        if let s = try? await backend.getRecipes(hh, filter: "saved"), hh == householdID, savedTaps.isEmpty {
             savedRecipes = s
             savedIDs = Set(s.map(\.id))
         }
@@ -377,19 +418,26 @@ final class AppModel {
 
     /// An optimistic change of one slice: the caller has already updated the screen. On failure
     /// `revert` puts it back (offline there is no reload to do it) and the error toast offers a retry.
+    /// `order`: taps on the same thing reach the server in the order they were made.
+    /// `settled` hears the outcome before anything is reloaded.
     @discardableResult
-    private func mutate(_ kind: ChangeKind, revert: () -> Void = {}, _ work: @escaping () async throws -> Void) async -> Bool {
+    private func mutate(_ kind: ChangeKind, order: String? = nil, revert: @escaping () -> Void = {},
+                        settled: @escaping (Bool) -> Void = { _ in }, _ work: @escaping () async throws -> Void) async -> Bool {
         beginWrite(kind)
         var ok = true
-        do { try await work() } catch {
-            ok = false
-            revert()
-            if case .server("not_found")? = error as? BackendError {
-                failToast()   // someone else already removed it: trying again can't help
-            } else {
-                failToast { Task { await self.mutate(kind, work) } }
+        func run() async {
+            do { try await work() } catch {
+                ok = false
+                revert()
+                if case .server("not_found")? = error as? BackendError {
+                    failToast()   // someone else already removed it: trying again can't help
+                } else {
+                    failToast { Task { await self.mutate(kind, order: order, work) } }
+                }
             }
+            settled(ok)
         }
+        if let order { await inOrder(order, run) } else { await run() }
         await endWrite(kind)
         return ok
     }
@@ -402,6 +450,25 @@ final class AppModel {
     private func endWrite(_ kind: ChangeKind) async {
         writing[kind, default: 1] -= 1
         await reload(kind)
+    }
+
+    /// Quick taps on the same thing (tick, untick) while the first is still being sent. Each one used
+    /// to put back what it found on screen; when all failed, the last put back an unsaved state.
+    /// Remembers what the server is known to have, and gives it back once the last tap has failed.
+    private struct Taps<Value> {
+        private var open: [String: (saved: Value, count: Int)] = [:]
+        var isEmpty: Bool { open.isEmpty }
+        mutating func begin(_ id: String, saved: Value) {
+            open[id] = (open[id]?.saved ?? saved, (open[id]?.count ?? 0) + 1)
+        }
+        /// `now` = what this tap wrote. Returns the state to show when the last tap failed.
+        mutating func end(_ id: String, ok: Bool, now: Value) -> Value? {
+            guard var o = open[id] else { return nil }
+            if ok { o.saved = now }
+            o.count -= 1
+            open[id] = o.count > 0 ? o : nil
+            return o.count == 0 && !ok ? o.saved : nil
+        }
     }
 
     /// Runs `work` after every earlier piece of work with the same key.
@@ -542,28 +609,30 @@ final class AppModel {
     /// `settings` is the full edited copy. Only what the user changed is written: the rest is read
     /// fresh, so two admins editing different settings don't undo each other.
     func updateHousehold(name: String? = nil, settings: HouseholdSettings? = nil) async {
-        guard let hh = householdID else { return }
-        let before = household
+        guard let hh = householdID, let before = household else { return }
+        householdEdits.begin(hh, saved: before)
+        beginWrite(.members)   // a slow answer from before this edit must not put the old settings back on screen
         if let settings { household?.settings = settings }
         if let name { household?.name = name }
+        let edited = household ?? before
         await inOrder("settings") {
             var failed = false
             await self.perform {
                 do {
                     var merged = settings
-                    if let mine = settings, let base = before?.settings {
-                        merged = mine.merged(base: base, theirs: try await self.backend.getHousehold(hh).settings)
+                    if let mine = settings {
+                        merged = mine.merged(base: before.settings, theirs: try await self.backend.getHousehold(hh).settings)
                     }
                     let saved = try await self.backend.updateHousehold(hh, name: name, settings: merged)
-                    if self.householdID == hh { self.household = saved }
-                    self.households = (try? await self.backend.getMyHouseholds()) ?? self.households
+                    if self.householdID == hh, self.writing[.members, default: 0] <= 1 { self.household = saved }
                 } catch { failed = true; throw error }
             }
-            if failed, let before, self.householdID == hh {
-                if settings != nil { self.household?.settings = before.settings }
-                if name != nil { self.household?.name = before.name }
+            if let saved = self.householdEdits.end(hh, ok: !failed, now: edited), self.householdID == hh {
+                self.household?.settings = saved.settings
+                self.household?.name = saved.name
             }
         }
+        await endWrite(.members)
     }
 
     func leaveHousehold() async -> Bool {
@@ -584,8 +653,19 @@ final class AppModel {
         return code
     }
 
-    func updateMember(_ id: String, _ patch: MemberPatch) async -> Bool {
-        let ok = await perform { _ = try await self.backend.updateMember(id, patch: patch) }
+    /// `prefsFrom`: the preferences the edit started from. The server only takes the whole set, so what
+    /// is stored now is read right before writing: an allergy someone else added a moment ago stays,
+    /// also when this phone has not heard of it yet.
+    func updateMember(_ id: String, _ patch: MemberPatch, prefsFrom base: MemberPrefs? = nil) async -> Bool {
+        let hh = householdID
+        let ok = await perform {
+            var patch = patch
+            if let mine = patch.prefs, let base, let hh,
+               let now = try await self.backend.getHousehold(hh).members.first(where: { $0.id == id }) {
+                patch.prefs = mine.merged(base: base, theirs: now.prefs)
+            }
+            _ = try await self.backend.updateMember(id, patch: patch)
+        }
         // Renaming myself: keep the profile in step (new households copy the profile name).
         if ok, let name = Self.cleanDisplayName(patch.displayName), let m = member(id), m.userId != nil, m.userId == userID {
             await saveProfileName(name)
@@ -616,8 +696,12 @@ final class AppModel {
             attendance.removeAll { $0.memberId == member.id }
             attendance += rows
         }
-        show([Attendance(memberId: member.id, memberName: member.displayName, date: Day.todayISO, status: home ? .home : .away)])
-        await mutate(.attendance, revert: { show(before) }) {
+        let mine = [Attendance(memberId: member.id, memberName: member.displayName, date: Day.todayISO, status: home ? .home : .away)]
+        homeTaps.begin(member.id, saved: before)
+        show(mine)
+        await mutate(.attendance, order: "home-\(member.id)", settled: { ok in
+            if let saved = self.homeTaps.end(member.id, ok: ok, now: mine) { show(saved) }
+        }) {
             try await self.backend.setAttendance(hh, date: Day.todayISO, status: home ? .home : .away, member: member.id)
         }
     }
@@ -695,13 +779,16 @@ final class AppModel {
     }
 
     func updateShopping(_ item: ShoppingItem, _ patch: ShoppingPatch) async {
-        let before = shopping.first { $0.id == item.id }
+        let before = shopping.first { $0.id == item.id } ?? item
+        shoppingTaps.begin(item.id, saved: before)
         if let i = shopping.firstIndex(where: { $0.id == item.id }) {
             if let s = patch.status { shopping[i].status = s }
             if let c = patch.claim { shopping[i].status = c ? .claimed : .todo; shopping[i].claimedBy = c ? userID : nil }
         }
-        await mutate(.shopping, revert: {
-            if let before, let i = self.shopping.firstIndex(where: { $0.id == item.id }) { self.shopping[i] = before }
+        let mine = shopping.first { $0.id == item.id } ?? before
+        await mutate(.shopping, order: "item-\(item.id)", settled: { ok in
+            if let saved = self.shoppingTaps.end(item.id, ok: ok, now: mine),
+               let i = self.shopping.firstIndex(where: { $0.id == item.id }) { self.shopping[i] = saved }
         }) { _ = try await self.backend.updateShoppingItem(item.id, patch) }
     }
 
@@ -844,9 +931,13 @@ final class AppModel {
 
     func toggleSaved(_ recipe: Recipe) async {
         let on = !isSaved(recipe.id)
-        if on { savedIDs.insert(recipe.id) } else { savedIDs.remove(recipe.id) }
-        let ok = await perform { try await self.backend.saveRecipe(recipe.id, saved: on); await self.reloadSaved() }
-        if !ok { if on { savedIDs.remove(recipe.id) } else { savedIDs.insert(recipe.id) } }
+        func show(_ on: Bool) { if on { savedIDs.insert(recipe.id) } else { savedIDs.remove(recipe.id) } }
+        savedTaps.begin(recipe.id, saved: !on)
+        show(on)
+        await inOrder("save-\(recipe.id)") {
+            let ok = await self.perform { try await self.backend.saveRecipe(recipe.id, saved: on); await self.reloadSaved() }
+            if let saved = self.savedTaps.end(recipe.id, ok: ok, now: on) { show(saved) }
+        }
         await reloadSaved()
     }
 
@@ -904,15 +995,28 @@ final class AppModel {
     func planWeek(days: Int) async -> Int? {
         guard let hh = householdID else { return nil }
         await reload(.plan)
+        if !recheckDays.isEmpty {
+            do { _ = try await dropBlockedDishes(on: recheckDays, household: hh); recheckDays = [] } catch {
+                failToast("Neizdevās saplānot. Pamēģini vēlreiz.") { Task { _ = await self.planWeek(days: days) } }
+                return nil
+            }
+        }
         let window = (0..<7).map { Day.isoPlus($0) }
         func isChosen(_ e: PlanEntry?) -> Bool { e.map { $0.hasRecipe || $0.status == .eating_out || $0.status == .not_cooking } ?? false }
         let before = Dictionary(uniqueKeysWithValues: window.map { ($0, planEntry($0)) })
         let targets = Array(window.filter { !isChosen(before[$0] ?? nil) }.prefix(days))
         guard !targets.isEmpty else { return 0 }
+        recheckDays = targets
         do {
-            _ = try await backend.aiPlanWeek(hh, dates: targets)
-            await reload(.plan)
-            await dropBlockedDishes(on: targets, household: hh)
+            // Days emptied by the allergy check get another try.
+            for attempt in 0..<3 {
+                let empty = targets.filter { planEntry($0)?.hasRecipe != true }
+                guard !empty.isEmpty else { break }
+                do { _ = try await backend.aiPlanWeek(hh, dates: empty) } catch { if attempt == 0 { throw error } else { break } }
+                await reload(.plan)
+                guard try await dropBlockedDishes(on: empty, household: hh) else { break }
+            }
+            recheckDays = []
             for iso in window {
                 guard let old = before[iso] ?? nil, isChosen(old) else { continue }
                 let now = planEntry(iso)
@@ -928,16 +1032,28 @@ final class AppModel {
         }
     }
 
-    /// The server compares allergies by exact word form ("olas" misses "ola", "olu dzeltenumi"), so
-    /// check the AI's picks here too and empty a day whose dish someone at home must not eat.
-    private func dropBlockedDishes(on days: [String], household hh: String) async {
-        var rules = DeckFilter.rules(for: members)
-        rules.veg = false   // diets stay the server's job
-        guard !rules.blocks.isEmpty else { return }
+    /// The server compares allergies by exact word form ("olas" misses "ola", "piens" misses cheese), so
+    /// check the AI's picks here too and empty a day whose dish someone at home must not eat, or whose
+    /// ingredients can't be read. Throws when a day could not be emptied. True = something was dropped.
+    private func dropBlockedDishes(on days: [String], household hh: String) async throws -> Bool {
+        var rules = dinnerRules
+        rules.veg = false   // leaving out meat stays the server's job
+        guard !rules.isEmpty else { return false }
+        let check = DeckFilter.Checker(rules)
+        var dropped = false
         for iso in days {
-            guard let id = planEntry(iso)?.recipeId, let r = try? await recipe(id), !DeckFilter.allows(r, rules) else { continue }
-            _ = try? await backend.setPlanEntry(hh, date: iso, patch: .clear)
+            guard let id = planEntry(iso)?.recipeId else { continue }
+            if let r = try? await recipe(id), check.allows(r) { continue }
+            for attempt in 0..<3 {
+                do { _ = try await backend.setPlanEntry(hh, date: iso, patch: .clear); break } catch {
+                    if attempt == 2 { throw error }
+                    try? await Task.sleep(nanoseconds: 700_000_000)
+                }
+            }
+            dropped = true
         }
+        if dropped { await reload(.plan) }
+        return dropped
     }
 
     func addWish(_ text: String) async {
@@ -965,11 +1081,40 @@ final class AppModel {
     func generateIdeas(_ query: MealQuery) async throws -> [Recipe] {
         guard let hh = householdID else { throw BackendError.noHousehold }
         // Same second look at allergies / "neēd nekad" as in `dropBlockedDishes`.
-        var rules = DeckFilter.rules(for: members.filter { query.eaters.contains($0.id) }, everyone: true)
+        let eaters = members.filter { query.eaters.contains($0.id) }
+        var rules = eaters.isEmpty ? dinnerRules : DeckFilter.rules(for: eaters, everyone: true)
         rules.veg = false
-        let r = try await backend.aiRecipes(hh, query: query).filter { DeckFilter.allows($0, rules) }
-        cache(r)
-        return r
+        let check = DeckFilter.Checker(rules)
+        let began = Date()
+        var out: [Recipe] = []
+        // Some of the three may be blocked: ask again for the rest, but not until the screen gives up.
+        for attempt in 0..<3 where out.count < 3 && (attempt == 0 || !rules.isEmpty && Date().timeIntervalSince(began) < 20) {
+            do {
+                for r in try await backend.aiRecipes(hh, query: query) where check.allows(r) && !out.contains(where: { $0.id == r.id }) { out.append(r) }
+            } catch { if out.isEmpty { throw error } }
+        }
+        cache(out)
+        return Array(out.prefix(3))
+    }
+
+    /// The server's allergy check is weaker than ours: a taste-test dinner someone here must not eat
+    /// is not shown and not planned.
+    func isBlocked(_ t: TasteTest) -> Bool {
+        guard t.isRevealed, t.resultRecipeId != nil else { return false }
+        var rules = dinnerRules
+        rules.veg = false
+        guard !rules.isEmpty else { return false }
+        guard let r = t.resultRecipe, r.isComplete || !r.ingredients.isEmpty else { return true }   // can't check = not safe
+        return !DeckFilter.allows(r, rules)
+    }
+
+    /// Asks for the taste-test dinner until it is one everybody may eat (each call picks again).
+    func tasteResult(_ id: String) async throws -> TasteTest {
+        for _ in 0..<5 {
+            let t = try await backend.aiTasteResult(id)
+            if !isBlocked(t) { return t }
+        }
+        throw BackendError.server("no_safe_dinner")
     }
 
     func startVote(_ recipes: [Recipe]) async throws -> VoteSession {

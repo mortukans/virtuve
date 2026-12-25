@@ -345,8 +345,6 @@ struct MemberView: View {
         updated.displayName = newName.isEmpty ? before.displayName : newName
         draft = updated
         guard updated != before else { return true }
-        // Someone else may have edited the same person meanwhile: keep their tags too.
-        updated.prefs = updated.prefs.merged(base: before.prefs, theirs: live?.prefs ?? before.prefs)
         var patch = MemberPatch()
         if updated.displayName != before.displayName { patch.displayName = updated.displayName }
         if updated.portion != before.portion { patch.portion = updated.portion }
@@ -354,9 +352,11 @@ struct MemberView: View {
         if updated.prefs != before.prefs { patch.prefs = updated.prefs }
         if updated.role != before.role { patch.role = updated.role }
         saving = true
-        let ok = await model.updateMember(memberID, patch)
+        // Someone else may have edited the same person meanwhile: updateMember keeps their tags too.
+        let ok = await model.updateMember(memberID, patch, prefsFrom: before.prefs)
         saving = false
         if ok {
+            updated.prefs = live?.prefs ?? updated.prefs
             original = updated
             draft = updated
             Haptics.success()

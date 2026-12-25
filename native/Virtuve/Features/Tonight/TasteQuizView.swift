@@ -38,7 +38,7 @@ struct TasteQuizView: View {
         case .loaded: break
         }
         guard let t = test else { return .start }
-        if t.isRevealed { return .result }
+        if t.isRevealed, !model.isBlocked(t) { return .result }   // blocked = still choosing
         if editing || !t.answered(by: model.userID) { return .answering }
         return .waiting
     }
@@ -141,7 +141,7 @@ struct TasteQuizView: View {
                 test = t
                 prepareAnswers(t)
                 loadState = .loaded
-                if t.isRevealed { await onRevealed(t, live: false) }
+                if t.isRevealed, !model.isBlocked(t) { await onRevealed(t, live: false) }
             } catch BackendError.server(let code) where code == "not_found" {
                 test = nil
                 loadState = .loaded
@@ -182,7 +182,7 @@ struct TasteQuizView: View {
         guard let id = test?.id, !editing else { return }
         guard let t = try? await model.backend.getTasteTest(id) else { return }
         test = t
-        if t.isRevealed {
+        if t.isRevealed, !model.isBlocked(t) {
             await onRevealed(t)
         } else if t.createdBy == model.userID, t.answered(by: model.userID), everyoneAnswered(t), !revealing {
             // Whoever answers last asks the AI. The starter's phone, waiting here, used to ask at the
@@ -241,7 +241,7 @@ struct TasteQuizView: View {
             }
             Haptics.selection()
             await model.reload(.taste)
-            if updated.isRevealed { await onRevealed(updated) } else if everyoneAnswered(updated) { await reveal() }
+            if updated.isRevealed, !model.isBlocked(updated) { await onRevealed(updated) } else if everyoneAnswered(updated) { await reveal() }
         } catch {
             model.failToast("Neizdevās iesniegt atbildes.") { Task { await submit() } }
         }
@@ -253,13 +253,13 @@ struct TasteQuizView: View {
         revealing = true
         do {
             // Someone else may have asked already: show that dinner, don't pick another one.
-            if let now = try? await model.backend.getTasteTest(t.id), now.isRevealed {
+            if let now = try? await model.backend.getTasteTest(t.id), now.isRevealed, !model.isBlocked(now) {
                 withAnimation(Motion.deal) { test = now }
                 await onRevealed(now)
                 revealing = false
                 return
             }
-            let result = try await model.backend.aiTasteResult(t.id)
+            let result = try await model.tasteResult(t.id)
             withAnimation(Motion.deal) { test = result }
             await onRevealed(result)
         } catch {

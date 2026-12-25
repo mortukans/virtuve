@@ -39,6 +39,12 @@ actor DemoBackend: Backend {
     private var offline = false
     func setOffline(_ on: Bool) { offline = on }
     private func online() throws { if offline { throw BackendError.offline } }
+    /// Unit tests: seconds the next reads take. The answer is made first and then travels slowly.
+    private var lags: [Double] = []
+    func setReadLags(_ s: [Double]) { lags = s }
+    private func travel() async { if !lags.isEmpty { try? await Task.sleep(nanoseconds: UInt64(lags.removeFirst() * 1_000_000_000)) } }
+    private var tasteAsked = 0
+    func addHousehold(_ h: Household) { households.append(h) }
 
     init(scenario: DemoScenario = .default, delay: Double = 1.2) {
         self.scenario = scenario
@@ -230,9 +236,11 @@ actor DemoBackend: Backend {
     func getHousehold(_ id: String) async throws -> Household {
         try online()
         guard let h = households.first(where: { $0.id == id }) else { throw BackendError.server("not_member") }
+        await travel()
         return h
     }
     func updateHousehold(_ id: String, name: String?, settings: HouseholdSettings?) async throws -> Household {
+        try online()
         guard let i = households.firstIndex(where: { $0.id == id }) else { throw BackendError.server("not_found") }
         if let name { households[i].name = name }
         if let settings { households[i].settings = settings }
@@ -271,7 +279,9 @@ actor DemoBackend: Backend {
 
     func getInventory(_ household: String) async throws -> [InventoryItem] {
         try online()
-        return inventory.sorted { FreshnessCalc.rank($0.status) < FreshnessCalc.rank($1.status) }
+        let rows = inventory.sorted { FreshnessCalc.rank($0.status) < FreshnessCalc.rank($1.status) }
+        await travel()
+        return rows
     }
     func addInventoryItems(_ household: String, _ items: [InventoryDraft]) async throws -> [InventoryItem] {
         let new = items.map { d in
@@ -322,7 +332,7 @@ actor DemoBackend: Backend {
     }
     func getLibrary() async throws -> [Recipe] { library.map { var r = $0; r.steps = []; r.ingredients = []; return r } }
     func getGameDeck() async throws -> [Recipe] { library.map { var r = $0; r.steps = []; return r } }
-    func saveRecipe(_ id: String, saved on: Bool) async throws { if on { saved.insert(id) } else { saved.remove(id) } }
+    func saveRecipe(_ id: String, saved on: Bool) async throws { try online(); if on { saved.insert(id) } else { saved.remove(id) } }
     func rateMeal(_ recipeID: String, rating: MealRating, feedback: [String], notes: String?, household: String?) async throws {
         history.insert(MealHistoryEntry(id: nextID("hist"), recipeId: recipeID, recipeTitle: recipe(recipeID)?.title ?? "",
                                         cookedOn: Day.todayISO, rating: rating, feedback: feedback), at: 0)
@@ -390,7 +400,9 @@ actor DemoBackend: Backend {
     func aiTasteResult(_ test: String) async throws -> TasteTest {
         await pause()
         guard var t = taste, t.id == test else { throw BackendError.server("not_found") }
-        let r = library.count > 20 ? annotated(library[20]) : nil
+        // Asked again, it picks another dish, like the real one.
+        let r = library.count > 20 ? annotated(library[(20 + 7 * tasteAsked) % library.count]) : nil
+        tasteAsked += 1
         t.status = "revealed"; t.resultRecipe = r; t.resultRecipeId = r?.id
         t.resultReason = "Visi gribēja kaut ko siltu un sātīgu, bet ne pārāk ilgi pie plīts. Šis ēdiens ir gatavs pusstundā, un lielākā daļa sastāvdaļu jau ir virtuvē."
         if let r, t.slot == .tonight { setTonight(r) }
@@ -401,6 +413,7 @@ actor DemoBackend: Backend {
     // MARK: attendance / trips / requests
 
     func setAttendance(_ household: String, date: String, status: AttendanceStatus, member: String?) async throws {
+        try online()
         let id = member ?? hh?.members.first { $0.userId == Self.me }?.id ?? ""
         attendance[id] = status; emit(.attendance)
     }

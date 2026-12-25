@@ -39,12 +39,15 @@ final class TonightGameStore {
 
     var current: Recipe? { index < deck.count ? deck[index] : nil }
     var next: Recipe? { index + 1 < deck.count ? deck[index + 1] : nil }
-    var picks: [Recipe] { likes.compactMap { all[$0] } }
+    /// Liked before an allergy was entered? Not offered any more either.
+    var picks: [Recipe] { likes.compactMap { all[$0] }.filter { !blocked.contains($0.id) } }
+    var pickCount: Int { all.isEmpty ? likes.count : picks.count }
+    private var blocked: Set<String> = []
     var showsHint: Bool { swipes < 3 }
 
     func load(_ model: AppModel, force: Bool = false) async {
         if !force, state == .loaded, loadedFor == model.householdID {
-            if dealtWith != DeckFilter.rules(for: model.members) { reshuffle(model) }
+            if dealtWith != model.dinnerRules { reshuffle(model) }
             return
         }
         if state != .loaded { state = .loading }
@@ -63,12 +66,14 @@ final class TonightGameStore {
 
     /// Filtered + shuffled deck from `all` (no network).
     func reshuffle(_ model: AppModel) {
-        let rules = DeckFilter.rules(for: model.members)
+        let rules = model.dinnerRules
         dealtWith = rules
+        let check = DeckFilter.Checker(rules)
+        blocked = Set(all.values.filter { !check.allows($0) }.map(\.id))
         let never = model.neverAgainIDs
         let liked = Set(likes)
         deck = all.values
-            .filter { DeckFilter.allows($0, rules) && !never.contains($0.id) && !liked.contains($0.id) }
+            .filter { !blocked.contains($0.id) && !never.contains($0.id) && !liked.contains($0.id) }
             .shuffled()
         index = 0
     }
@@ -91,7 +96,7 @@ final class TonightGameStore {
 
     /// Account deleted: forget everything this phone kept.
     func reset() {
-        likes = []; swipes = 0; all = [:]; deck = []; index = 0; state = .idle; loadedFor = nil; dealtWith = nil
+        likes = []; swipes = 0; all = [:]; blocked = []; deck = []; index = 0; state = .idle; loadedFor = nil; dealtWith = nil
         for key in [Self.likesKey, Self.swipesKey] { UserDefaults.standard.removeObject(forKey: key) }
     }
 
@@ -342,7 +347,7 @@ struct GameView: View {
         Button { router.push(.gamePicks) } label: {
             HStack(spacing: 8) {
                 Image(systemName: "heart.fill").foregroundStyle(Palette.tomato)
-                Text("Manas izvēles · \(likesShown ?? store.likes.count)").monospacedDigit().rollingNumber()
+                Text("Manas izvēles · \(likesShown ?? store.pickCount)").monospacedDigit().rollingNumber()
             }
             .font(.vBody)
             .foregroundStyle(Palette.ink)
@@ -355,8 +360,8 @@ struct GameView: View {
         .buttonStyle(ChunkyPressStyle(shadow: 3))
         // The like lands inside fly()'s no-animation transaction; roll the counter in its own
         // animation afterwards (A-08).
-        .onAppear { likesShown = store.likes.count }
-        .onChange(of: store.likes.count) { _, n in withAnimation(Motion.standard) { likesShown = n } }
+        .onAppear { likesShown = store.pickCount }
+        .onChange(of: store.pickCount) { _, n in withAnimation(Motion.standard) { likesShown = n } }
         .accessibilityIdentifier("game.picks")
     }
 

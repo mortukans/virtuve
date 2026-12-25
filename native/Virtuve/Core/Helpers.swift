@@ -259,67 +259,63 @@ enum DeckFilter {
     private static let meatTerms = ["gaļ", "vist", "cāl", "cūk", "liellop", "jēr", "speķ", "bekon", "šķiņķ", "desa",
                                     "kotlet", "frikadel", "malt", "zivs", "zivj", "lasi", "lasis", "tunz", "garnel", "vēž", "siļķ"]
 
-    struct Rules: Hashable { var blocks: [String]; var veg: Bool }
+    /// `allergies` and `never` are the typed tags; `families` are `FoodWords` groups from the diet chips.
+    struct Rules: Hashable {
+        var allergies: [String] = [], never: [String] = [], families: [String] = []
+        var veg = false
+        var isEmpty: Bool { allergies.isEmpty && never.isEmpty && families.isEmpty && !veg }
+    }
+
+    /// What each diet chip rules out. Vegetarians and vegans also get the meat check in `allows`.
+    private static let dietFamilies: [String: [String]] = [
+        "gluten_free": ["gluten"], "no_dairy": ["dairy"], "no_pork": ["pork"],
+        "vegan": ["dairy", "egg"], "pescatarian": ["meat"],
+    ]
 
     /// Allergies + never of the default eaters are hard blocks; any vegetarian/vegan drops meat.
     /// `everyone`: the caller already picked who eats, so nobody is left out.
     static func rules(for members: [Member], everyone: Bool = false) -> Rules {
         let eaters = everyone ? members : members.filter(\.eatsByDefault)
         let base = eaters.isEmpty ? members : eaters
-        var blocks = Set<String>()
-        for m in base { for t in m.prefs.allergies + m.prefs.never { let n = t.lowercased().trimmed; if !n.isEmpty { blocks.insert(n) } } }
-        let veg = base.contains { $0.prefs.diet.contains("vegetarian") || $0.prefs.diet.contains("vegan") }
-        return Rules(blocks: blocks.sorted(), veg: veg)
+        func tags(_ key: KeyPath<MemberPrefs, [String]>) -> [String] {
+            Set(base.flatMap { $0.prefs[keyPath: key] }.map { $0.lowercased().trimmed }).filter { !$0.isEmpty }.sorted()
+        }
+        let diets = tags(\.diet)
+        return Rules(allergies: tags(\.allergies), never: tags(\.never),
+                     families: Set(diets.flatMap { dietFamilies[$0] ?? [] }).sorted(),
+                     veg: diets.contains("vegetarian") || diets.contains("vegan"))
     }
 
-    /// Latvian case endings, diacritics folded, longest first.
-    private static let endings = ["iem", "am", "em", "im", "um", "as", "es", "is", "us", "os", "ju", "a", "e", "i", "u", "s", "o"]
+    /// Does `text` name the food `term`, in any word form or as something made of it?
+    static func mentions(_ text: String, _ term: String, never: Bool = false) -> Bool {
+        FoodWords.contains(FoodWords.Text([text]), FoodWords.rules(term, never: never))
+    }
 
-    /// Folded text plus its words, so a deck of 400 recipes is folded once, not once per allergy.
-    private struct Text {
-        let folded: String, words: [String]
-        init(_ s: String) {
-            folded = s.folded.trimmed
-            words = folded.split(whereSeparator: { !$0.isLetter }).map(String.init)
+    static func allows(_ r: Recipe, _ rules: Rules) -> Bool { Checker(rules).allows(r) }
+
+    /// The rules, prepared once for a whole deck.
+    struct Checker {
+        let rules: Rules
+        private let blocks: [FoodWords.Rule]
+
+        init(_ rules: Rules) {
+            self.rules = rules
+            blocks = rules.allergies.flatMap { FoodWords.rules($0) } + rules.never.flatMap { FoodWords.rules($0, never: true) }
+                + rules.families.compactMap { FoodWords.byKey[$0].map { .group($0) } }
+        }
+
+        func allows(_ r: Recipe) -> Bool {
+            if !blocks.isEmpty, FoodWords.contains(FoodWords.Text([r.title] + r.ingredients.map(\.name)), blocks) { return false }
+            return !rules.veg || DeckFilter.meatless(r)
         }
     }
 
-    /// Does `text` name the food `term` in ANY word form? People type "olas" or "rieksti"; recipes
-    /// say "ola", "olu dzeltenumi", "zemesriekstu sviests" — a plain `contains` let those through.
-    static func mentions(_ text: String, _ term: String) -> Bool { mentions(Text(text), Text(term)) }
-
-    private static func mentions(_ text: Text, _ term: Text) -> Bool {
-        guard !term.words.isEmpty else { return false }
-        if text.folded.contains(term.folded) { return true }
-        return term.words.allSatisfy { t in
-            let ending = endings.first { t.hasSuffix($0) && t.count - $0.count >= 2 } ?? ""
-            let stem = String(t.dropLast(ending.count))
-            return text.words.contains { w in
-                // Nutmeg ("muskatrieksts") is not a nut.
-                if w.hasPrefix("muskat") && !t.hasPrefix("muskat") { return false }
-                if w.hasPrefix(stem) {
-                    let rest = String(w.dropFirst(stem.count))
-                    if rest.isEmpty || endings.contains(rest) { return true }
-                }
-                return stem.count >= 5 && w.contains(stem)
-            }
-        }
-    }
-
-    static func allows(_ r: Recipe, _ rules: Rules) -> Bool {
+    private static func meatless(_ r: Recipe) -> Bool {
+        if let c = RecipeInfo.category(r), meatCats.contains(c) { return false }
         let ings = r.ingredients.map { $0.name.lowercased().trimmed }
         let title = r.title.lowercased()
-        if !rules.blocks.isEmpty {
-            let texts = (ings + [title]).map { Text($0) }
-            let blocks = rules.blocks.map { Text($0) }
-            if blocks.contains(where: { b in texts.contains { mentions($0, b) } }) { return false }
-        }
-        if rules.veg {
-            if let c = RecipeInfo.category(r), meatCats.contains(c) { return false }
-            let hit = meatTerms.contains { t in ings.contains { $0.contains(t) } || title.contains(t) }
-            if hit && !RecipeInfo.visibleTags(r).contains("vegetarian") { return false }
-        }
-        return true
+        let hit = meatTerms.contains { t in ings.contains { $0.contains(t) } || title.contains(t) }
+        return !hit || RecipeInfo.visibleTags(r).contains("vegetarian")
     }
 }
 
