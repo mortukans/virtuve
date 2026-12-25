@@ -83,7 +83,8 @@ final class JourneyTests: ShotCase {
         XCUIDevice.shared.press(.home)
         Thread.sleep(forTimeInterval: 4)
         app.activate()
-        XCTAssertTrue(element(app, "cook.timer.pause").waitForExistence(timeout: 8))
+        // The card's own identifier covers its buttons, so the running state is read from "Pauze".
+        XCTAssertTrue(app.buttons["Pauze"].firstMatch.waitForExistence(timeout: 8))
         XCTAssertTrue(element(app, "cook.timer.other.\(first)").exists)
         shot(app, "J5-Divi-taimeri")
     }
