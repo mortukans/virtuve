@@ -52,6 +52,17 @@ final class OnboardingShots: ShotCase {
         shot(app, "00f-pirmais-sovakars", wait: 0.7)
     }
 
+    /// iOS 27.3 keeps reporting the bottom button where it was BEFORE the keyboard came up, so a plain
+    /// tap lands on the keyboard. The button is drawn right above the keyboard: tap it there.
+    private func tapSubmit(_ app: XCUIApplication) {
+        let button = element(app, "join.submit")
+        XCTAssertTrue(button.waitForExistence(timeout: 6), "missing join.submit")
+        let keyboard = app.keyboards.firstMatch
+        guard keyboard.exists, button.frame.maxY > keyboard.frame.minY else { button.tap(); return }
+        app.coordinate(withNormalizedOffset: .zero)
+            .withOffset(CGVector(dx: keyboard.frame.midX, dy: keyboard.frame.minY - 45)).tap()
+    }
+
     func testJoinSheet() {
         let app = launch("nohouse", open: "virtuve://sheet/join")
 
@@ -63,7 +74,7 @@ final class OnboardingShots: ShotCase {
         // wrong code → shake + "Nederīgs ielūguma kods."
         boxes.tap()
         app.typeText("ABC123")
-        tap(app, "join.submit")
+        tapSubmit(app)
         XCTAssertTrue(app.staticTexts["Nederīgs ielūguma kods."].waitForExistence(timeout: 8), "error did not appear")
         shot(app, "00e-Pievienoties-kluda", wait: 0.9)
 
