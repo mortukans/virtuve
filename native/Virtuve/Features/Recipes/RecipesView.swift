@@ -418,13 +418,14 @@ struct RecipesView: View {
 private struct RecipesDiceButton: View {
     let turns: Double
     let action: () -> Void
+    @Environment(\.accessibilityReduceMotion) private var reduce
 
     var body: some View {
         Button(action: action) {
             Image(systemName: "dice")
                 .font(.system(size: 20, weight: .bold, design: .rounded))
                 .foregroundStyle(Palette.ink)
-                .rotationEffect(.degrees(turns * 360))
+                .rotationEffect(.degrees(reduce ? 0 : turns * 360))
                 .frame(width: 50, height: 50)
                 .background(Palette.grape, in: Circle())
                 .overlay(Circle().strokeBorder(Palette.ink, lineWidth: Size.outline))

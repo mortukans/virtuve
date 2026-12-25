@@ -169,6 +169,13 @@ extension View {
     func dealIn(_ index: Int = 0, id: AnyHashable? = nil) -> some View { modifier(DealIn(index: index, id: id)) }
 }
 
+extension AnyTransition {
+    /// Slides in from an edge while fading; Reduce Motion: fades only (D-01).
+    @MainActor static func slideIn(from edge: Edge) -> AnyTransition {
+        UIAccessibility.isReduceMotionEnabled ? .opacity : .move(edge: edge).combined(with: .opacity)
+    }
+}
+
 // MARK: - Ambient loops (use sparingly: max 2 looping things on screen)
 //
 // A-11: a loop only runs while its view is on screen (between onAppear / onDisappear: tab

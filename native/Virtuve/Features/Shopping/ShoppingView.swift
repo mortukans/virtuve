@@ -106,7 +106,7 @@ struct ShoppingView: View {
         VStack(spacing: 0) {
             if storeMode {
                 storeHeader
-                    .transition(.move(edge: .top).combined(with: .opacity))
+                    .transition(.slideIn(from: .top))
             } else {
                 normalHeader
                     .transition(.opacity)
@@ -122,9 +122,10 @@ struct ShoppingView: View {
         }
         .overlay { celebrationOverlay }
         .sensoryFeedback(.success, trigger: celebration)
-        .onChange(of: storeMode, initial: true) { _, on in
-            UIApplication.shared.isIdleTimerDisabled = on
-        }
+        // Awake only while the list is on screen: store mode left on kept the phone awake everywhere.
+        .onChange(of: storeMode) { _, on in UIApplication.shared.isIdleTimerDisabled = on }
+        .onAppear { UIApplication.shared.isIdleTimerDisabled = storeMode }
+        .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
         .alert("Labot daudzumu", isPresented: $showQtyAlert) {
             TextField("piem., 2 l", text: $qtyText)
             Button("Saglabāt") { saveQuantity() }
