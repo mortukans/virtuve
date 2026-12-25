@@ -21,7 +21,8 @@ concurrency:
 
 jobs:
   build:
-    runs-on: macos-15
+    # Intel: the arm64 Macs are often out of capacity (queued for 30+ min on 2026-12-25); same Xcode 26.
+    runs-on: macos-15-intel
     timeout-minutes: 60
     defaults:
       run:
