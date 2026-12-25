@@ -10,6 +10,8 @@ enum LocalNotifications {
     private static let reminderID = "virtuve.game.reminder"
     private static let reminderFlag = "virtuve.reminder.enabled"
     private static let timerID = "virtuve.cook.timer"
+    /// One notification per step timer (ids are `timerID.<step>`); more steps than this don't exist.
+    private static let maxTimers = 60
 
     static var reminderEnabled: Bool { UserDefaults.standard.bool(forKey: reminderFlag) }
 
@@ -48,18 +50,20 @@ enum LocalNotifications {
         return true
     }
 
-    /// Cook-mode timer end, fires even when backgrounded.
-    static func scheduleTimer(seconds: Int, stepText: String) {
+    /// Cook-mode timer end of one step, fires even when backgrounded. Each step has its own: with a
+    /// single slot only the first of two running timers ever rang while the phone was locked.
+    static func scheduleTimer(step: Int, seconds: Int, stepText: String) {
         let content = UNMutableNotificationContent()
         content.title = "Taimeris pabeigts!"
         content.body = stepText
         content.sound = .default
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: TimeInterval(max(1, seconds)), repeats: false)
-        UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: timerID, content: content, trigger: trigger))
+        UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "\(timerID).\(step)", content: content, trigger: trigger))
     }
 
-    static func cancelTimer() {
-        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [timerID])
+    static func cancelTimers() {
+        let ids = [timerID] + (0..<maxTimers).map { "\(timerID).\($0)" }
+        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: ids)
     }
 
     /// Immediate local notice (vote / taste test started by someone else).
@@ -78,7 +82,11 @@ enum LocalNotifications {
 /// Shows banners in the foreground and routes taps to the URL in userInfo.
 final class NotificationRouter: NSObject, UNUserNotificationCenterDelegate {
     static let shared = NotificationRouter()
-    var onOpen: ((URL) -> Void)?
+    /// A tap that starts the app arrives before the first screen has set this: keep it until then.
+    @MainActor var onOpen: ((URL) -> Void)? {
+        didSet { if let onOpen, let url = waiting { waiting = nil; onOpen(url) } }
+    }
+    @MainActor private var waiting: URL?
 
     func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification) async -> UNNotificationPresentationOptions {
         [.banner, .sound]
@@ -86,6 +94,6 @@ final class NotificationRouter: NSObject, UNUserNotificationCenterDelegate {
 
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {
         guard let s = response.notification.request.content.userInfo["url"] as? String, let url = URL(string: s) else { return }
-        await MainActor.run { onOpen?(url) }
+        await MainActor.run { if let onOpen { onOpen(url) } else { waiting = url } }
     }
 }

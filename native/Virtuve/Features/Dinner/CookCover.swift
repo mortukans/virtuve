@@ -77,7 +77,7 @@ struct CookCover: View {
         .onAppear { UIApplication.shared.isIdleTimerDisabled = true }
         .onDisappear {
             UIApplication.shared.isIdleTimerDisabled = false
-            LocalNotifications.cancelTimer()
+            LocalNotifications.cancelTimers()
         }
         .confirmationDialog("Pārtraukt gatavošanu?", isPresented: $confirmExit, titleVisibility: .visible) {
             Button("Pārtraukt", role: .destructive) { router.cover = nil }
@@ -168,9 +168,9 @@ struct CookCover: View {
     @ViewBuilder private func stageView(_ r: Recipe) -> some View {
         switch stage {
         case .prep:
-            prepView(r).transition(.move(edge: .leading).combined(with: .opacity))
+            prepView(r).transition(.slideIn(from: .leading))
         case .steps:
-            stepsView(r).transition(.move(edge: .trailing).combined(with: .opacity))
+            stepsView(r).transition(.slideIn(from: .trailing))
         case .finish:
             DinnerCookFinishView(recipe: r, onClose: { router.cover = nil })
                 .transition(.scale(scale: 0.94).combined(with: .opacity))
@@ -468,7 +468,7 @@ struct CookCover: View {
 
     @ViewBuilder private func timerArea(step: RecipeStep, index: Int, minutes: Int) -> some View {
         if let t = timers[index] {
-            DinnerTimerCard(timer: t, flash: timerFlash[index] ?? 0,
+            DinnerTimerCard(timer: t, flash: timerFlash[index] ?? 0, onScreen: index == stepIndex,
                             onPause: { pauseTimer(index) },
                             onResume: { resumeTimer(index) },
                             onCancel: { cancelTimer(index) })
@@ -518,12 +518,13 @@ struct CookCover: View {
 
     private func startTimer(step: RecipeStep, index: Int, minutes: Int) {
         let total = minutes * 60
-        LocalNotifications.requestPermissionIfNeeded()
         withAnimation(Motion.pop) {
             timers[index] = DinnerCookTimer(stepIndex: index, total: total, text: step.short,
                                             endDate: Date().addingTimeInterval(Double(total)), pausedRemaining: total)
         }
-        rescheduleNotification()
+        // The very first timer brings up the permission question; a notification added before the
+        // answer is dropped by iOS, so schedule once it is answered.
+        Task { if await LocalNotifications.ensurePermission() { rescheduleNotifications() } }
     }
 
     private func pauseTimer(_ index: Int) {
@@ -531,37 +532,33 @@ struct CookCover: View {
         t.pausedRemaining = max(1, Int(end.timeIntervalSinceNow.rounded(.up)))
         t.endDate = nil
         timers[index] = t
-        rescheduleNotification()
+        rescheduleNotifications()
     }
 
     private func resumeTimer(_ index: Int) {
         guard var t = timers[index], t.endDate == nil, !t.finished else { return }
         t.endDate = Date().addingTimeInterval(Double(t.pausedRemaining))
         timers[index] = t
-        rescheduleNotification()
+        rescheduleNotifications()
     }
 
     private func cancelTimer(_ index: Int) {
         withAnimation(Motion.standard) { _ = timers.removeValue(forKey: index) }
-        rescheduleNotification()
+        rescheduleNotifications()
     }
 
-    /// LocalNotifications has one timer slot: keep it pointed at the running timer that
-    /// ends first (sound / background when the app is not in front).
-    private func rescheduleNotification() {
-        LocalNotifications.cancelTimer()
-        var soonest: DinnerCookTimer?
-        for t in timers.values where t.isRunning {
+    /// One notification per running timer, so every one rings while the app is not in front.
+    private func rescheduleNotifications() {
+        LocalNotifications.cancelTimers()
+        guard router.cover != nil else { return }   // cook mode was closed while iOS asked for permission
+        for (index, t) in timers where t.isRunning {
             guard let end = t.endDate else { continue }
-            if let s = soonest, let sEnd = s.endDate, sEnd <= end { continue }
-            soonest = t
+            LocalNotifications.scheduleTimer(step: index, seconds: max(1, Int(end.timeIntervalSinceNow.rounded(.up))), stepText: t.text)
         }
-        guard let next = soonest, let end = next.endDate else { return }
-        LocalNotifications.scheduleTimer(seconds: max(1, Int(end.timeIntervalSinceNow.rounded(.up))), stepText: next.text)
     }
 
     /// Fires when the next running timer reaches 0: that step's card flashes + success
-    /// haptic; then the notification moves on to the next running timer.
+    /// haptic.
     private func waitForTimer() async {
         guard let end = nextTimerEnd else { return }
         let seconds = end.timeIntervalSinceNow
@@ -582,7 +579,6 @@ struct CookCover: View {
             fired = true
         }
         if fired { Haptics.success() }
-        rescheduleNotification()
     }
 
     // MARK: 05c help
@@ -607,13 +603,16 @@ struct CookCover: View {
 private struct DinnerTimerCard: View {
     let timer: DinnerCookTimer
     let flash: Int
+    /// The pager keeps the neighbouring steps alive: their rings need not redraw.
+    let onScreen: Bool
     let onPause: () -> Void
     let onResume: () -> Void
     let onCancel: () -> Void
 
     var body: some View {
-        // Every display frame while running, so the ring drains continuously (not in ticks).
-        TimelineView(.animation(minimumInterval: nil, paused: !timer.isRunning)) { ctx in
+        // 15 redraws a second: the ring moves under a point per second, so this looks continuous,
+        // while every display frame (up to 120/s) for a 40-minute timer only heated the phone.
+        TimelineView(.animation(minimumInterval: 1.0 / 15.0, paused: !timer.isRunning || !onScreen)) { ctx in
             let left = timer.remaining(at: ctx.date)
             HStack(spacing: Space.md) {
                 ring(fraction: timer.total > 0 ? left / Double(timer.total) : 0)
@@ -759,7 +758,7 @@ private struct DinnerCookHelpSheet: View {
                     .background(Palette.accent, in: shape)
                     .overlay(shape.stroke(Palette.ink, lineWidth: Size.outline))
             }
-            .transition(.move(edge: .trailing).combined(with: .opacity))
+            .transition(.slideIn(from: .trailing))
         } else {
             HStack(alignment: .bottom, spacing: Space.sm) {
                 aiAvatar
