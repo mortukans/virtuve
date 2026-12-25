@@ -27,21 +27,36 @@ struct RootView: View {
         }
         .virtuveAppearance()
         .task {
-            NotificationRouter.shared.onOpen = { url in router.open(url) }
+            NotificationRouter.shared.onOpen = { url in open(url) }
             await model.start()
             if let url = launchURL { router.open(url) }
         }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .active, model.phase == .ready { Task { await model.refreshAll() } }
+            if phase == .active { Task { await model.resume() } }
+        }
+        // Open over midnight: "Šodien", tonight's dish and who eats belong to the new day.
+        .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged).receive(on: RunLoop.main)) { _ in
+            Task { await model.resume() }
         }
         .onChange(of: model.needsOnboarding) { _, needs in syncOnboarding(needs) }
         .onChange(of: model.phase) { _, _ in syncOnboarding(model.needsOnboarding) }
-        .onOpenURL { url in
-            if model.phase == .ready { router.open(url) } else { pendingURL = url }
+        .onOpenURL { url in open(url) }
+        .onChange(of: router.cover) { _, cover in
+            guard cover == nil, let url = pendingURL else { return }
+            pendingURL = nil
+            Task { try? await Task.sleep(nanoseconds: 600_000_000); open(url) }   // after the cover slid away
         }
         .onChange(of: model.phase) { _, phase in
             if phase == .ready, let url = pendingURL { pendingURL = nil; router.open(url) }
         }
+    }
+
+    /// Links and notification taps. While the app is starting, or cook mode covers the screen, the
+    /// target can't be shown: open it as soon as it can.
+    private func open(_ url: URL) {
+        var cooking = false
+        if case .cook? = router.cover { cooking = true }
+        if model.phase == .ready && !cooking { router.open(url) } else { pendingURL = url }
     }
 
     private var launchURL: URL? {
@@ -113,7 +128,7 @@ struct RootView: View {
                     GameTabBar(selection: Binding(get: { router.tab }, set: { router.select($0) }),
                                badges: [.shopping: model.shoppingOpenCount])
                 }
-                .transition(.move(edge: .bottom).combined(with: .opacity))
+                .transition(.slideIn(from: .bottom))
             }
         }
         .animation(Motion.standard, value: router.paths[router.tab]?.count ?? 0)

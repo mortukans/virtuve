@@ -345,6 +345,8 @@ struct MemberView: View {
         updated.displayName = newName.isEmpty ? before.displayName : newName
         draft = updated
         guard updated != before else { return true }
+        // Someone else may have edited the same person meanwhile: keep their tags too.
+        updated.prefs = updated.prefs.merged(base: before.prefs, theirs: live?.prefs ?? before.prefs)
         var patch = MemberPatch()
         if updated.displayName != before.displayName { patch.displayName = updated.displayName }
         if updated.portion != before.portion { patch.portion = updated.portion }
@@ -356,6 +358,7 @@ struct MemberView: View {
         saving = false
         if ok {
             original = updated
+            draft = updated
             Haptics.success()
             model.toast("Saglabāts")
         }

@@ -36,7 +36,14 @@ struct HouseholdView: View {
                 .task { if model.household != nil { await model.reload(.members) } }
             } else {
                 VStack(spacing: 0) {
-                    ScreenHeader(title: "Mēs")
+                    ScreenHeader(title: "Mēs") {
+                        // The only way back to "Sign in with Apple" (after signing out or when the
+                        // sign-in ended) and to deleting the account while there is no home.
+                        RoundButton(systemImage: "gearshape", accessibilityLabel: "Iestatījumi", size: 52) {
+                            router.push(.settings, on: .household)
+                        }
+                        .accessibilityIdentifier("household.settings")
+                    }
                     NoHouseholdView(color: Palette.grape)
                 }
             }

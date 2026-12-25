@@ -1,6 +1,6 @@
 //  StaplesView.swift — 07e Vienmēr mājās (pushed from Virtuve). Mockup v2-07e-Vienmer-majas,
 //  spec specs/07-Virtuve.md §07e. Add field + wrapping TagChips; every change auto-saves via
-//  `model.setStaples(names)`; removal shows a toast with undo. No Save/Cancel buttons.
+//  `model.changeStaples(add:remove:)`; removal shows a toast with undo. No Save/Cancel buttons.
 
 import SwiftUI
 
@@ -127,19 +127,15 @@ struct StaplesView: View {
         }
         Haptics.selection()
         withAnimation(Motion.pop) { names.append(name) }
-        let all = names
-        Task { @MainActor in await model.setStaples(all) }
+        Task { @MainActor in await model.changeStaples(add: [name]) }
     }
 
     private func remove(_ name: String) {
         withAnimation(Motion.pop) { names.removeAll { $0 == name } }
-        let all = names
         let m = model
         m.toast("\(name) noņemts", undo: {
-            var current = m.staples.map(\.name)
-            if !current.contains(where: { $0.folded == name.folded }) { current.append(name) }
-            Task { @MainActor in await m.setStaples(current) }
+            Task { @MainActor in await m.changeStaples(add: [name]) }
         })
-        Task { @MainActor in await m.setStaples(all) }
+        Task { @MainActor in await m.changeStaples(remove: [name]) }
     }
 }

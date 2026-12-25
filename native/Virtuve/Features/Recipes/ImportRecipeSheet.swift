@@ -23,6 +23,7 @@ struct ImportRecipeSheet: View {
     @State private var failed = false
     @State private var clipboardHasURL = false
     @State private var spin = false
+    @State private var importTask: Task<Void, Never>?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     init() {}
@@ -55,6 +56,9 @@ struct ImportRecipeSheet: View {
             .withRoutes()
         }
         .interactiveDismissDisabled(importing)
+        // "Atcelt" while it reads: without this the finished import later closed whatever sheet was
+        // open and jumped to Receptes.
+        .onDisappear { importTask?.cancel() }
         .onAppear { refreshClipboard() }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { refreshClipboard() }
@@ -190,7 +194,7 @@ struct ImportRecipeSheet: View {
                     .font(.vSub)
                     .foregroundStyle(Palette.dangerText)
                     .fixedSize(horizontal: false, vertical: true)
-                    .transition(.opacity.combined(with: .move(edge: .top)))
+                    .transition(.slideIn(from: .top))
                     .accessibilityIdentifier("import.error")
             }
         }
@@ -255,16 +259,18 @@ struct ImportRecipeSheet: View {
         importing = true
         failed = false
         spin = true
-        Task { @MainActor in
+        importTask = Task { @MainActor in
             do {
                 let recipe = try await model.backend.aiImportRecipe(hh, kind: mode, data: data)
                 model.cache([recipe])
+                if Task.isCancelled { return }
                 Haptics.success()
                 importing = false
                 spin = false
                 router.showRecipeInLibrary(recipe.id)
                 await model.reloadSaved()
             } catch {
+                if Task.isCancelled { return }
                 importing = false
                 spin = false
                 failed = true

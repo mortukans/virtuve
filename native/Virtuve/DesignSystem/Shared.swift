@@ -73,9 +73,25 @@ struct ToastBanner: View {
 
 struct NoHouseholdView: View {
     @Environment(AppRouter.self) private var router
+    @Environment(AppModel.self) private var model
+    @State private var retrying = false
     var color: Color = Palette.accent
 
     var body: some View {
+        if model.householdLoadFailed {
+            // Not "no home": the list could not be read. Offering to create one here made duplicates.
+            ErrorState(isRetrying: retrying) {
+                retrying = true
+                Task { await model.loadHouseholds(); retrying = false }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(Palette.bg)
+        } else {
+            empty
+        }
+    }
+
+    private var empty: some View {
         EmptyState(title: "Izveido savu virtuvi", systemImage: "house",
                    message: "Mājsaimniecība apvieno virtuvi, pirkumus un plānu visiem mājiniekiem.", color: color) {
             Button { router.present(.createHousehold) } label: { VButtonLabel(title: "Izveidot mājsaimniecību", systemImage: "plus") }

@@ -130,8 +130,8 @@ final class AppRouter {
         let first = parts.first
         switch url.host {
         case "vote": if let id = first { present(.vote(sessionID: id)) }
-        case "taste": tab = .tonight; popToRoot(.tonight); push(.tasteQuiz(id: first), on: .tonight)
-        case "game": tab = .tonight; popToRoot(.tonight); push(.game, on: .tonight)
+        case "taste": sheet = nil; tab = .tonight; popToRoot(.tonight); push(.tasteQuiz(id: first), on: .tonight)
+        case "game": sheet = nil; tab = .tonight; popToRoot(.tonight); push(.game, on: .tonight)
         case "join": present(.joinHousehold(code: first))
         case "tab": if let t = first.flatMap(AppTab.init(rawValue:)) { tab = t }
         case "recipe": if let id = first { push(.recipe(id: id)) }

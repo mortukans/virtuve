@@ -201,6 +201,11 @@ struct JoinHouseholdSheet: View {
                     model.failToast("Ups! Nav savienojuma. Pamēģini vēlreiz.")
                     return
                 }
+                // Only the server's "no such code" makes the code wrong.
+                guard let e = error as? BackendError, ["code_invalid", "invite_invalid"].contains(e.code) else {
+                    model.failToast()
+                    return
+                }
                 Haptics.error()
                 withAnimation(Motion.standard) { isInvalid = true }
                 withAnimation(.linear(duration: 0.45)) { shakeCount += 1 }
