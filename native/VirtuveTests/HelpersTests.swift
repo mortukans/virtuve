@@ -90,6 +90,41 @@ final class HelpersTests: XCTestCase {
         XCTAssertEqual(v.leaderID, "a")   // 1 want each; a has no "no"
     }
 
+    func testAllergyMatchesEveryWordForm() {
+        for (text, term) in [("ola, sakulta", "olas"), ("olu dzeltenumi", "Olas"), ("zemesriekstu sviests", "rieksti"),
+                             ("Kviešu milti", "kvieši"), ("zivju buljons", "zivis"), ("Vistas pīrāgs ar sēnēm", "sēnes"),
+                             ("sezama sēklas", "sezams"), ("piena pulveris", "piens"), ("burkāns, sarīvēts", "burkāni"),
+                             ("sinepju pulveris", "Sinepes")] {
+            XCTAssertTrue(DeckFilter.mentions(text, term), "\(term) → \(text)")
+        }
+        for (text, term) in [("olīvas", "olas"), ("olīveļļa", "olas"), ("muskatrieksts", "rieksti"), ("medījums", "medus"),
+                             ("rīsi", "rieksti"), ("pienenes", "piparmētra"), ("kartupeļi", "sēnes")] {
+            XCTAssertFalse(DeckFilter.mentions(text, term), "\(term) ↛ \(text)")
+        }
+    }
+
+    func testWeekAcrossNewYear() {
+        Day.now = { Day.date("2026-12-30")!.addingTimeInterval(19 * 3600) }
+        defer { Day.now = { Date() } }
+        XCTAssertEqual(TonightWeek.currentWeekDays().map(Day.iso),
+                       ["2026-12-28", "2026-12-29", "2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02", "2027-01-03"])
+        let next = TonightWeek.nextSevenDays()
+        XCTAssertEqual(next.map(Day.iso).last, "2027-01-05")
+        XCTAssertEqual(Day.range(from: next[0], to: next[6]), "30. dec. – 5. janv.")
+        XCTAssertEqual(Day.isoPlus(2), "2027-01-01")
+        XCTAssertEqual(Day.daysFromToday("2027-01-02"), 3)
+        XCTAssertEqual(FreshnessCalc.status(expiresOn: "2027-01-01", server: "fresh"), .soon(days: 2))
+    }
+
+    func testOldServerTimestamps() {
+        Day.now = { ISO8601DateFormatter().date(from: "2026-12-25T12:00:00Z")! }
+        defer { Day.now = { Date() } }
+        XCTAssertFalse(Day.isOlder("2026-12-25T07:00:00.123456+00:00", thanHours: 6))
+        XCTAssertTrue(Day.isOlder("2026-12-25T05:59:00.123456+00:00", thanHours: 6))
+        XCTAssertFalse(Day.isOlder(nil, thanHours: 6))
+        XCTAssertFalse(Day.isOlder("nav", thanHours: 6))
+    }
+
     func testDeckFilterBlocksAllergy() {
         var liva = Member(id: "m", householdId: "h", userId: nil, role: .child, displayName: "Līva")
         liva.prefs.allergies = ["rieksti"]

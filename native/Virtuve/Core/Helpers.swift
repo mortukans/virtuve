@@ -67,6 +67,21 @@ enum Day {
         return calendar.dateComponents([.day], from: a, to: b).day
     }
 
+    /// Server timestamp ("2026-12-25T10:11:12.345678+00:00", always UTC) older than `hours`.
+    /// Unknown or missing → false.
+    static func isOlder(_ timestamp: String?, thanHours hours: Double) -> Bool {
+        guard let timestamp, let d = stampFormatter.date(from: String(timestamp.prefix(19))) else { return false }
+        return now().timeIntervalSince(d) > hours * 3600
+    }
+    private static let stampFormatter: DateFormatter = {
+        let f = DateFormatter()
+        f.calendar = Calendar(identifier: .gregorian)
+        f.locale = Locale(identifier: "en_US_POSIX")
+        f.timeZone = TimeZone(secondsFromGMT: 0)
+        f.dateFormat = "yyyy-MM-dd'T'HH:mm:ss"
+        return f
+    }()
+
     static let months = ["janvāris", "februāris", "marts", "aprīlis", "maijs", "jūnijs", "jūlijs", "augusts", "septembris", "oktobris", "novembris", "decembris"]
     static let monthsGenitive = ["janvāra", "februāra", "marta", "aprīļa", "maija", "jūnija", "jūlija", "augusta", "septembra", "oktobra", "novembra", "decembra"]
     static let monthsShort = ["janv.", "febr.", "marts", "apr.", "maijs", "jūn.", "jūl.", "aug.", "sept.", "okt.", "nov.", "dec."]
@@ -247,19 +262,58 @@ enum DeckFilter {
     struct Rules: Hashable { var blocks: [String]; var veg: Bool }
 
     /// Allergies + never of the default eaters are hard blocks; any vegetarian/vegan drops meat.
-    static func rules(for members: [Member]) -> Rules {
-        let eaters = members.filter(\.eatsByDefault)
+    /// `everyone`: the caller already picked who eats, so nobody is left out.
+    static func rules(for members: [Member], everyone: Bool = false) -> Rules {
+        let eaters = everyone ? members : members.filter(\.eatsByDefault)
         let base = eaters.isEmpty ? members : eaters
         var blocks = Set<String>()
         for m in base { for t in m.prefs.allergies + m.prefs.never { let n = t.lowercased().trimmed; if !n.isEmpty { blocks.insert(n) } } }
         let veg = base.contains { $0.prefs.diet.contains("vegetarian") || $0.prefs.diet.contains("vegan") }
-        return Rules(blocks: Array(blocks), veg: veg)
+        return Rules(blocks: blocks.sorted(), veg: veg)
+    }
+
+    /// Latvian case endings, diacritics folded, longest first.
+    private static let endings = ["iem", "am", "em", "im", "um", "as", "es", "is", "us", "os", "ju", "a", "e", "i", "u", "s", "o"]
+
+    /// Folded text plus its words, so a deck of 400 recipes is folded once, not once per allergy.
+    private struct Text {
+        let folded: String, words: [String]
+        init(_ s: String) {
+            folded = s.folded.trimmed
+            words = folded.split(whereSeparator: { !$0.isLetter }).map(String.init)
+        }
+    }
+
+    /// Does `text` name the food `term` in ANY word form? People type "olas" or "rieksti"; recipes
+    /// say "ola", "olu dzeltenumi", "zemesriekstu sviests" — a plain `contains` let those through.
+    static func mentions(_ text: String, _ term: String) -> Bool { mentions(Text(text), Text(term)) }
+
+    private static func mentions(_ text: Text, _ term: Text) -> Bool {
+        guard !term.words.isEmpty else { return false }
+        if text.folded.contains(term.folded) { return true }
+        return term.words.allSatisfy { t in
+            let ending = endings.first { t.hasSuffix($0) && t.count - $0.count >= 2 } ?? ""
+            let stem = String(t.dropLast(ending.count))
+            return text.words.contains { w in
+                // Nutmeg ("muskatrieksts") is not a nut.
+                if w.hasPrefix("muskat") && !t.hasPrefix("muskat") { return false }
+                if w.hasPrefix(stem) {
+                    let rest = String(w.dropFirst(stem.count))
+                    if rest.isEmpty || endings.contains(rest) { return true }
+                }
+                return stem.count >= 5 && w.contains(stem)
+            }
+        }
     }
 
     static func allows(_ r: Recipe, _ rules: Rules) -> Bool {
         let ings = r.ingredients.map { $0.name.lowercased().trimmed }
         let title = r.title.lowercased()
-        for b in rules.blocks where ings.contains(where: { $0.contains(b) }) || title.contains(b) { return false }
+        if !rules.blocks.isEmpty {
+            let texts = (ings + [title]).map { Text($0) }
+            let blocks = rules.blocks.map { Text($0) }
+            if blocks.contains(where: { b in texts.contains { mentions($0, b) } }) { return false }
+        }
         if rules.veg {
             if let c = RecipeInfo.category(r), meatCats.contains(c) { return false }
             let hit = meatTerms.contains { t in ings.contains { $0.contains(t) } || title.contains(t) }

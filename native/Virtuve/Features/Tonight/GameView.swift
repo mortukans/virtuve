@@ -28,6 +28,8 @@ final class TonightGameStore {
     var swipes: Int
     var state: LoadState = .idle
     private var loadedFor: String?
+    /// What the deck was filtered with. An allergy added after the deck was dealt must apply at once.
+    private var dealtWith: DeckFilter.Rules?
 
     init() {
         let d = UserDefaults.standard
@@ -41,7 +43,10 @@ final class TonightGameStore {
     var showsHint: Bool { swipes < 3 }
 
     func load(_ model: AppModel, force: Bool = false) async {
-        if !force, state == .loaded, loadedFor == model.householdID { return }
+        if !force, state == .loaded, loadedFor == model.householdID {
+            if dealtWith != DeckFilter.rules(for: model.members) { reshuffle(model) }
+            return
+        }
         if state != .loaded { state = .loading }
         do {
             let full = try await model.backend.getGameDeck()
@@ -59,6 +64,7 @@ final class TonightGameStore {
     /// Filtered + shuffled deck from `all` (no network).
     func reshuffle(_ model: AppModel) {
         let rules = DeckFilter.rules(for: model.members)
+        dealtWith = rules
         let never = model.neverAgainIDs
         let liked = Set(likes)
         deck = all.values
@@ -81,6 +87,12 @@ final class TonightGameStore {
     func remove(_ id: String) {
         likes.removeAll { $0 == id }
         UserDefaults.standard.set(likes, forKey: Self.likesKey)
+    }
+
+    /// Account deleted: forget everything this phone kept.
+    func reset() {
+        likes = []; swipes = 0; all = [:]; deck = []; index = 0; state = .idle; loadedFor = nil; dealtWith = nil
+        for key in [Self.likesKey, Self.swipesKey] { UserDefaults.standard.removeObject(forKey: key) }
     }
 
     /// "Sākt no jauna": clears likes and reshuffles.
@@ -417,7 +429,7 @@ struct GameView: View {
             .padding(.horizontal, Space.md)
             .padding(.top, Space.xs)
             .id(banner.id)
-            .transition(.move(edge: .trailing).combined(with: .opacity))
+            .transition(.slideIn(from: .trailing))
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("game.banner")
             .task(id: banner.id) {
