@@ -18,6 +18,23 @@ final class LiveBackend: Backend, @unchecked Sendable {
         client = SupabaseClient(supabaseURL: Config.supabaseURL, supabaseKey: Config.supabaseKey)
     }
 
+    #if DEBUG
+    /// Unit tests: a stand-in server behind `session`, and the sign-in kept in memory instead of the keychain.
+    init(testing session: URLSession) {
+        client = SupabaseClient(supabaseURL: Config.supabaseURL, supabaseKey: Config.supabaseKey,
+                                options: SupabaseClientOptions(auth: .init(storage: MemoryStorage(), autoRefreshToken: false),
+                                                               global: .init(session: session)))
+    }
+
+    private final class MemoryStorage: AuthLocalStorage, @unchecked Sendable {
+        private let lock = NSLock()
+        private var items: [String: Data] = [:]
+        func store(key: String, value: Data) throws { lock.withLock { items[key] = value } }
+        func retrieve(key: String) throws -> Data? { lock.withLock { items[key] } }
+        func remove(key: String) throws { lock.withLock { items[key] = nil } }
+    }
+    #endif
+
     // MARK: plumbing
 
     /// Any Encodable → AnyJSON (so it can travel inside an RPC params dictionary).
@@ -119,14 +136,15 @@ final class LiveBackend: Backend, @unchecked Sendable {
         }
     }
 
-    /// The auth server answered and said no (as opposed to no answer, 5xx or rate limit).
+    /// The auth server itself said this sign-in is over. Any other answer (5xx, rate limit, a hotel
+    /// Wi-Fi's own 403 page, a gateway's "invalid key") says nothing about the account, so it is kept.
     private static func isRefusal(_ error: Error) -> Bool {
         guard let e = error as? AuthError else { return false }
-        if case .api(_, _, _, let response) = e {
-            return (400..<500).contains(response.statusCode) && response.statusCode != 408 && response.statusCode != 429
-        }
         if case .sessionMissing = e { return true }
-        return false
+        guard case .api(_, _, let data, let response) = e, (400..<500).contains(response.statusCode) else { return false }
+        let said = String(decoding: data, as: UTF8.self).lowercased()
+        return ["refresh_token_not_found", "refresh_token_already_used", "session_not_found", "session_expired",
+                "user_not_found", "user_banned", "invalid refresh token"].contains { said.contains($0) }
     }
 
     func signInWithApple(idToken: String, nonce: String?) async throws -> SessionInfo {
@@ -144,15 +162,21 @@ final class LiveBackend: Backend, @unchecked Sendable {
 
     private static let mergeKey = "virtuve.pendingMerge"
 
-    private func finishPendingMerge(_ user: User) async {
+    /// The old anonymous account still waiting to be moved over to `user`.
+    private func pendingMerge(_ user: User?) -> String? {
         let parts = (UserDefaults.standard.string(forKey: Self.mergeKey) ?? "").split(separator: "|").map(String.init)
-        guard parts.count == 2, parts[1] == user.id.uuidString.lowercased() else { return }
+        guard let user, parts.count == 2, parts[1] == user.id.uuidString.lowercased() else { return nil }
+        return parts[0]
+    }
+
+    private func finishPendingMerge(_ user: User) async {
+        guard let prev = pendingMerge(user) else { return }
         for attempt in 0..<3 {
             do {
-                try await call("claim_merge", ["p_prev_user": .string(parts[0])])
+                try await call("claim_merge", ["p_prev_user": .string(prev)])
                 UserDefaults.standard.removeObject(forKey: Self.mergeKey)
                 return
-            } catch BackendError.server("prev_not_anonymous") {   // already merged
+            } catch BackendError.server(let code) where ["prev_not_anonymous", "merge_not_allowed"].contains(code) {   // already merged, or never will be
                 UserDefaults.standard.removeObject(forKey: Self.mergeKey)
                 return
             } catch {
@@ -177,7 +201,14 @@ final class LiveBackend: Backend, @unchecked Sendable {
 
     func createHousehold(name: String) async throws -> Household { try await rpc("create_household", ["p_name": .string(name)]) }
     func joinHousehold(code: String) async throws -> Household { try await rpc("join_household", ["p_code": .string(code)]) }
-    func getMyHouseholds() async throws -> [Household] { try await rpc("get_my_households", as: Lossy<Household>.self).values }
+    func getMyHouseholds() async throws -> [Household] {
+        // The home may still belong to the account from before the Apple sign-in. Until it has moved,
+        // an empty list means "not yet", not "you have no home, create one".
+        if let user = client.auth.currentUser, pendingMerge(user) != nil { await finishPendingMerge(user) }
+        let mine = try await rpc("get_my_households", as: Lossy<Household>.self).values
+        if mine.isEmpty, pendingMerge(client.auth.currentUser) != nil { throw BackendError.offline }
+        return mine
+    }
     func getHousehold(_ id: String) async throws -> Household { try await rpc("get_household", ["p_household": .string(id)]) }
 
     func updateHousehold(_ id: String, name: String?, settings: HouseholdSettings?) async throws -> Household {
