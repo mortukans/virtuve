@@ -326,6 +326,7 @@ struct HouseholdTag: View {
         .background(fill, in: Capsule())
         .overlay(Capsule().strokeBorder(Palette.ink, lineWidth: Size.outline))
         .fixedSize()
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)   // one line in a 30 pt capsule: larger ran out of the card
     }
 }
 

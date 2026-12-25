@@ -1,6 +1,6 @@
 #!/bin/bash
 # Builds and tests the native Virtuve app on the owner's Mac mini.
-# .github/mac-part.txt: parts joined with + : unit | ui | variants
+# .github/mac-part.txt: parts joined with + : unit | ui | variants | large | join (join sheet, 6 times)
 # Uses only simulators made here (by ID) and deletes them at the end.
 set -uo pipefail
 cd "$(dirname "$0")/../native" || exit 1
@@ -25,14 +25,18 @@ run() { # name, device id, -only-testing …
   local n=$1 d=$2; shift 2; stamp "$n"; mkdir -p "$OUT/$n"
   TEST_RUNNER_SCREENSHOT_DIR="$OUT/$n" xcodebuild test-without-building "${XC[@]}" -destination "id=$d" -parallel-testing-enabled NO "$@" > "$OUT/$n.txt" 2>&1 || RC=1
   grep -E "Test [Cc]ase.*(passed|failed)|error:|Executed" "$OUT/$n.txt" | tee "$OUT/$n-summary.txt" | grep -E "failed|error:|Executed"; }
-if has unit || has ui; then newsim main iPhone-17-Pro-Max iPhone-16-Pro-Max; MAIN=$UDID; fi
+if has unit || has ui || has join; then newsim main iPhone-17-Pro-Max iPhone-16-Pro-Max; MAIN=$UDID; fi
 has unit && run unit "$MAIN" -only-testing:VirtuveTests
 has ui && run ui "$MAIN" -only-testing:VirtuveUITests
+has join && run join "$MAIN" -only-testing:VirtuveUITests/OnboardingShots/testJoinSheet -test-iterations 6
 if has variants; then
   # Small phone with Reduce Motion: the journeys must still work, nothing may stay invisible.
   newsim small iPhone-SE-3rd-generation iPhone-16e; SMALL=$UDID
   xcrun simctl spawn "$SMALL" defaults write com.apple.Accessibility ReduceMotionEnabled -bool true
   run small-reduce-motion "$SMALL" -only-testing:VirtuveUITests/JourneyTests -only-testing:VirtuveUITests/DinnerShots -only-testing:VirtuveUITests/TonightShots
+fi
+if has variants || has large; then
+  has variants || { newsim small iPhone-SE-3rd-generation iPhone-16e; SMALL=$UDID; }
   stamp large-text; xcrun simctl install "$SMALL" "$APP"; xcrun simctl ui "$SMALL" content_size accessibility-extra-large; mkdir -p "$OUT/large-text"
   for s in tab/tonight tab/recipes tab/kitchen tab/shopping tab/household settings plan sheet/composer; do
     xcrun simctl terminate "$SMALL" lv.virtuve.app >/dev/null 2>&1; xcrun simctl launch "$SMALL" lv.virtuve.app -demo default -uitest -open "virtuve://$s" >/dev/null

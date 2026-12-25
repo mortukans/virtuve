@@ -911,6 +911,8 @@ struct TonightWeekPath: View {
                 }
             }
         }
+        // Seven day names side by side: beyond this size they pushed the whole page off both edges.
+        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
     }
 
     private struct Line: Shape {
