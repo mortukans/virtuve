@@ -236,6 +236,7 @@ struct VoteSheet: View {
     }
 
     private func apply(_ v: VoteSession) {
+        let sawItOpen = session?.isOpen == true
         withAnimation(Motion.standard) {
             session = v
             failed = false
@@ -243,7 +244,9 @@ struct VoteSheet: View {
         // The decided dish becomes tonight's dish (the backend usually does it already).
         if !v.isOpen, let r = v.chosenRecipe, syncedTonight != r.id {
             syncedTonight = r.id
-            if model.tonightRecipeID != r.id {
+            // Opening an already decided vote again (e.g. from its notification) must not throw out
+            // a dinner that was changed since; it only fills a still empty evening.
+            if model.tonightRecipeID != r.id, sawItOpen || model.isUndecided(Day.todayISO) {
                 Task { await model.setTonightDish(r) }
             }
         }
@@ -257,11 +260,11 @@ struct VoteSheet: View {
         Task {
             do {
                 let updated = try await model.backend.castVote(v.id, recipeID: recipe.id, choice: choice)
-                pending[recipe.id] = nil
+                if pending[recipe.id] == choice { pending[recipe.id] = nil }   // a newer tap is still on its way
                 apply(updated)
                 if !updated.isOpen { await model.reload(.vote) }
             } catch {
-                withAnimation(Motion.pop) { pending[recipe.id] = nil }
+                if pending[recipe.id] == choice { withAnimation(Motion.pop) { pending[recipe.id] = nil } }
                 model.failToast("Balss netika saglabāta. Pamēģini vēlreiz.")
             }
         }

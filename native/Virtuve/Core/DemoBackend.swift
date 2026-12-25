@@ -35,6 +35,10 @@ actor DemoBackend: Backend {
     private var linked = false
     private var counter = 0
     private var listeners: [UUID: AsyncStream<ChangeKind>.Continuation] = [:]
+    /// Unit tests: every call that goes through `online()` fails as if there were no internet.
+    private var offline = false
+    func setOffline(_ on: Bool) { offline = on }
+    private func online() throws { if offline { throw BackendError.offline } }
 
     init(scenario: DemoScenario = .default, delay: Double = 1.2) {
         self.scenario = scenario
@@ -196,7 +200,12 @@ actor DemoBackend: Backend {
         if var h = hh, let i = h.members.firstIndex(where: { $0.userId == Self.me }) { h.members[i].displayName = name; households[0] = h }
         return profile
     }
-    func deleteMe() async throws { households = []; inventory = []; shopping = [] }
+    /// Unit tests: who was an admin at the moment the account was deleted.
+    private(set) var adminsWhenDeleted: Set<String> = []
+    func deleteMe() async throws {
+        adminsWhenDeleted = Set(households.flatMap(\.members).filter { $0.role == .admin }.map(\.id))
+        households = []; inventory = []; shopping = []
+    }
 
     // MARK: household
 
@@ -217,9 +226,10 @@ actor DemoBackend: Backend {
         inventory = built.inventory; shopping = built.shopping; plan = built.plan; history = built.history
         return built.households[0]
     }
-    func getMyHouseholds() async throws -> [Household] { households }
+    func getMyHouseholds() async throws -> [Household] { try online(); return households }
     func getHousehold(_ id: String) async throws -> Household {
-        guard let h = households.first(where: { $0.id == id }) else { throw BackendError.server("not_found") }
+        try online()
+        guard let h = households.first(where: { $0.id == id }) else { throw BackendError.server("not_member") }
         return h
     }
     func updateHousehold(_ id: String, name: String?, settings: HouseholdSettings?) async throws -> Household {
@@ -260,7 +270,8 @@ actor DemoBackend: Backend {
     // MARK: kitchen
 
     func getInventory(_ household: String) async throws -> [InventoryItem] {
-        inventory.sorted { FreshnessCalc.rank($0.status) < FreshnessCalc.rank($1.status) }
+        try online()
+        return inventory.sorted { FreshnessCalc.rank($0.status) < FreshnessCalc.rank($1.status) }
     }
     func addInventoryItems(_ household: String, _ items: [InventoryDraft]) async throws -> [InventoryItem] {
         let new = items.map { d in
@@ -281,7 +292,7 @@ actor DemoBackend: Backend {
         emit(.inventory)
         return inventory[i]
     }
-    func removeInventoryItem(_ id: String) async throws { inventory.removeAll { $0.id == id }; emit(.inventory) }
+    func removeInventoryItem(_ id: String) async throws { try online(); inventory.removeAll { $0.id == id }; emit(.inventory) }
     func setStaples(_ household: String, names: [String]) async throws -> [InventoryItem] {
         inventory.removeAll { $0.location == .staple }
         let staples = names.map { InventoryItem(id: nextID("s"), householdId: household, name: $0, category: ShoppingParse.category(for: $0), location: .staple) }
@@ -290,6 +301,8 @@ actor DemoBackend: Backend {
         return staples
     }
     func markUsed(_ id: String, amount: String) async throws {
+        try online()
+        guard inventory.contains(where: { $0.id == id }) else { throw BackendError.server("not_found") }
         if amount == "all" { inventory.removeAll { $0.id == id } }
         else if let i = inventory.firstIndex(where: { $0.id == id }) { inventory[i].qtyText = "Mazliet" }
         emit(.inventory)
@@ -411,21 +424,20 @@ actor DemoBackend: Backend {
 
     // MARK: shopping
 
-    func getShoppingList(_ household: String) async throws -> [ShoppingItem] { shopping }
+    func getShoppingList(_ household: String) async throws -> [ShoppingItem] { try online(); return shopping }
+    /// Like the server: always inserts, and answers with the WHOLE list, not just the new rows.
     func addShoppingItems(_ household: String, _ items: [ShoppingDraft]) async throws -> [ShoppingItem] {
-        var added: [ShoppingItem] = []
+        try online()
         for d in items {
-            if let i = shopping.firstIndex(where: { $0.name.folded == d.name.folded && !$0.isBought }) {
-                if let q = d.qtyText { shopping[i].qtyText = q }
-                added.append(shopping[i]); continue
-            }
-            let it = ShoppingItem(id: nextID("p"), householdId: household, name: d.name, category: d.category, qtyText: d.qtyText)
-            shopping.append(it); added.append(it)
+            var it = ShoppingItem(id: nextID("p"), householdId: household, name: d.name, category: d.category, qtyText: d.qtyText)
+            it.fromRecipeId = d.fromRecipeId
+            shopping.append(it)
         }
         emit(.shopping)
-        return added
+        return shopping
     }
     func updateShoppingItem(_ id: String, _ patch: ShoppingPatch) async throws -> ShoppingItem {
+        try online()
         guard let i = shopping.firstIndex(where: { $0.id == id }) else { throw BackendError.server("not_found") }
         if let c = patch.claim {
             shopping[i].status = c ? .claimed : .todo
@@ -439,11 +451,11 @@ actor DemoBackend: Backend {
         emit(.shopping)
         return shopping[i]
     }
-    func removeShoppingItem(_ id: String) async throws { shopping.removeAll { $0.id == id }; emit(.shopping) }
+    func removeShoppingItem(_ id: String) async throws { try online(); shopping.removeAll { $0.id == id }; emit(.shopping) }
+    /// Like the server: library recipes have no stored `missing` list, so nothing is added for them.
     func addMissingFromRecipe(_ household: String, recipeID: String) async throws -> [ShoppingItem] {
-        guard let r = recipe(recipeID) else { return [] }
-        let missing = annotated(r).missing
-        return try await addShoppingItems(household, missing.map { ShoppingDraft(name: $0.name, category: ShoppingParse.category(for: $0.name), qtyText: $0.qty, fromRecipeId: recipeID) })
+        guard let r = recipe(recipeID) else { return shopping }
+        return try await addShoppingItems(household, r.missing.map { ShoppingDraft(name: $0.name, category: ShoppingParse.category(for: $0.name), qtyText: $0.qty, fromRecipeId: recipeID) })
     }
     func clearBought(_ household: String) async throws { shopping.removeAll(where: \.isBought); emit(.shopping) }
     func stockBought(_ household: String) async throws {

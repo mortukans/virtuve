@@ -71,6 +71,22 @@ struct MemberPrefs: Codable, Hashable {
     var diet: [String] = []
 
     init() {}
+
+    /// My edit (`self`, made from `base`) applied to what is stored now: tags someone else added or
+    /// removed meanwhile stay that way (an allergy must not vanish because two people were editing).
+    func merged(base: MemberPrefs, theirs: MemberPrefs) -> MemberPrefs {
+        func list(_ key: KeyPath<MemberPrefs, [String]>) -> [String] {
+            let mine = self[keyPath: key], old = base[keyPath: key]
+            var out = theirs[keyPath: key].filter { !old.contains($0) || mine.contains($0) }
+            for tag in mine where !old.contains(tag) && !out.contains(tag) { out.append(tag) }
+            return out
+        }
+        var p = theirs
+        p.likes = list(\.likes); p.dislikes = list(\.dislikes); p.never = list(\.never)
+        p.allergies = list(\.allergies); p.cuisines = list(\.cuisines); p.diet = list(\.diet)
+        return p
+    }
+
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         likes = c.value(.likes, []); dislikes = c.value(.dislikes, []); never = c.value(.never, [])
@@ -177,6 +193,17 @@ struct HouseholdSettings: Codable, Hashable {
         equipment = c.value(.equipment, [])
         weeklyBudget = c.opt(.weeklyBudget)
         tone = c.opt(.tone)
+    }
+
+    /// My edit (`self`, made from `base`) applied to what is stored now: only settings I changed win.
+    func merged(base: HouseholdSettings, theirs: HouseholdSettings) -> HouseholdSettings {
+        var s = theirs
+        if priorities != base.priorities { s.priorities = priorities }
+        if cookingLove != base.cookingLove { s.cookingLove = cookingLove }
+        if equipment != base.equipment { s.equipment = equipment }
+        if weeklyBudget != base.weeklyBudget { s.weeklyBudget = weeklyBudget }
+        if tone != base.tone { s.tone = tone }
+        return s
     }
 
     /// Selected priorities (weight ≥ 2), in display order.

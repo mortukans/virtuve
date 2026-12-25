@@ -46,7 +46,10 @@ final class AppModel {
     /// True while onboarding creates/joins the household and loads it: keeps the onboarding
     /// cover up until the new household is fully selected (no empty tab flashes behind it).
     private(set) var finishingOnboarding = false
-    var needsOnboarding: Bool { phase == .ready && ((households.isEmpty && !onboarded) || finishingOnboarding) }
+    var needsOnboarding: Bool { phase == .ready && ((households.isEmpty && !onboarded && !householdLoadFailed) || finishingOnboarding) }
+    /// The household list could not be read (offline / server down). The user may well have a home,
+    /// so nothing may offer to create a new one: every tab shows the retry state instead.
+    private(set) var householdLoadFailed = false
     /// Households exist but the active one isn't selected yet → screens show skeletons, not 10g.
     var isLoadingHousehold: Bool { household == nil && (phase == .launching || !households.isEmpty) }
 
@@ -77,6 +80,13 @@ final class AppModel {
     var startTasksDone: Set<String> { didSet { UserDefaults.standard.set(Array(startTasksDone), forKey: "virtuve.startTasks") } }
 
     private var stocking = false
+    private var recovering = false
+    /// Writes under way per slice, and a counter of all writes started. A read that began before
+    /// (or during) a write holds old rows: applying it would undo the user's tap on screen.
+    private var writing: [ChangeKind: Int] = [:]
+    private var writeCount: [ChangeKind: Int] = [:]
+    /// Read-modify-write saves of the same data run one after another.
+    private var queues: [String: Task<Void, Never>] = [:]
     private var realtimeTask: Task<Void, Never>?
     private var reloadTasks: [ChangeKind: Task<Void, Never>] = [:]
 
@@ -127,6 +137,12 @@ final class AppModel {
     /// Tonight's chosen dish (from plan/vote/quiz), if any.
     var tonightRecipeID: String? { tonightEntry?.hasRecipe == true ? tonightEntry?.recipeId : nil }
 
+    /// Nothing decided for that day: no dish, not eating out, not "negatavojam".
+    func isUndecided(_ iso: String) -> Bool {
+        guard let e = planEntry(iso) else { return true }
+        return !(e.hasRecipe || e.status == .eating_out || e.status == .not_cooking)
+    }
+
     func isSaved(_ recipeID: String) -> Bool { savedIDs.contains(recipeID) }
     func rating(for recipeID: String) -> MealRating? { history.first { $0.recipeId == recipeID && $0.rating != nil }?.rating }
     /// Recipes rated "Vairs ne" are excluded from AI ideas and the game deck.
@@ -148,19 +164,55 @@ final class AppModel {
     func loadHouseholds(prefer id: String? = nil) async {
         do {
             households = try await backend.getMyHouseholds()
+            householdLoadFailed = false
             if households.isEmpty == false { onboarded = true }
             let stored = UserDefaults.standard.string(forKey: "virtuve.activeHousehold")
             let pick = [id, household?.id, stored].compactMap { $0 }.first { want in households.contains { $0.id == want } }
                 ?? households.first?.id
             if let pick { await selectHousehold(pick) } else { clearHousehold() }
         } catch {
-            if households.isEmpty { loadState = .failed }
+            if households.isEmpty { householdLoadFailed = true; loadState = .failed }
         }
+    }
+
+    /// Back in front (or a new day began): refresh, or try again for a household that never loaded.
+    func resume() async {
+        guard phase == .ready, !finishingOnboarding else { return }
+        if household != nil { await refreshAll() } else if householdLoadFailed { await loadHouseholds() }
+    }
+
+    /// The server no longer accepts what we hold: we were removed from the household, or the
+    /// sign-in ended. Without this the app kept showing the old home while every action failed.
+    private func handleLostAccess(_ error: Error, household hh: String) async {
+        guard hh == householdID, case .server(let code)? = error as? BackendError else { return }
+        if code == "not_member" {
+            households.removeAll { $0.id == hh }
+            clearHousehold()
+            await loadHouseholds()
+        } else if code == "sign_in_required" {
+            await recoverSession()
+        }
+    }
+
+    private func recoverSession() async {
+        guard !recovering else { return }
+        recovering = true
+        defer { recovering = false }
+        guard let fresh = try? await backend.bootstrapSession() else { return }   // offline: keep everything
+        let changed = fresh.userID != userID
+        session = fresh
+        guard changed else { return }
+        profile = try? await backend.getMyProfile()
+        clearHousehold(); households = []
+        await loadHouseholds()
     }
 
     func selectHousehold(_ id: String) async {
         UserDefaults.standard.set(id, forKey: "virtuve.activeHousehold")
-        if household?.id != id { clearSlices() }
+        if household?.id != id {
+            clearSlices()
+            loadState = .idle   // the other home's data is not "loaded" yet: skeletons, no "started a vote" notices
+        }
         household = (try? await backend.getHousehold(id)) ?? households.first { $0.id == id }
         await refreshAll()
         subscribe()
@@ -193,22 +245,40 @@ final class AppModel {
         async let j: Void = reload(.requests)
         _ = await (a, b, c, d, e, f, g, h, i, j)
         if loadState != .failed { loadState = .loaded }
-        if let id = householdID, let fresh = try? await backend.getHousehold(id) { household = fresh }
+        guard let id = householdID else { return }
+        do {
+            let fresh = try await backend.getHousehold(id)
+            if householdID == id { household = fresh }
+        } catch { await handleLostAccess(error, household: id) }
     }
 
     /// Reload one slice. Errors on the first load flip `loadState` to .failed (11a).
     func reload(_ kind: ChangeKind) async {
         guard let hh = householdID else { return }
+        let stamp = writeCount[kind, default: 0]
+        /// Still the same household, and nobody here wrote to this slice since the read began
+        /// (the write reloads the slice itself when it is done).
+        func current() -> Bool {
+            hh == householdID && stamp == writeCount[kind, default: 0] && writing[kind, default: 0] == 0
+        }
         do {
             switch kind {
-            case .inventory: inventory = try await backend.getInventory(hh)
-            case .shopping: shopping = try await backend.getShoppingList(hh)
-            case .shoppers: shoppers = try await backend.getShoppers(hh)
-            case .requests: requests = try await backend.getRequests(hh)
-            case .attendance: attendance = try await backend.getAttendance(hh, date: Day.todayISO)
-            case .plan: plan = try await backend.getMealPlan(hh, from: Day.isoPlus(-7), to: Day.isoPlus(6))
+            case .inventory: let v = try await backend.getInventory(hh); if current() { inventory = v }
+            case .shopping: let v = try await backend.getShoppingList(hh); if current() { shopping = v }
+            case .shoppers:
+                // "Pabeidzu" is easily forgotten: nobody shops for more than 6 hours.
+                let v = try await backend.getShoppers(hh).filter { !Day.isOlder($0.startedAt, thanHours: 6) }
+                if current() { shoppers = v }
+            case .requests: let v = try await backend.getRequests(hh); if current() { requests = v }
+            case .attendance: let v = try await backend.getAttendance(hh, date: Day.todayISO); if current() { attendance = v }
+            case .plan:
+                let v = try await backend.getMealPlan(hh, from: Day.isoPlus(-7), to: Day.isoPlus(6))
+                if current() { plan = v }
             case .vote:
-                let v = try await backend.getActiveVote(hh)
+                // The server keeps a vote open until someone closes it; yesterday's is not tonight's.
+                var v = try await backend.getActiveVote(hh)
+                if Day.isOlder(v?.createdAt, thanHours: 24) { v = nil }
+                guard current() else { return }
                 if let v, v.id != activeVote?.id, v.createdBy != userID, loadState == .loaded {
                     let who = memberByUser(v.createdBy)?.displayName ?? "Kāds"
                     LocalNotifications.notifyNow(title: "Balsojums par vakariņām", body: "\(who) sāka balsojumu. Nobalso!", url: "virtuve://vote/\(v.id)")
@@ -216,28 +286,35 @@ final class AppModel {
                 if let v { votedRecipeIDs.formUnion(v.recipeIds) }
                 activeVote = v
             case .taste:
-                let t = try await backend.getActiveTasteTest(hh)
+                var t = try await backend.getActiveTasteTest(hh)
+                if Day.isOlder(t?.createdAt, thanHours: 24) { t = nil }
+                guard current() else { return }
                 if let t, t.id != activeTaste?.id, t.createdBy != userID, loadState == .loaded {
                     LocalNotifications.notifyNow(title: "Garšas tests", body: "\(t.createdByName) sāka testu. Tava kārta atbildēt!", url: "virtuve://taste/\(t.id)")
                 }
                 activeTaste = t
             case .members:
-                household = try await backend.getHousehold(hh)
-                households = (try? await backend.getMyHouseholds()) ?? households
+                let h = try await backend.getHousehold(hh)
+                let all = (try? await backend.getMyHouseholds()) ?? households
+                guard current() else { return }
+                household = h
+                households = all
             }
         } catch {
+            guard hh == householdID else { return }
             if loadState == .loading { loadState = .failed }
+            if kind == .members { await handleLostAccess(error, household: hh) }
         }
     }
 
     func reloadHistory() async {
         guard let hh = householdID else { return }
-        if let h = try? await backend.getHistory(hh) { history = h }
+        if let h = try? await backend.getHistory(hh), hh == householdID { history = h }
     }
 
     func reloadSaved() async {
         guard let hh = householdID else { return }
-        if let s = try? await backend.getRecipes(hh, filter: "saved") {
+        if let s = try? await backend.getRecipes(hh, filter: "saved"), hh == householdID {
             savedRecipes = s
             savedIDs = Set(s.map(\.id))
         }
@@ -298,6 +375,43 @@ final class AppModel {
         }
     }
 
+    /// An optimistic change of one slice: the caller has already updated the screen. On failure
+    /// `revert` puts it back (offline there is no reload to do it) and the error toast offers a retry.
+    @discardableResult
+    private func mutate(_ kind: ChangeKind, revert: () -> Void = {}, _ work: @escaping () async throws -> Void) async -> Bool {
+        beginWrite(kind)
+        var ok = true
+        do { try await work() } catch {
+            ok = false
+            revert()
+            if case .server("not_found")? = error as? BackendError {
+                failToast()   // someone else already removed it: trying again can't help
+            } else {
+                failToast { Task { await self.mutate(kind, work) } }
+            }
+        }
+        await endWrite(kind)
+        return ok
+    }
+
+    private func beginWrite(_ kind: ChangeKind) {
+        writing[kind, default: 0] += 1
+        writeCount[kind, default: 0] += 1
+    }
+
+    private func endWrite(_ kind: ChangeKind) async {
+        writing[kind, default: 1] -= 1
+        await reload(kind)
+    }
+
+    /// Runs `work` after every earlier piece of work with the same key.
+    private func inOrder(_ key: String, _ work: @escaping () async -> Void) async {
+        let before = queues[key]
+        let task = Task { await before?.value; await work() }
+        queues[key] = task
+        await task.value
+    }
+
     // MARK: - Intents: session & profile
 
     func signInWithApple(idToken: String, nonce: String?) async -> Bool {
@@ -316,19 +430,45 @@ final class AppModel {
 
     func signOut() async {
         session = try? await backend.signOut()
-        profile = try? await backend.getMyProfile()
         clearHousehold(); households = []
+        // Signed out but no new session (offline): the retry screen, not a dead "create a home" one.
+        guard session != nil else { profile = nil; phase = .offline; return }
+        profile = try? await backend.getMyProfile()
         await loadHouseholds()
     }
 
     func deleteAccount() async -> Bool {
         do {
+            await handOverHouseholds()
             try await backend.deleteMe()
-            onboarded = false
-            session = try? await backend.bootstrapSession()
-            clearHousehold(); households = []
-            return true
         } catch { failToast(); return false }
+        clearHousehold(); households = []
+        await wipeDevice()
+        session = try? await backend.bootstrapSession()
+        if session == nil { phase = .offline }
+        profile = session == nil ? nil : try? await backend.getMyProfile()
+        return true
+    }
+
+    /// Deleting an account does not pass the admin role on (leaving does), so a home whose only
+    /// admin deletes their account could never change its settings or invite code again.
+    private func handOverHouseholds() async {
+        for h in (try? await backend.getMyHouseholds()) ?? households where h.myRole == .admin {
+            let others = h.members.filter { $0.userId != nil && $0.userId != userID }
+            guard let heir = others.first, !others.contains(where: { $0.role == .admin }) else { continue }
+            _ = try? await backend.updateMember(heir.id, patch: MemberPatch(role: .admin))
+        }
+    }
+
+    /// "Visi tavi dati tiks dzēsti" includes what this phone remembers.
+    private func wipeDevice() async {
+        _ = await LocalNotifications.setGameReminder(false)
+        TonightGameStore.shared.reset()
+        onboarded = false
+        startTasksDone = []
+        householdLoadFailed = false
+        recipeCache = [:]
+        for key in ["virtuve.activeHousehold", "virtuve.tonight.source"] { UserDefaults.standard.removeObject(forKey: key) }
     }
 
     /// Profile name + my member row in every household (set_display_name only touches the
@@ -399,20 +539,41 @@ final class AppModel {
         if let p = try? await backend.setDisplayName(name) { profile = p }
     }
 
+    /// `settings` is the full edited copy. Only what the user changed is written: the rest is read
+    /// fresh, so two admins editing different settings don't undo each other.
     func updateHousehold(name: String? = nil, settings: HouseholdSettings? = nil) async {
         guard let hh = householdID else { return }
+        let before = household
         if let settings { household?.settings = settings }
         if let name { household?.name = name }
-        await perform {
-            self.household = try await self.backend.updateHousehold(hh, name: name, settings: settings)
-            self.households = (try? await self.backend.getMyHouseholds()) ?? self.households
+        await inOrder("settings") {
+            var failed = false
+            await self.perform {
+                do {
+                    var merged = settings
+                    if let mine = settings, let base = before?.settings {
+                        merged = mine.merged(base: base, theirs: try await self.backend.getHousehold(hh).settings)
+                    }
+                    let saved = try await self.backend.updateHousehold(hh, name: name, settings: merged)
+                    if self.householdID == hh { self.household = saved }
+                    self.households = (try? await self.backend.getMyHouseholds()) ?? self.households
+                } catch { failed = true; throw error }
+            }
+            if failed, let before, self.householdID == hh {
+                if settings != nil { self.household?.settings = before.settings }
+                if name != nil { self.household?.name = before.name }
+            }
         }
     }
 
     func leaveHousehold() async -> Bool {
         guard let hh = householdID else { return false }
         let ok = await perform { try await self.backend.leaveHousehold(hh) }
-        if ok { household = nil; await loadHouseholds() }
+        if ok {
+            households.removeAll { $0.id == hh }
+            clearHousehold()
+            await loadHouseholds()
+        }
         return ok
     }
 
@@ -450,13 +611,15 @@ final class AppModel {
 
     func setTonight(_ member: Member, home: Bool) async {
         guard let hh = householdID else { return }
-        // optimistic
-        attendance.removeAll { $0.memberId == member.id }
-        attendance.append(Attendance(memberId: member.id, memberName: member.displayName, date: Day.todayISO, status: home ? .home : .away))
-        await perform {
+        let before = attendance.filter { $0.memberId == member.id }
+        func show(_ rows: [Attendance]) {
+            attendance.removeAll { $0.memberId == member.id }
+            attendance += rows
+        }
+        show([Attendance(memberId: member.id, memberName: member.displayName, date: Day.todayISO, status: home ? .home : .away)])
+        await mutate(.attendance, revert: { show(before) }) {
             try await self.backend.setAttendance(hh, date: Day.todayISO, status: home ? .home : .away, member: member.id)
         }
-        await reload(.attendance)
     }
 
     // MARK: - Intents: kitchen
@@ -477,9 +640,11 @@ final class AppModel {
     /// "Viss izlietots" / swipe "Izlietots": removes + toast with undo (re-adds).
     func useUp(_ item: InventoryItem) async {
         inventory.removeAll { $0.id == item.id }
-        let ok = await perform { try await self.backend.markUsed(item.id, amount: "all") }
+        let ok = await mutate(.inventory, revert: { self.inventory.append(item) }) {
+            // Already used up by someone else: the result is what we wanted.
+            do { try await self.backend.markUsed(item.id, amount: "all") } catch BackendError.server("not_found") {}
+        }
         if ok { toast("\(item.name) izlietots", undo: { Task { await self.restore(item) } }) }
-        await reload(.inventory)
     }
 
     /// "Daļa izlietota": keeps the item with a new amount text (or "Mazliet").
@@ -490,9 +655,8 @@ final class AppModel {
 
     func deleteFood(_ item: InventoryItem) async {
         inventory.removeAll { $0.id == item.id }
-        let ok = await perform { try await self.backend.removeInventoryItem(item.id) }
+        let ok = await mutate(.inventory, revert: { self.inventory.append(item) }) { try await self.backend.removeInventoryItem(item.id) }
         if ok { toast("\(item.name) dzēsts", undo: { Task { await self.restore(item) } }) }
-        await reload(.inventory)
     }
 
     private func restore(_ item: InventoryItem) async {
@@ -500,70 +664,111 @@ final class AppModel {
                                           qtyText: item.qtyText, expiresOn: item.expiresOn)])
     }
 
-    func setStaples(_ names: [String]) async {
+    /// Adds / removes "Vienmēr mājās" names. The server only takes the whole list, so it is read
+    /// again right before writing: someone else's additions survive.
+    func changeStaples(add: [String] = [], remove: [String] = []) async {
         guard let hh = householdID else { return }
-        await perform { _ = try await self.backend.setStaples(hh, names: names) }
-        await reload(.inventory)
+        beginWrite(.inventory)
+        await inOrder("staples") {
+            await self.perform {
+                var names = try await self.backend.getInventory(hh).filter(\.isStaple).map(\.name)
+                names.removeAll { n in remove.contains { $0.folded == n.folded } }
+                for n in add where !names.contains(where: { $0.folded == n.folded }) { names.append(n) }
+                _ = try await self.backend.setStaples(hh, names: names)
+            }
+        }
+        await endWrite(.inventory)
     }
 
     // MARK: - Intents: shopping
 
-    /// Composer row: parses "2 l piens", guesses the category, merges duplicates server-side.
+    /// Composer row: parses "2 l piens", guesses the category.
     func addShopping(_ input: String) async {
         guard let hh = householdID, !input.trimmed.isEmpty else { return }
         let p = ShoppingParse.parse(input)
         let draft = ShoppingDraft(name: p.name, category: ShoppingParse.category(for: p.name), qtyText: p.qty)
-        shopping.append(ShoppingItem(id: "tmp-\(UUID())", householdId: hh, name: draft.name, category: draft.category, qtyText: draft.qtyText))
-        await perform { _ = try await self.backend.addShoppingItems(hh, [draft]) }
-        await reload(.shopping)
+        let tmp = "tmp-\(UUID())"
+        shopping.append(ShoppingItem(id: tmp, householdId: hh, name: draft.name, category: draft.category, qtyText: draft.qtyText))
+        await mutate(.shopping, revert: { self.shopping.removeAll { $0.id == tmp } }) {
+            _ = try await self.backend.addShoppingItems(hh, [draft])
+        }
     }
 
     func updateShopping(_ item: ShoppingItem, _ patch: ShoppingPatch) async {
+        let before = shopping.first { $0.id == item.id }
         if let i = shopping.firstIndex(where: { $0.id == item.id }) {
             if let s = patch.status { shopping[i].status = s }
             if let c = patch.claim { shopping[i].status = c ? .claimed : .todo; shopping[i].claimedBy = c ? userID : nil }
         }
-        await perform { _ = try await self.backend.updateShoppingItem(item.id, patch) }
-        await reload(.shopping)
+        await mutate(.shopping, revert: {
+            if let before, let i = self.shopping.firstIndex(where: { $0.id == item.id }) { self.shopping[i] = before }
+        }) { _ = try await self.backend.updateShoppingItem(item.id, patch) }
     }
 
     func toggleBought(_ item: ShoppingItem) async {
         await updateShopping(item, ShoppingPatch(status: item.isBought ? .todo : .bought))
     }
 
-    /// The RPC can't change a category, so re-add under the new one (same name/qty/status).
+    /// The RPC can't change a category: add a copy under the new one, give it the old one's state,
+    /// then remove the old row (in this order, so a lost connection never loses the item).
     func changeCategory(_ item: ShoppingItem, to category: FoodCategory) async {
-        guard let hh = householdID else { return }
-        await perform {
-            try await self.backend.removeShoppingItem(item.id)
-            _ = try await self.backend.addShoppingItems(hh, [ShoppingDraft(name: item.name, category: category, qtyText: item.qtyText)])
-        }
-        await reload(.shopping)
+        guard let hh = householdID, category != item.category else { return }
+        beginWrite(.shopping)
+        do {
+            let known = Set(shopping.map(\.id))
+            let list = try await backend.addShoppingItems(hh, [ShoppingDraft(name: item.name, category: category, qtyText: item.qtyText, fromRecipeId: item.fromRecipeId)])
+            if let copy = list.last(where: { !known.contains($0.id) && $0.name == item.name && $0.category == category }) {
+                if item.status == .claimed, item.claimedBy == userID {
+                    _ = try await backend.updateShoppingItem(copy.id, ShoppingPatch(claim: true))
+                } else if item.isBought || item.status == .unavailable {
+                    _ = try await backend.updateShoppingItem(copy.id, ShoppingPatch(status: item.status))
+                }
+            }
+            try await backend.removeShoppingItem(item.id)
+        } catch { failToast() }
+        await endWrite(.shopping)
     }
 
     func deleteShopping(_ item: ShoppingItem) async {
         guard let hh = householdID else { return }
         shopping.removeAll { $0.id == item.id }
-        let ok = await perform { try await self.backend.removeShoppingItem(item.id) }
+        let ok = await mutate(.shopping, revert: { self.shopping.append(item) }) { try await self.backend.removeShoppingItem(item.id) }
         if ok {
             toast("\(item.name) dzēsts", undo: {
-                Task { await self.perform { _ = try await self.backend.addShoppingItems(hh, [ShoppingDraft(name: item.name, category: item.category, qtyText: item.qtyText)]) }
-                    await self.reload(.shopping) }
+                Task { await self.mutate(.shopping) { _ = try await self.backend.addShoppingItems(hh, [ShoppingDraft(name: item.name, category: item.category, qtyText: item.qtyText)]) } }
             })
         }
-        await reload(.shopping)
     }
 
-    /// Adds a recipe's missing ingredients. Toast "{n} preces pievienotas pirkumiem" + Atsaukt.
+    /// Adds the ingredients the recipe screen shows under "Jāpērk". Worked out here, not by the
+    /// add_missing_from_recipe RPC: library recipes carry no `missing` list on the server, so the
+    /// RPC added nothing for them (every AI idea is a library recipe).
     @discardableResult
     func addMissingToShopping(_ recipe: Recipe) async -> Bool {
         guard let hh = householdID else { return false }
         do {
+            let full = recipe.isComplete ? recipe : try await self.recipe(recipe.id)
+            var listed = Set(try await backend.getShoppingList(hh).filter { !$0.isBought }.map { $0.name.folded })
+            var drafts: [ShoppingDraft] = []
+            for ing in DinnerRecipeMath.split(full, haveNames: haveNames).missing {
+                let name = String(ing.name.trimmed.capitalizedFirst.prefix(80)).trimmed
+                guard !name.isEmpty, listed.insert(name.folded).inserted else { continue }
+                let guess = ShoppingParse.category(for: name)
+                let category = guess == .other ? (ing.category.flatMap(FoodCategory.init(rawValue:)) ?? .other) : guess
+                drafts.append(ShoppingDraft(name: name, category: category, qtyText: ing.qty.trimmed.isEmpty ? nil : ing.qty.trimmed, fromRecipeId: full.id))
+            }
+            guard !drafts.isEmpty else {
+                toast("Viss jau ir pirkumu sarakstā")
+                await reload(.shopping)
+                return true
+            }
             let before = Set(shopping.map(\.id))
-            let added = try await backend.addMissingFromRecipe(hh, recipeID: recipe.id)
+            let names = Set(drafts.map(\.name))
+            // The server answers with the WHOLE list; ours are the new rows from this recipe.
+            let new = try await backend.addShoppingItems(hh, drafts)
+                .filter { !before.contains($0.id) && $0.fromRecipeId == full.id && names.contains($0.name) }
             await reload(.shopping)
-            let new = added.filter { !before.contains($0.id) }
-            let n = max(added.count, new.count)
+            let n = drafts.count
             toast("\(n) \(Plural.lv(n, "prece pievienota", "preces pievienotas")) pirkumiem", undo: {
                 Task {
                     for it in new { try? await self.backend.removeShoppingItem(it.id) }
@@ -583,52 +788,56 @@ final class AppModel {
         await reload(.shoppers)
     }
 
-    /// "Uz virtuvi". Done client-side (add + clear) because the stock_bought RPC puts everything
-    /// in the fridge: here each item goes to its category's place (bread, salt → Pieliekamais,
-    /// frozen → Saldētava) and an "other" category is re-guessed from the name first.
+    /// "Uz virtuvi". Done client-side because the stock_bought RPC puts everything in the fridge:
+    /// here each item goes to its category's place (bread, salt → Pieliekamais, frozen →
+    /// Saldētava) and an "other" category is re-guessed from the name first. Works from a fresh
+    /// list and removes exactly the rows it moved, so what someone else ticks meanwhile stays.
     func stockBought() async {
-        guard let hh = householdID else { return }
-        let bought = shopping.filter(\.isBought)
-        let n = bought.count
-        guard n > 0, !stocking else { return }   // second tap while the first is in flight
+        guard let hh = householdID, !stocking else { return }   // second tap while the first is in flight
         stocking = true
+        beginWrite(.shopping)
         defer { stocking = false }
-        let drafts: [InventoryDraft] = bought.map { item in
-            let category = item.category == .other ? ShoppingParse.category(for: item.name) : item.category
-            return InventoryDraft(name: item.name, category: category, location: category.defaultLocation,
-                                  qtyText: item.qtyText, source: "shopping")
-        }
         do {
-            _ = try await backend.addInventoryItems(hh, drafts)
+            let bought = try await backend.getShoppingList(hh).filter(\.isBought)
+            if !bought.isEmpty {
+                let drafts: [InventoryDraft] = bought.map { item in
+                    let category = item.category == .other ? ShoppingParse.category(for: item.name) : item.category
+                    return InventoryDraft(name: item.name, category: category, location: category.defaultLocation,
+                                          qtyText: item.qtyText, source: "shopping")
+                }
+                _ = try await backend.addInventoryItems(hh, drafts)
+                // The food is in the kitchen now; only the list cleanup can still fail (its retry only clears).
+                let ids = Set(bought.map(\.id)), n = bought.count
+                shopping.removeAll { ids.contains($0.id) }
+                let cleared = await perform { for id in ids { try await self.backend.removeShoppingItem(id) } }
+                if cleared { toast("\(n) \(Plural.lv(n, "produkts pārvietots", "produkti pārvietoti")) uz virtuvi") }
+            }
         } catch {
             failToast { Task { await self.stockBought() } }
-            await reload(.shopping); await reload(.inventory)
-            return
         }
-        // The food is in the kitchen now; only the list cleanup can still fail (its retry only clears).
-        shopping.removeAll(where: \.isBought)
-        let cleared = await perform { try await self.backend.clearBought(hh) }
-        if cleared { toast("\(n) \(Plural.lv(n, "produkts pārvietots", "produkti pārvietoti")) uz virtuvi") }
-        await reload(.shopping); await reload(.inventory)
+        await endWrite(.shopping)
+        await reload(.inventory)
     }
 
     func clearBought() async {
         guard let hh = householdID else { return }
         let bought = shopping.filter(\.isBought)
         shopping.removeAll(where: \.isBought)
-        let ok = await perform { try await self.backend.clearBought(hh) }
-        if ok {
-            toast("Nopirktais notīrīts", undo: {
-                Task {
+        let ok = await mutate(.shopping, revert: { self.shopping += bought }) { try await self.backend.clearBought(hh) }
+        guard ok else { return }
+        toast("Nopirktais notīrīts", undo: {
+            Task {
+                await self.mutate(.shopping) {
+                    // add_shopping_items answers with the whole list: tick only the rows put back.
+                    let known = Set(try await self.backend.getShoppingList(hh).map(\.id))
+                    let names = Set(bought.map(\.name))
                     let drafts = bought.map { ShoppingDraft(name: $0.name, category: $0.category, qtyText: $0.qtyText) }
-                    if let added = try? await self.backend.addShoppingItems(hh, drafts) {
-                        for it in added { _ = try? await self.backend.updateShoppingItem(it.id, ShoppingPatch(status: .bought)) }
+                    for it in try await self.backend.addShoppingItems(hh, drafts) where !known.contains(it.id) && names.contains(it.name) {
+                        _ = try? await self.backend.updateShoppingItem(it.id, ShoppingPatch(status: .bought))
                     }
-                    await self.reload(.shopping)
                 }
-            })
-        }
-        await reload(.shopping)
+            }
+        })
     }
 
     // MARK: - Intents: recipes
@@ -636,7 +845,8 @@ final class AppModel {
     func toggleSaved(_ recipe: Recipe) async {
         let on = !isSaved(recipe.id)
         if on { savedIDs.insert(recipe.id) } else { savedIDs.remove(recipe.id) }
-        await perform { try await self.backend.saveRecipe(recipe.id, saved: on) }
+        let ok = await perform { try await self.backend.saveRecipe(recipe.id, saved: on); await self.reloadSaved() }
+        if !ok { if on { savedIDs.remove(recipe.id) } else { savedIDs.insert(recipe.id) } }
         await reloadSaved()
     }
 
@@ -702,6 +912,7 @@ final class AppModel {
         do {
             _ = try await backend.aiPlanWeek(hh, dates: targets)
             await reload(.plan)
+            await dropBlockedDishes(on: targets, household: hh)
             for iso in window {
                 guard let old = before[iso] ?? nil, isChosen(old) else { continue }
                 let now = planEntry(iso)
@@ -717,15 +928,27 @@ final class AppModel {
         }
     }
 
+    /// The server compares allergies by exact word form ("olas" misses "ola", "olu dzeltenumi"), so
+    /// check the AI's picks here too and empty a day whose dish someone at home must not eat.
+    private func dropBlockedDishes(on days: [String], household hh: String) async {
+        var rules = DeckFilter.rules(for: members)
+        rules.veg = false   // diets stay the server's job
+        guard !rules.blocks.isEmpty else { return }
+        for iso in days {
+            guard let id = planEntry(iso)?.recipeId, let r = try? await recipe(id), !DeckFilter.allows(r, rules) else { continue }
+            _ = try? await backend.setPlanEntry(hh, date: iso, patch: .clear)
+        }
+    }
+
     func addWish(_ text: String) async {
         guard let hh = householdID, !text.trimmed.isEmpty else { return }
         await perform { _ = try await self.backend.addRequest(hh, text: text.trimmed) }
         await reload(.requests)
     }
     func removeWish(_ id: String) async {
+        let before = requests
         requests.removeAll { $0.id == id }
-        await perform { try await self.backend.removeRequest(id) }
-        await reload(.requests)
+        await mutate(.requests, revert: { self.requests = before }) { try await self.backend.removeRequest(id) }
     }
 
     // MARK: - Intents: AI ideas & vote
@@ -741,7 +964,10 @@ final class AppModel {
 
     func generateIdeas(_ query: MealQuery) async throws -> [Recipe] {
         guard let hh = householdID else { throw BackendError.noHousehold }
-        let r = try await backend.aiRecipes(hh, query: query)
+        // Same second look at allergies / "neēd nekad" as in `dropBlockedDishes`.
+        var rules = DeckFilter.rules(for: members.filter { query.eaters.contains($0.id) }, everyone: true)
+        rules.veg = false
+        let r = try await backend.aiRecipes(hh, query: query).filter { DeckFilter.allows($0, rules) }
         cache(r)
         return r
     }

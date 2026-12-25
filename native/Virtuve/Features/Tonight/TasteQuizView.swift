@@ -22,6 +22,8 @@ struct TasteQuizView: View {
     @State private var submitting = false
     @State private var revealing = false
     @State private var handledReveal: String?
+    /// When this device first saw that everyone had answered.
+    @State private var allAnsweredAt: Date?
     @State private var resultRecipe: Recipe?
     @State private var slot: TasteSlot = .tonight
     @State private var questionCount = 8
@@ -139,7 +141,7 @@ struct TasteQuizView: View {
                 test = t
                 prepareAnswers(t)
                 loadState = .loaded
-                if t.isRevealed { await onRevealed(t) }
+                if t.isRevealed { await onRevealed(t, live: false) }
             } catch BackendError.server(let code) where code == "not_found" {
                 test = nil
                 loadState = .loaded
@@ -183,7 +185,13 @@ struct TasteQuizView: View {
         if t.isRevealed {
             await onRevealed(t)
         } else if t.createdBy == model.userID, t.answered(by: model.userID), everyoneAnswered(t), !revealing {
-            await reveal()   // the starter's device reveals automatically once everyone answered
+            // Whoever answers last asks the AI. The starter's phone, waiting here, used to ask at the
+            // same moment: two different dinners, one per phone. It only steps in if nothing comes.
+            let since = allAnsweredAt ?? Date()
+            allAnsweredAt = since
+            if Date().timeIntervalSince(since) > 25 { await reveal() }
+        } else {
+            allAnsweredAt = nil
         }
     }
 
@@ -233,7 +241,7 @@ struct TasteQuizView: View {
             }
             Haptics.selection()
             await model.reload(.taste)
-            if everyoneAnswered(updated) { await reveal() }
+            if updated.isRevealed { await onRevealed(updated) } else if everyoneAnswered(updated) { await reveal() }
         } catch {
             model.failToast("Neizdevās iesniegt atbildes.") { Task { await submit() } }
         }
@@ -244,6 +252,13 @@ struct TasteQuizView: View {
         guard let t = test, !revealing else { return }
         revealing = true
         do {
+            // Someone else may have asked already: show that dinner, don't pick another one.
+            if let now = try? await model.backend.getTasteTest(t.id), now.isRevealed {
+                withAnimation(Motion.deal) { test = now }
+                await onRevealed(now)
+                revealing = false
+                return
+            }
             let result = try await model.backend.aiTasteResult(t.id)
             withAnimation(Motion.deal) { test = result }
             await onRevealed(result)
@@ -254,13 +269,17 @@ struct TasteQuizView: View {
     }
 
     /// Once per test: success haptic, and make the result tonight's (or tomorrow's) dish.
-    private func onRevealed(_ t: TasteTest) async {
+    /// `live` = decided while this screen was open; a result opened later only fills an empty day,
+    /// it must not replace a dinner that was changed since.
+    private func onRevealed(_ t: TasteTest, live: Bool = true) async {
         guard handledReveal != t.id else { return }
         handledReveal = t.id
         Haptics.success()
         guard let rid = t.resultRecipeId else { return }
         if let at = t.revealedAt, !at.hasPrefix(Day.todayISO) { return }   // an old result: don't touch the plan
         await model.reload(.plan)
+        let day = t.slot == .tonight ? Day.todayISO : Day.isoPlus(1)
+        guard live || model.isUndecided(day) || model.planEntry(day)?.recipeId == rid else { return }
         if t.slot == .tonight {
             TonightDishSource.remember(.taste, recipeID: rid)
             if model.tonightRecipeID != rid {
@@ -631,12 +650,13 @@ private struct TasteResultScreen: View {
                 .padding(.top, Space.xs)
                 .padding(.bottom, Space.lg)
             }
-            ConfettiView().id(party).ignoresSafeArea()
+            if party > 0 { ConfettiView().ignoresSafeArea().allowsHitTesting(false) }
         }
         .safeAreaInset(edge: .bottom, spacing: 0) { actions }
         // The `.success` haptic fires once per test in TasteQuizView.onRevealed (H-06: a second
         // one here doubled it on every live reveal).
-        .onAppear { party += 1 }
+        // Once: coming back from the recipe is not a second win.
+        .onAppear { if party == 0 { party = 1 } }
     }
 
     private var card: some View {
