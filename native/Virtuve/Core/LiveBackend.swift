@@ -36,7 +36,7 @@ final class LiveBackend: Backend, @unchecked Sendable {
         } catch let e as PostgrestError {
             throw BackendError.server(e.message)
         } catch let e as URLError {
-            throw e.code == .notConnectedToInternet || e.code == .networkConnectionLost ? BackendError.offline : BackendError.server(e.localizedDescription)
+            throw Self.map(e)
         }
     }
 
@@ -54,7 +54,17 @@ final class LiveBackend: Backend, @unchecked Sendable {
             let code = (try? JSONDecoder().decode([String: String].self, from: data))?["error"] ?? "fn_error"
             throw BackendError.server(code)
         } catch let e as URLError {
-            throw e.code == .notConnectedToInternet ? BackendError.offline : BackendError.server(e.localizedDescription)
+            throw Self.map(e)
+        }
+    }
+
+    /// "Can't reach the server" in all its forms → .offline, so screens say so instead of e.g.
+    /// calling a good invite code invalid.
+    private static func map(_ e: URLError) -> BackendError {
+        switch e.code {
+        case .notConnectedToInternet, .networkConnectionLost, .timedOut, .cannotFindHost, .cannotConnectToHost,
+             .dnsLookupFailed, .dataNotAllowed, .internationalRoamingOff: .offline
+        default: .server(e.localizedDescription)
         }
     }
 
@@ -75,20 +85,48 @@ final class LiveBackend: Backend, @unchecked Sendable {
     }
 
     func bootstrapSession() async throws -> SessionInfo {
-        if let session = try? await client.auth.session { return info(session.user) }
+        do {
+            let user = try await client.auth.session.user
+            await finishPendingMerge(user)
+            return info(user)
+        } catch {
+            // A stored sign-in that could not be refreshed is only given up when the server refused
+            // it. On a bad connection it must be kept: a new anonymous account here would lose the
+            // user's household for good.
+            if client.auth.currentSession != nil {
+                guard Self.isRefusal(error) else { throw BackendError.offline }
+                try? await client.auth.signOut(scope: .local)
+            }
+        }
         // Users updating from the Expo build: reuse their stored session (keeps an anonymous
-        // household). Best effort — falls through to a fresh anonymous account.
-        if let token = LegacySession.refreshToken(projectRef: Config.projectRef),
-           let session = try? await client.auth.refreshSession(refreshToken: token) {
-            LegacySession.clear(projectRef: Config.projectRef)
-            return info(session.user)
+        // household). Refused → fresh anonymous account; no answer → try again later.
+        if let token = LegacySession.refreshToken(projectRef: Config.projectRef) {
+            do {
+                let session = try await client.auth.refreshSession(refreshToken: token)
+                LegacySession.clear(projectRef: Config.projectRef)
+                return info(session.user)
+            } catch let e as URLError {
+                throw Self.map(e)
+            } catch let e as AuthError where !Self.isRefusal(e) {
+                throw BackendError.offline
+            } catch {}
         }
         do {
             let session = try await client.auth.signInAnonymously()
             return info(session.user)
         } catch let e as URLError {
-            throw e.code == .notConnectedToInternet ? BackendError.offline : e
+            throw Self.map(e)
         }
+    }
+
+    /// The auth server answered and said no (as opposed to no answer, 5xx or rate limit).
+    private static func isRefusal(_ error: Error) -> Bool {
+        guard let e = error as? AuthError else { return false }
+        if case .api(_, _, _, let response) = e {
+            return (400..<500).contains(response.statusCode) && response.statusCode != 408 && response.statusCode != 429
+        }
+        if case .sessionMissing = e { return true }
+        return false
     }
 
     func signInWithApple(idToken: String, nonce: String?) async throws -> SessionInfo {
@@ -96,10 +134,31 @@ final class LiveBackend: Backend, @unchecked Sendable {
         let session = try await client.auth.signInWithIdToken(
             credentials: OpenIDConnectCredentials(provider: .apple, idToken: idToken, nonce: nonce))
         if let prev, prev.isAnonymous, prev.id != session.user.id {
-            // Carry the anonymous profile + households over to the Apple account.
-            _ = try? await call("claim_merge", ["p_prev_user": .string(prev.id.uuidString.lowercased())])
+            // Carry the anonymous profile + households over to the Apple account. Remembered until
+            // it worked: one lost request here used to leave the household behind for good.
+            UserDefaults.standard.set("\(prev.id.uuidString.lowercased())|\(session.user.id.uuidString.lowercased())", forKey: Self.mergeKey)
+            await finishPendingMerge(session.user)
         }
         return info(session.user)
+    }
+
+    private static let mergeKey = "virtuve.pendingMerge"
+
+    private func finishPendingMerge(_ user: User) async {
+        let parts = (UserDefaults.standard.string(forKey: Self.mergeKey) ?? "").split(separator: "|").map(String.init)
+        guard parts.count == 2, parts[1] == user.id.uuidString.lowercased() else { return }
+        for attempt in 0..<3 {
+            do {
+                try await call("claim_merge", ["p_prev_user": .string(parts[0])])
+                UserDefaults.standard.removeObject(forKey: Self.mergeKey)
+                return
+            } catch BackendError.server("prev_not_anonymous") {   // already merged
+                UserDefaults.standard.removeObject(forKey: Self.mergeKey)
+                return
+            } catch {
+                if attempt < 2 { try? await Task.sleep(nanoseconds: 800_000_000) }
+            }
+        }
     }
 
     func signOut() async throws -> SessionInfo {
@@ -309,7 +368,10 @@ final class LiveBackend: Backend, @unchecked Sendable {
         let client = self.client
         return AsyncStream { continuation in
             let task = Task {
-                let channel = client.channel("hh:\(id)")
+                // A name of its own per subscription: asking for a topic that is still open returns the
+                // OLD channel, which the previous task then closes — live updates stopped after
+                // signing in with Apple or re-selecting the same household.
+                let channel = client.channel("hh:\(id):\(UUID().uuidString)")
                 let filter = "household_id=eq.\(id)"
                 let scoped: [(String, ChangeKind)] = [
                     ("inventory_items", .inventory), ("shopping_items", .shopping), ("shoppers", .shoppers),
